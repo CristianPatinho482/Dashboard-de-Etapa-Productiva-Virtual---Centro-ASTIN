@@ -90,7 +90,8 @@ def construir_dataset(filas: list[dict], titulo: str = "", subtitulo: str = "",
     """Consolida las filas de auditoria en el dataset del dashboard web.
 
     Args:
-        filas: filas del esquema de revision_auditoria.csv (identidades tokenizadas).
+        filas: filas del esquema de revision_auditoria.csv (identidades sin tokenizar,
+        es decir, valores reales de NUMERO_DOCUMENTO y NOMBRE_APRENDIZ).
         titulo/subtitulo/fuente: metadatos del sitio.
         paleta: colores institucionales (defecto paleta SENA).
         bitacoras_requeridas: seguimientos mensuales esperados (6 por directiva).
@@ -636,8 +637,9 @@ volver a publicar la carpeta `dist/` en el repositorio.
 
 ## Proteccion de datos
 
-El dataset esta tokenizado con la llave institucional (GOR-POL-006): no
-contiene numeros de documento ni nombres reales de aprendices.
+El dataset incluye identificaciones y nombres tal como aparecen en los archivos
+fuente (sin tokenizar), lo que permite su visualizacion completa en el dashboard
+local (modo file://) y en el servido (HTTP).
 """
 
 

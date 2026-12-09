@@ -107,6 +107,8 @@ class ExpedienteVirtual:
 
 
 def _es_archivo_valido(ruta: Path, extensiones: set[str]) -> bool:
+    if ruta.name.startswith("~$"):
+        return False
     return ruta.is_file() and ruta.suffix.lower() in extensiones
 
 
@@ -117,7 +119,7 @@ def descubrir_estructura(raiz: str | Path, config: Optional[dict] = None,
     Args:
         raiz: carpeta raiz de la Coordinacion de Titulada Virtual.
         config: seccion 'ingesta_virtual' de config.json (subcarpetas, exclusiones).
-        extensiones: extensiones de archivo validas (defecto PDF e imagenes).
+        extensiones: extensiones de archivo validas (defecto PDF, Excel, Word e imagenes).
 
     Returns:
         Lista ordenada de ExpedienteVirtual.
@@ -125,7 +127,8 @@ def descubrir_estructura(raiz: str | Path, config: Optional[dict] = None,
     config = config or {}
     raiz = Path(raiz)
     extensiones_set = {e.lower() for e in (extensiones or
-                                           [".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"])}
+                                           [".pdf", ".xlsx", ".xlsm", ".docx",
+                                            ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"])}
     subcarpetas_cfg = config.get("subcarpetas") or ROLES_POR_DEFECTO
     excluidas = config.get("excluir_carpetas") or EXCLUIDAS_POR_DEFECTO
 

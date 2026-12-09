@@ -77,8 +77,7 @@ ARL_NA = "N/A"
 
 
 def escribir_csv_powerbi(filas: list[dict], ruta: str | Path,
-                         anonimizador=None,
-                         permitir_identificacion_real: bool = False,
+                         permitir_identificacion_real: bool = True,
                          ya_tokenizado: bool = False,
                          bitacoras_requeridas: int = 6) -> Path:
     """Exporta el CSV de integracion para el tablero Power BI.
@@ -89,11 +88,11 @@ def escribir_csv_powerbi(filas: list[dict], ruta: str | Path,
     FIRMA_F023_COMPLETA (booleano), ARL_VALIDA (booleano),
     OBSERVACIONES_RECOMENDACIONES y FECHA_ESCANEO (datetime).
 
-    La identificacion se TOKENIZA con la llave institucional para poder unirse
-    al libro maestro protegido (hoja 'Datos_Protegidos') sin exponer PII.
-    Si no hay anonimizador y no se permite identificacion real, la fila se omite.
-    `ya_tokenizado=True` indica que las filas YA vienen tokenizadas (modalidad
-    Titulada Virtual): se usan tal cual.
+    La identificacion se usa SIN tokenizacion: los valores reales de NUMERO_DOCUMENTO
+    y NOMBRE_APRENDIZ se escriben directamente para permitir la union y visualizacion
+    completa en Power BI sin necesidad de un libro maestro cifrado.
+    `ya_tokenizado=True` indica que las filas YA vienen con identificadores tokenizados
+    (caso heredado): se usan tal cual.
     """
     ruta = Path(ruta)
     ruta.parent.mkdir(parents=True, exist_ok=True)
@@ -117,12 +116,9 @@ def escribir_csv_powerbi(filas: list[dict], ruta: str | Path,
         identificacion: Optional[str]
         if ya_tokenizado:
             identificacion = documento
-        elif anonimizador is not None and anonimizador.disponible:
-            identificacion = anonimizador.tokenizar_documento(documento)
-        elif permitir_identificacion_real:
-            identificacion = documento
         else:
-            identificacion = None
+            # Sin anonimizador: usar el documento real directamente
+            identificacion = documento if permitir_identificacion_real else None
 
         if not identificacion:
             omitidas += 1

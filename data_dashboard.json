@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "generado": "2026-12-09T17:21:29",
+    "ultima_actualizacion": "2026-12-09 17:19:40",
+    "titulo": "Auditoría Documental de Etapa Productiva",
+    "subtitulo": "ETAPA PRODUCTIVA | CENTRO ASTIN | SENA",
+    "fuente": "Sistema Automatizado de Auditoría Documental",
+    "paleta": {
+      "verde": "#006633",
+      "azul": "#2F5496",
+      "amarillo": "#FDC300",
+      "rojo": "#B3261E",
+      "oscuro": "#00304D",
+      "gris": "#5B6B7F"
+    },
+    "bitacoras_requeridas": 6
+  },
+  "kpis": {
+    "total_aprendices": 2,
+    "al_dia": 0,
+    "pct_cumplimiento": 0.0,
+    "incompletos": 2,
+    "sin_carpeta": 0,
+    "en_revision": 0,
+    "rechazados": 0,
+    "alertas_arl": 2,
+    "alertas_firmas": 1,
+    "alertas_criticas": 3
+  },
+  "por_programa": [
+    {
+      "etiqueta": "Sin programa",
+      "total": 2,
+      "al_dia": 0,
+      "incompleto": 2,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    }
+  ],
+  "por_ficha": [
+    {
+      "etiqueta": "Sin ficha",
+      "total": 2,
+      "al_dia": 0,
+      "incompleto": 2,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    }
+  ],
+  "hallazgos": [
+    {
+      "hallazgo": "Bitácoras mensuales incompletas",
+      "cantidad": 2
+    },
+    {
+      "hallazgo": "Falta firma del instructor (F-023)",
+      "cantidad": 1
+    },
+    {
+      "hallazgo": "Falta firma del aprendiz (F-023)",
+      "cantidad": 0
+    },
+    {
+      "hallazgo": "Falta firma del co-formador (F-023)",
+      "cantidad": 1
+    },
+    {
+      "hallazgo": "ARL inválida (fecha posterior al inicio)",
+      "cantidad": 2
+    },
+    {
+      "hallazgo": "Sin certificado de afiliación ARL",
+      "cantidad": 2
+    },
+    {
+      "hallazgo": "Falta Formato GFPI-F-165",
+      "cantidad": 0
+    },
+    {
+      "hallazgo": "F-165 sin visto bueno de Coordinación",
+      "cantidad": 0
+    },
+    {
+      "hallazgo": "Pendiente carta de certificación empresarial",
+      "cantidad": 2
+    },
+    {
+      "hallazgo": "Sin carpeta de evidencias en OneDrive",
+      "cantidad": 0
+    }
+  ],
+  "instructores": [],
+  "aprendices": [
+    {
+      "identificacion": "109876543",
+      "nombre": "",
+      "programa": "Sin programa",
+      "ficha": "Sin ficha",
+      "alternativa": "",
+      "estado": "Incompleto",
+      "bitacoras_cargadas": 0,
+      "bitacoras_faltantes": 6,
+      "firma_f023": true,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "",
+      "observaciones": "Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6.",
+      "fecha_escaneo": "2026-12-09 17:19:40",
+      "sin_carpeta": false
+    },
+    {
+      "identificacion": "1077665544",
+      "nombre": "",
+      "programa": "Sin programa",
+      "ficha": "Sin ficha",
+      "alternativa": "",
+      "estado": "Incompleto",
+      "bitacoras_cargadas": 0,
+      "bitacoras_faltantes": 6,
+      "firma_f023": false,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "",
+      "observaciones": "Falta la firma del instructor de seguimiento en el Formato GFPI-F-023. | Falta la firma del co-formador/empresa en el Formato GFPI-F-023. | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6.",
+      "fecha_escaneo": "2026-12-09 17:19:40",
+      "sin_carpeta": false
+    }
+  ]
+}

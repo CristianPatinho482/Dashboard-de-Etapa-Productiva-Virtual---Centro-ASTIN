@@ -21,7 +21,7 @@ Sistema de auditoria etapa productiva ASTIN/
 │   ├── signature_detector.py   # Agent-OCR-Signature: ROI, densidad de trazado
 │   ├── auditor_engine.py       # Agent-Rules-Engine: reglas de negocio SENA
 │   ├── reporter.py             # Agent-Reporter: CSV, JSON, informe Markdown
-│   ├── anonimizador.py         # Tokenización institucional (GOR-POL-006)
+│   └── (anonimizador removido del código fuente)  # Tokenización institucional (GOR-POL-006) - removido
 │   ├── virtual_ingestor.py     # Navegación jerárquica Titulada Virtual
 │   ├── incremental_scanner.py  # Control de cambios (hashes/mtime) y log rutinario
 │   └── web_dashboard_generator.py  # Dashboard web estático para GitHub Pages
@@ -92,7 +92,7 @@ Navega la jerarquía `[Programa] → [Ficha] → [Carpeta de Aprendiz] → Subca
 clasifica por contenido, cruza contra el **maestro cifrado** de aprendices activos
 (identificando aprendices sin carpeta de evidencias) y emite:
 
-- `output/revision_auditoria.csv` — consolidado **tokenizado** (una fila por aprendiz activo).
+- `output/revision_auditoria.csv` — consolidado **sin tokenizar** (una fila por aprendiz activo).
 - CSV de integración Power BI (carpeta del proyecto PBI).
 - `dist/` — dashboard web estático (GitHub Pages) reescrito en cada corrida.
 - `data/estado_escaneo.json` y `data/logs/escaneo_rutinario.log` — escaneo incremental:
@@ -142,12 +142,6 @@ consulta M del modelo semántico (`Fact_Auditoria_Aprendices`): `NUMERO_IDENTIFI
 `OBSERVACIONES_RECOMENDACIONES` y `FECHA_ESCANEO`. El parámetro `pRutaProyecto` del
 modelo ya apunta a esta carpeta.
 
-**Protección de datos (GOR-POL-006):** la identificación se tokeniza con la llave
-institucional (`pbi.ruta_llave`, esquema `ANONIMIZADOR_UNIVERSAL_V1`), de modo que el
-tablero une el CSV con el libro maestro protegido (hoja `Datos_Protegidos`) sin exponer
-números de documento reales. Si la llave no está disponible, la exportación **falla
-cerrada** (omite filas) salvo permiso explícito en la configuración.
-
 Para validar la integración y generar un dashboard HTML de verificación:
 
 ```powershell
@@ -161,7 +155,7 @@ abre `pbi_tablero\Tablero_Auditoria_EP.pbip` con Power BI Desktop y actualiza.
 ## Dashboard web estático (GitHub Pages)
 
 Cada corrida reescribe `dist/` (`index.html` Tailwind CSS + `app.js` ES6 +
-`data_dashboard.json` + ECharts local). El dataset está tokenizado (GOR-POL-006), por lo
+`data_dashboard.json` + ECharts local). El dataset está sin tokenizar (GOR-POL-006), por lo
 que el sitio puede publicarse directamente. Ver `dist/README_DESPLIEGUE.md`.
 
 Para validar el pipeline a escala (modo lectura, salidas a temporal, sin tocar producción):

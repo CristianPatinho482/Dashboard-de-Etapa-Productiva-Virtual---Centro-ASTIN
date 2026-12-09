@@ -1,7 +1,7 @@
 {
   "_comentario_general": "Archivo de configuracion unico del sistema. Ninguna ruta debe estar hardcodeada en el codigo Python: todas se leen desde este archivo. Los valores opcionales pueden omitirse y el codigo usa valores por defecto.",
   "rutas": {
-    "origen_datos": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\BACKUP DISCO\\Mis Documentos\\AREA LABORAL\\SENA\\Contrato 2026 - SENA\\Seguimiento Etapa Productiva",
+    "origen_datos": "C:\\\\Users\\\\capatino\\\\Documents\\\\Copia prueba Coordinacion Académica - TITULADA VIRTUAL",
     "base_datos_aprendices": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\BACKUP DISCO\\Mis Documentos\\AREA LABORAL\\SENA\\Contrato 2026 - SENA\\Seguimiento Etapa Productiva\\BASE DE DATOS ETAPA PRODUCTIVA.xlsx",
     "salida_csv": "output\\revision_auditoria.csv",
     "salida_json": "output\\auditoria_detallada.json",
@@ -13,9 +13,31 @@
   "ingesta": {
     "_comentario_modalidad": "subcarpetas: cada subcarpeta del origen es un expediente de aprendiz. plano: los archivos sueltos en la raiz del origen se tratan como un unico expediente.",
     "modalidad": "subcarpetas",
-    "excluir_carpetas": ["SENA_Agente_ASTIN", "logs", "output", ".git"],
-    "excluir_archivos": ["*cifrado*", "BASE DE DATOS*", "*.key", "*.xlsx", "*.csv", "*.docx"],
-    "extensiones_validas": [".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"],
+    "excluir_carpetas": [
+      "SENA_Agente_ASTIN",
+      "logs",
+      "output",
+      ".git"
+    ],
+    "excluir_archivos": [
+      "*cifrado*",
+      "BASE DE DATOS*",
+      "*.key",
+      "*.csv",
+      "~$*"
+    ],
+    "extensiones_validas": [
+      ".pdf",
+      ".xlsx",
+      ".xlsm",
+      ".docx",
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".bmp"
+    ],
     "max_paginas_texto": 2,
     "idempotente": true
   },
@@ -39,9 +61,24 @@
         "separacion_ancla_pt": 6,
         "expansion_horizontal_factor": 0.35,
         "cajas": {
-          "FIRMA_APRENDIZ":   { "anclas": ["Firma del aprendiz"] },
-          "FIRMA_INSTRUCTOR": { "anclas": ["Firma del instructor de seguimiento", "Firma instructor de seguimiento"] },
-          "FIRMA_COFORMADOR": { "anclas": ["Firma del ente co-formador", "Firma del co-formador", "Firma del jefe inmediato"] }
+          "FIRMA_APRENDIZ": {
+            "anclas": [
+              "Firma del aprendiz"
+            ]
+          },
+          "FIRMA_INSTRUCTOR": {
+            "anclas": [
+              "Firma del instructor de seguimiento",
+              "Firma instructor de seguimiento"
+            ]
+          },
+          "FIRMA_COFORMADOR": {
+            "anclas": [
+              "Firma del ente co-formador",
+              "Firma del co-formador",
+              "Firma del jefe inmediato"
+            ]
+          }
         }
       },
       "F147": {
@@ -51,9 +88,24 @@
         "separacion_ancla_pt": 6,
         "expansion_horizontal_factor": 0.35,
         "cajas": {
-          "FIRMA_APRENDIZ":   { "anclas": ["Firma del aprendiz"] },
-          "FIRMA_INSTRUCTOR": { "anclas": ["Firma del instructor de seguimiento", "Firma instructor de seguimiento"] },
-          "FIRMA_COFORMADOR": { "anclas": ["Firma del ente co-formador", "Firma del co-formador", "Firma del jefe inmediato"] }
+          "FIRMA_APRENDIZ": {
+            "anclas": [
+              "Firma del aprendiz"
+            ]
+          },
+          "FIRMA_INSTRUCTOR": {
+            "anclas": [
+              "Firma del instructor de seguimiento",
+              "Firma instructor de seguimiento"
+            ]
+          },
+          "FIRMA_COFORMADOR": {
+            "anclas": [
+              "Firma del ente co-formador",
+              "Firma del co-formador",
+              "Firma del jefe inmediato"
+            ]
+          }
         }
       },
       "F165": {
@@ -63,8 +115,17 @@
         "separacion_ancla_pt": 6,
         "expansion_horizontal_factor": 0.35,
         "cajas": {
-          "FIRMA_APRENDIZ":  { "anclas": ["Nombre y firma del aprendiz"] },
-          "FIRMA_AVAL":      { "anclas": ["Nombre y firma de quien avala", "Nombre y firma de quien avala (Coordinador"] }
+          "FIRMA_APRENDIZ": {
+            "anclas": [
+              "Nombre y firma del aprendiz"
+            ]
+          },
+          "FIRMA_AVAL": {
+            "anclas": [
+              "Nombre y firma de quien avala",
+              "Nombre y firma de quien avala (Coordinador"
+            ]
+          }
         }
       }
     }
@@ -101,12 +162,36 @@
     "raiz": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\Coordinacion Académica - TITULADA VIRTUAL",
     "maestro_cifrado": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\BACKUP DISCO\\Mis Documentos\\AREA LABORAL\\SENA\\Contrato 2026 - SENA\\Seguimiento Etapa Productiva\\BASE DE DATOS ETAPA PRODUCTIVA_cifrado.csv",
     "subcarpetas": {
-      "alternativa": ["alternativa", "seleccion", "selección"],
-      "bitacora": ["bitacora", "bitácoras"],
-      "seguimiento": ["seguimiento", "planeacion", "planeación", "f-023"],
-      "proyecto": ["proyecto", "productivo"]
+      "alternativa": [
+        "alternativa",
+        "seleccion",
+        "selección"
+      ],
+      "bitacora": [
+        "bitacora",
+        "bitácoras"
+      ],
+      "seguimiento": [
+        "seguimiento",
+        "planeacion",
+        "planeación",
+        "f-023"
+      ],
+      "proyecto": [
+        "proyecto",
+        "productivo"
+      ]
     },
-    "excluir_carpetas": ["base de datos", "bd", "reuniones", "cierre etapa lectiva", "juicios evaluativos", "consultorio de proyectos", "documentos soporte", "soporte ep"],
+    "excluir_carpetas": [
+      "base de datos",
+      "bd",
+      "reuniones",
+      "cierre etapa lectiva",
+      "juicios evaluativos",
+      "consultorio de proyectos",
+      "documentos soporte",
+      "soporte ep"
+    ],
     "incluir_sin_carpeta": true
   },
   "incremental": {

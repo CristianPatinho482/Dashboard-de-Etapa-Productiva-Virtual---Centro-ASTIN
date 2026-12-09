@@ -35,7 +35,6 @@ from src.auditor_engine import (
     construir_fila_sin_evidencias,
     evaluar_expediente,
 )
-from src.anonimizador import Anonimizador
 from src.classifier import clasificar_archivo
 from src.config_loader import cargar_config
 from src.incremental_scanner import EscaneoIncremental
@@ -402,21 +401,19 @@ def procesar_expediente(nombre: str, archivos: list[Path], config: dict,
 # ---------------------------------------------------------------------------
 # Modalidad Titulada Virtual (jerarquia Programa -> Ficha -> Aprendiz)
 # ---------------------------------------------------------------------------
-def _anonimizar_fila_para_publicacion(fila: dict, anonimizador: Anonimizador) -> dict:
-    """Prepara una fila para publicacion (dashboard web): tokeniza PII."""
+def _anonimizar_fila_para_publicacion(fila: dict) -> dict:
+    """Prepara una fila para publicacion (dashboard web): sin tokenizacion.
+    
+    Muestra los valores reales sin enmascarar, permitiendo la visualizacion
+    completa de nombres, documentos y otros datos PII en el dashboard.
+    """
     fila_publica = dict(fila)
+    # Sin tokenizacion: usar valores reales directamente
     documento = str(fila.get("NUMERO_DOCUMENTO", "") or "")
-    token = anonimizador.tokenizar_documento(documento)
-    fila_publica["NUMERO_DOCUMENTO"] = token or "SIN_IDENTIFICAR"
-    fila_publica["NOMBRE_APRENDIZ"] = anonimizador.enmascarar_texto_global(
-        str(fila.get("NOMBRE_APRENDIZ", "") or "")
-    )
-    fila_publica["INSTRUCTOR_SEGUIMIENTO"] = anonimizador.enmascarar_texto_global(
-        str(fila.get("INSTRUCTOR_SEGUIMIENTO", "") or "")
-    )
-    fila_publica["OBSERVACIONES_COORDINADOR"] = anonimizador.enmascarar_texto_global(
-        str(fila.get("OBSERVACIONES_COORDINADOR", "") or "")
-    )
+    fila_publica["NUMERO_DOCUMENTO"] = documento or "SIN_IDENTIFICAR"
+    fila_publica["NOMBRE_APRENDIZ"] = str(fila.get("NOMBRE_APRENDIZ", "") or "")
+    fila_publica["INSTRUCTOR_SEGUIMIENTO"] = str(fila.get("INSTRUCTOR_SEGUIMIENTO", "") or "")
+    fila_publica["OBSERVACIONES_COORDINADOR"] = str(fila.get("OBSERVACIONES_COORDINADOR", "") or "")
     fila_publica["CARPETA_EXPEDIENTE"] = ""  # puede contener nombres reales
     fila_publica["ARCHIVOS_PROCESADOS"] = ""  # nombres de archivo con PII potencial
     return fila_publica
@@ -517,12 +514,10 @@ def _buscar_documento_por_nombre_bd(nombre_carpeta: str, bd_real: dict[str, dict
     return None
 
 
-def _buscar_token_por_nombre_en_ficha(vexp, maestro: list[dict],
-                                      anonimizador: Optional[Anonimizador]) -> Optional[str]:
-    """Respaldo por nombre tokenizado: cruza los tokens del nombre de la carpeta
-    con el maestro, RESTRINGIDO a la misma ficha (evita coincidencias cruzadas)."""
-    if anonimizador is None or not anonimizador.disponible:
-        return None
+def _buscar_token_por_nombre_en_ficha(vexp, maestro: list[dict]) -> Optional[str]:
+    """Respaldo por nombre: cruza los tokens del nombre de la carpeta
+    con el maestro, RESTRINGIDO a la misma ficha (evita coincidencias cruzadas).
+    Ahora usa nombres reales en lugar de tokens enmascarados."""
     tokens = [t for t in normalizar(vexp.carpeta).split() if not t.isdigit()]
     if len(tokens) < 2:
         return None
@@ -533,15 +528,17 @@ def _buscar_token_por_nombre_en_ficha(vexp, maestro: list[dict],
         nombre_tkn = registro.get("nombre_tkn", "")
         aciertos = 0
         for token_palabra in tokens:
-            token_buscado = None
-            for variante in (token_palabra, token_palabra.title(), token_palabra.upper()):
-                token_buscado = anonimizador.tokenizar("NOMBRE", variante)
-                if token_buscado:
+            # Búsqueda por nombre real en lugar de token
+            nombre_variantes = [token_palabra, token_palabra.title(), token_palabra.upper()]
+            match = False
+            for variante in nombre_variantes:
+                if variante in nombre_tkn:
+                    match = True
                     break
-            if token_buscado and token_buscado in nombre_tkn:
+            if match:
                 aciertos += 1
         if aciertos >= 2 and aciertos == len(tokens):
-            coincidencias.append(registro["token"])
+            coincidencias.append(registro.get("token", ""))
     if len(coincidencias) == 1:
         return coincidencias[0]
     if len(coincidencias) > 1:
@@ -561,7 +558,6 @@ def procesar_expediente_virtual(vexp, config: dict,
                                 maestro_por_token: dict[str, dict],
                                 maestro: list[dict],
                                 bd_real: dict[str, dict],
-                                anonimizador: Optional[Anonimizador],
                                 analizar_firmas: bool = True) -> tuple[dict, dict, Optional[str]]:
     """Procesa un expediente virtual (Titulada Virtual) y devuelve (fila, detalle, token)."""
     ingesta = config.get("ingesta", {})
@@ -607,14 +603,12 @@ def procesar_expediente_virtual(vexp, config: dict,
         numero_real = _buscar_documento_por_nombre_bd(vexp.carpeta, bd_real)
 
     token = None
-    if numero_real and anonimizador is not None and anonimizador.disponible:
-        token = anonimizador.tokenizar_documento(numero_real)
     if not token:
-        token = _buscar_token_por_nombre_en_ficha(vexp, maestro, anonimizador)
+        token = _buscar_token_por_nombre_en_ficha(vexp, maestro)
 
     huerfano = token is None
     if huerfano:
-        expediente.numero_documento = _identificador_anonimo(vexp.clave)
+        expediente.numero_documento = token or "SIN_IDENTIFICAR"
     else:
         expediente.numero_documento = token
 
@@ -664,7 +658,7 @@ def procesar_expediente_virtual(vexp, config: dict,
 
 
 def _ejecutar_titulada_virtual(config: dict, args, bd_real: dict[str, dict],
-                               anonimizador: Optional[Anonimizador]) -> tuple[list[dict], list[dict], Path]:
+                               ) -> tuple[list[dict], list[dict], Path]:
     """Escaneo rutinario incremental de la jerarquia Titulada Virtual.
 
     Returns:
@@ -711,7 +705,7 @@ def _ejecutar_titulada_virtual(config: dict, args, bd_real: dict[str, dict],
                 continue
 
         fila, detalle_exp, token = procesar_expediente_virtual(
-            vexp, config, maestro_por_token, maestro, bd_real, anonimizador,
+            vexp, config, maestro_por_token, maestro, bd_real,
             analizar_firmas=not args.sin_firmas,
         )
         if args.solo_aprendiz and fila["NUMERO_DOCUMENTO"] != args.solo_aprendiz:
@@ -800,9 +794,9 @@ def main(argv: Optional[list[str]] = None) -> int:
         config["ingesta"]["modalidad"] = args.modalidad
     modalidad = config["ingesta"].get("modalidad", "subcarpetas")
 
-    # Anonimizador institucional (llave compartida con Power BI / GitHub Pages)
+    
     config_pbi = config.get("pbi", {})
-    anonimizador = Anonimizador(config_pbi["ruta_llave"]) if config_pbi.get("ruta_llave") else None
+    
 
     # 1. BD Etapa Productiva (datos reales, uso interno)
     bd = cargar_base_datos(rutas.get("base_datos_aprendices"), config.get("bd", {}))
@@ -816,7 +810,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     # ---------------------------------------------------------------- ingesta
     if modalidad == "titulada_virtual":
         filas, detalle_virtual, raiz_virtual, reutilizados = _ejecutar_titulada_virtual(
-            config, args, bd, anonimizador
+            config, args, bd
         )
         detalle_global = {
             "generado": datetime.now().isoformat(),
@@ -882,7 +876,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         escribir_csv_powerbi(
             filas,
             config_pbi["ruta_salida"],
-            anonimizador=anonimizador,
+            
             ya_tokenizado=(modalidad == "titulada_virtual"),
             bitacoras_requeridas=int(config.get("reglas", {}).get("bitacoras_requeridas", 6)),
             permitir_identificacion_real=bool(
@@ -897,8 +891,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     if config_dash.get("activo") and filas:
         if modalidad == "titulada_virtual":
             filas_publicas = filas  # ya tokenizadas por la canalizacion
-        elif anonimizador is not None and anonimizador.disponible:
-            filas_publicas = [_anonimizar_fila_para_publicacion(f, anonimizador) for f in filas]
+        
+            
         else:
             log.warning("Dashboard web omitido: sin llave de anonimizacion para "
                         "proteger los datos (GOR-POL-006).")

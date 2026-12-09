@@ -292,12 +292,106 @@ def _evidencia_estructural(pagina, roi_pt: tuple[float, float, float, float]) ->
     return evidencias
 
 
+def _detectar_firma_office(ruta: Path, nombre_zona: str, config_zona: dict,
+                           umbral_densidad: float) -> ResultadoFirma:
+    """Evalua una zona de firma en formatos nativos Office (.xlsx, .docx).
+
+    Localiza el ancla textual en celdas/parrafos/tablas y verifica si existe
+    contenido diligenciado o imagenes incrustadas en la zona de firma.
+    """
+    resultado = ResultadoFirma(zona=nombre_zona, umbral_densidad=umbral_densidad)
+    anclas = [a.lower().strip() for a in config_zona.get("anclas", []) if a]
+    ext = ruta.suffix.lower()
+
+    try:
+        if ext in {".xlsx", ".xlsm"}:
+            import warnings
+            import openpyxl
+
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                wb = openpyxl.load_workbook(str(ruta), data_only=True)
+            try:
+                for idx_h, nombre_hoja in enumerate(wb.sheetnames):
+                    if "instruc" in nombre_hoja.lower() or "aviso" in nombre_hoja.lower():
+                        continue
+                    ws = wb[nombre_hoja]
+                    max_r = min(ws.max_row or 1, 120)
+                    max_c = min(ws.max_column or 1, 30)
+                    for r in range(1, max_r + 1):
+                        for c in range(1, max_c + 1):
+                            val = ws.cell(r, c).value
+                            if val is None:
+                                continue
+                            txt = re.sub(r"\s+", " ", str(val)).lower().strip()
+                            if any(a in txt for a in anclas):
+                                resultado.ancla_localizada = True
+                                resultado.pagina = idx_h + 1
+                                # Revisar celdas vecinas arriba/abajo/derecha (sin ser otra etiqueta)
+                                tiene_valor = False
+                                for dr in (-2, -1, 1, 2):
+                                    nr = r + dr
+                                    if 1 <= nr <= max_r:
+                                        v_vec = ws.cell(nr, c).value
+                                        if v_vec is not None:
+                                            s_vec = str(v_vec).strip()
+                                            if s_vec and not any(k in s_vec.lower() for k in ("firma", "nota", "rol:", "anexo", "con el diligenciamiento")):
+                                                tiene_valor = True
+                                                break
+                                if tiene_valor:
+                                    resultado.evidencias.append("trazos_vectoriales")
+                                    resultado.tiene_firma = True
+                                    resultado.detalle = "firma/aval registrado en celda de firma Excel"
+                                else:
+                                    resultado.detalle = "casilla de firma Excel localizada en blanco"
+                                return resultado
+            finally:
+                wb.close()
+
+        elif ext == ".docx":
+            import zipfile
+            from docx import Document
+
+            doc = Document(str(ruta))
+            for tabla in doc.tables[:15]:
+                for r_idx, fila in enumerate(tabla.rows):
+                    for c_idx, celda in enumerate(fila.cells):
+                        txt = re.sub(r"\s+", " ", celda.text or "").lower().strip()
+                        if any(a in txt for a in anclas):
+                            resultado.ancla_localizada = True
+                            resultado.pagina = 1
+                            # Verificar si la celda o la fila superior contiene drawing/imagen o firma textual
+                            xml_celda = celda._tc.xml
+                            tiene_img = ("w:drawing" in xml_celda) or ("w:pict" in xml_celda)
+                            if not tiene_img and r_idx > 0:
+                                celda_arriba = tabla.rows[r_idx - 1].cells[min(c_idx, len(tabla.rows[r_idx - 1].cells) - 1)]
+                                xml_arriba = celda_arriba._tc.xml
+                                txt_arriba = (celda_arriba.text or "").strip()
+                                if ("w:drawing" in xml_arriba) or ("w:pict" in xml_arriba):
+                                    tiene_img = True
+                                elif txt_arriba and not any(k in txt_arriba.lower() for k in ("firma", "observacion", "compromiso", "momento", "concertacion")):
+                                    tiene_img = True
+                            if tiene_img:
+                                resultado.evidencias.append("objeto_imagen")
+                                resultado.tiene_firma = True
+                                resultado.detalle = "firma detectada en tabla Word"
+                            else:
+                                resultado.detalle = "casilla de firma Word localizada en blanco"
+                            return resultado
+
+        resultado.detalle = "no se localizo la ancla textual de la caja de firma"
+        return resultado
+    except Exception as exc:  # noqa: BLE001
+        resultado.detalle = f"error de analisis Office: {exc}"
+        return resultado
+
+
 def detectar_firma_en_zona(ruta_pdf: str | Path, tipo_formato: str, nombre_zona: str,
                            config_zona: dict, config_firmas: dict) -> ResultadoFirma:
-    """Analiza UNA zona de firma de un documento PDF.
+    """Analiza UNA zona de firma de un documento PDF, Excel (.xlsx) o Word (.docx).
 
     Args:
-        ruta_pdf: ruta del archivo PDF.
+        ruta_pdf: ruta del archivo.
         tipo_formato: F023 | F147 | F165 (define regla de pagina y anclas).
         nombre_zona: identificador de la caja (ej. FIRMA_INSTRUCTOR).
         config_zona: config de la caja {"anclas": [...]}.
@@ -306,9 +400,14 @@ def detectar_firma_en_zona(ruta_pdf: str | Path, tipo_formato: str, nombre_zona:
     Returns:
         ResultadoFirma con el veredicto y las evidencias.
     """
+    umbral = float(config_firmas.get("umbral_densidad", UMBRAL_DENSIDAD_DEFAULT))
+    ruta_path = Path(ruta_pdf)
+    if ruta_path.suffix.lower() in {".xlsx", ".xlsm", ".docx"}:
+        return _detectar_firma_office(ruta_path, nombre_zona, config_zona, umbral)
+
     resultado = ResultadoFirma(
         zona=nombre_zona,
-        umbral_densidad=float(config_firmas.get("umbral_densidad", UMBRAL_DENSIDAD_DEFAULT)),
+        umbral_densidad=umbral,
     )
     doc = _abrir_pdf(ruta_pdf)
     try:

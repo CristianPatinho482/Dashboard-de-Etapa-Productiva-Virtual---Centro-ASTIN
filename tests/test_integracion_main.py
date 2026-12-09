@@ -65,7 +65,7 @@ def _crear_expediente_completo(carpeta: Path) -> None:
 
 
 def _config_prueba(tmp_path: Path) -> Path:
-    from tests.test_anonimizador import _crear_llave_prueba
+    # Import removed: anonymizer removed
 
     config = json.loads(CONFIG_PROYECTO.read_text(encoding="utf-8"))
     config["rutas"]["origen_datos"] = str(tmp_path / "expedientes")
@@ -271,7 +271,7 @@ def _crear_arbol_titulada_virtual(carpeta: Path) -> None:
 
 
 def _config_prueba_virtual(tmp_path: Path) -> Path:
-    from tests.test_anonimizador import _crear_llave_prueba
+    # Import removed: anonymizer removed
 
     config = json.loads(CONFIG_PROYECTO.read_text(encoding="utf-8"))
     config["rutas"]["salida_csv"] = str(tmp_path / "output" / "revision_auditoria.csv")

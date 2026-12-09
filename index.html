@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría Documental de Etapa Productiva</title>
+<script>
+/* IMPORTANTE: la configuracion de Tailwind DEBE definirse ANTES de cargar el
+   CDN; de lo contrario los colores personalizados no se registran y los
+   elementos quedan sin fondo (texto blanco sobre fondo blanco). */
+tailwind.config = { theme: { extend: { colors: {
+  sena: '##006633', senaazul: '##2F5496', senaamarillo: '##FDC300',
+  senarojo: '##B3261E', senaoscuro: '##00304D'
+} } } };
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>
+/* Datos embebidos como respaldo: al abrir el archivo localmente (file://)
+   el navegador bloquea fetch(), por lo que el dashboard usa esta copia.
+   Al servirse por HTTP (GitHub Pages) app.js prefiere data_dashboard.json. */
+window.__DATOS_DASHBOARD__ = {"metadata": {"generado": "2026-12-09T17:21:29", "ultima_actualizacion": "2026-12-09 17:19:40", "titulo": "Auditoría Documental de Etapa Productiva", "subtitulo": "ETAPA PRODUCTIVA | CENTRO ASTIN | SENA", "fuente": "Sistema Automatizado de Auditoría Documental", "paleta": {"verde": "#006633", "azul": "#2F5496", "amarillo": "#FDC300", "rojo": "#B3261E", "oscuro": "#00304D", "gris": "#5B6B7F"}, "bitacoras_requeridas": 6}, "kpis": {"total_aprendices": 2, "al_dia": 0, "pct_cumplimiento": 0.0, "incompletos": 2, "sin_carpeta": 0, "en_revision": 0, "rechazados": 0, "alertas_arl": 2, "alertas_firmas": 1, "alertas_criticas": 3}, "por_programa": [{"etiqueta": "Sin programa", "total": 2, "al_dia": 0, "incompleto": 2, "rechazado": 0, "en_revision": 0, "sin_carpeta": 0, "pct_cumplimiento": 0.0}], "por_ficha": [{"etiqueta": "Sin ficha", "total": 2, "al_dia": 0, "incompleto": 2, "rechazado": 0, "en_revision": 0, "sin_carpeta": 0, "pct_cumplimiento": 0.0}], "hallazgos": [{"hallazgo": "Bitácoras mensuales incompletas", "cantidad": 2}, {"hallazgo": "Falta firma del instructor (F-023)", "cantidad": 1}, {"hallazgo": "Falta firma del aprendiz (F-023)", "cantidad": 0}, {"hallazgo": "Falta firma del co-formador (F-023)", "cantidad": 1}, {"hallazgo": "ARL inválida (fecha posterior al inicio)", "cantidad": 2}, {"hallazgo": "Sin certificado de afiliación ARL", "cantidad": 2}, {"hallazgo": "Falta Formato GFPI-F-165", "cantidad": 0}, {"hallazgo": "F-165 sin visto bueno de Coordinación", "cantidad": 0}, {"hallazgo": "Pendiente carta de certificación empresarial", "cantidad": 2}, {"hallazgo": "Sin carpeta de evidencias en OneDrive", "cantidad": 0}], "instructores": [], "aprendices": [{"identificacion": "109876543", "nombre": "", "programa": "Sin programa", "ficha": "Sin ficha", "alternativa": "", "estado": "Incompleto", "bitacoras_cargadas": 0, "bitacoras_faltantes": 6, "firma_f023": true, "arl_valida": false, "arl_estado": "Inconsistencia", "instructor": "", "observaciones": "Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6.", "fecha_escaneo": "2026-12-09 17:19:40", "sin_carpeta": false}, {"identificacion": "1077665544", "nombre": "", "programa": "Sin programa", "ficha": "Sin ficha", "alternativa": "", "estado": "Incompleto", "bitacoras_cargadas": 0, "bitacoras_faltantes": 6, "firma_f023": false, "arl_valida": false, "arl_estado": "Inconsistencia", "instructor": "", "observaciones": "Falta la firma del instructor de seguimiento en el Formato GFPI-F-023. | Falta la firma del co-formador/empresa en el Formato GFPI-F-023. | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6.", "fecha_escaneo": "2026-12-09 17:19:40", "sin_carpeta": false}]};
+</script>
+<style>
+  /* Fondo y tipografia alineados con el tema SENA ASTIN 2026 del informe PBI */
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #F6F6F6; color: #00304D; }
+  .kpi-valor { font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
+  .chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .72rem; font-weight: 600; }
+  #tabla-seguimiento tbody tr:nth-child(even) { background: #F6F6F6; }
+  #tabla-seguimiento tbody tr:hover { background: #EAF1F6; }
+  .oculto { display: none !important; }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+<!-- Encabezado institucional (mismo esquema del informe Power BI:
+     fondo #00304D, isotipo SENA-ASTIN, titulo blanco, subtitulo #D8E7EC) -->
+<header style="background:#00304D; box-shadow:0 2px 6px rgba(0,0,0,.25)">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center gap-4">
+    <img src="assets/isotipo_sena_astin.png" alt="SENA ASTIN"
+         class="w-14 h-14 rounded-full object-contain bg-white p-1 shrink-0"
+         onerror="this.style.display='none';document.getElementById('isotipo-fallback').style.display='flex';">
+    <div id="isotipo-fallback" class="w-14 h-14 rounded-full bg-white/15 border-2 border-white/60 items-center justify-center font-black text-white shrink-0" style="display:none">SENA</div>
+    <div class="min-w-0">
+      <h1 class="text-xl md:text-2xl font-bold leading-tight"
+          style="color:#FFFFFF; font-family:'Segoe UI Semibold', 'Segoe UI', sans-serif;">AUDITORÍA DOCUMENTAL</h1>
+      <p class="text-xs md:text-sm" style="color:#D8E7EC">ETAPA PRODUCTIVA | CENTRO ASTIN | SENA</p>
+      <p class="text-[11px] mt-1 font-medium" style="color:#FDC300">Última actualización: <span id="ultima-actualizacion">—</span></p>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-8 space-y-8">
+
+  <!-- KPI -->
+  <section id="kpis" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4"></section>
+
+  <!-- Graficos -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white rounded-xl shadow p-5 border border-slate-200">
+      <h2 class="font-semibold text-senaoscuro mb-2">Cumplimiento por Programa</h2>
+      <div id="grafico-programa" class="h-80 w-full"></div>
+    </div>
+    <div class="bg-white rounded-xl shadow p-5 border border-slate-200">
+      <h2 class="font-semibold text-senaoscuro mb-2">Tipología de Hallazgos</h2>
+      <div id="grafico-hallazgos" class="h-80 w-full"></div>
+    </div>
+  </section>
+
+  <section class="bg-white rounded-xl shadow p-5 border border-slate-200">
+    <h2 class="font-semibold text-senaoscuro mb-2">Cumplimiento por Ficha</h2>
+    <div id="grafico-ficha" class="h-96 w-full"></div>
+  </section>
+
+  <!-- Seguimiento -->
+  <section class="bg-white rounded-xl shadow p-5 border border-slate-200">
+    <div class="flex flex-wrap items-center gap-3 mb-4">
+      <h2 class="font-semibold text-senaoscuro mr-auto">Seguimiento por Aprendiz</h2>
+      <input id="buscador" type="search" placeholder="Buscar aprendiz, ficha, observación…"
+             class="border border-slate-300 rounded-lg px-3 py-2 text-sm w-72 focus:outline-none focus:ring-2 focus:ring-sena">
+      <select id="filtro-programa" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+      <select id="filtro-ficha" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+      <select id="filtro-estado" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+      <select id="filtro-instructor" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+    </div>
+    <div class="overflow-x-auto max-h-[560px] overflow-y-auto">
+      <table id="tabla-seguimiento" class="w-full text-sm">
+        <thead class="sticky top-0" style="background:#00304D; color:#FFFFFF">
+          <tr>
+            <th class="px-3 py-2 text-left">Identificación</th>
+            <th class="px-3 py-2 text-left">Aprendiz</th>
+            <th class="px-3 py-2 text-left">Programa</th>
+            <th class="px-3 py-2 text-left">Ficha</th>
+            <th class="px-3 py-2 text-left">Alternativa</th>
+            <th class="px-3 py-2 text-left">Estado</th>
+            <th class="px-3 py-2 text-center">Bitácoras</th>
+            <th class="px-3 py-2 text-center">Firma F-023</th>
+            <th class="px-3 py-2 text-center">ARL</th>
+            <th class="px-3 py-2 text-left min-w-[260px]">Observaciones / recomendaciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p id="contador-registros" class="text-xs text-slate-500 mt-3"></p>
+  </section>
+
+</main>
+
+<footer style="background:#00304D; color:#D8E7EC" class="text-xs text-center py-4">
+  Sistema Automatizado de Auditoría Documental de Etapa Productiva · SENA Centro ASTIN · Generado automáticamente por la canalización Python
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

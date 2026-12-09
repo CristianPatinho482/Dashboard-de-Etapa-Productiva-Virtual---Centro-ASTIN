@@ -115,15 +115,15 @@ REGEX_PERIODO_BITACORA = re.compile(
     re.IGNORECASE,
 )
 REGEX_FECHA_INICIO_EP = re.compile(
-    r"FECHA\s+INICIO\s+(?:DE\s+)?ETAPA\s+PRODUCTIVA\s*[:\s]*(\d{1,2}/\d{1,2}/\d{2,4})",
+    r"FECHA\s+INICIO\s+(?:DE\s+)?ETAPA\s+PRODUCTIVA\s*[:\s]*(?:\(\s*DD/MM/AA(?:AA)?\s*\)\s*)?(\d{1,2}/\d{1,2}/\d{2,4})",
     re.IGNORECASE,
 )
 REGEX_FECHA_FIN_EP = re.compile(
-    r"FECHA\s+FIN\s+(?:DE\s+)?ETAPA\s+PRODUCTIVA\s*[:\s]*(\d{1,2}/\d{1,2}/\d{2,4})",
+    r"FECHA\s+FIN\s+(?:DE\s+)?(?:LA\s+EJECUCI[ÓO]N\s+DE\s+LA\s+)?ETAPA\s+PRODUCTIVA\s*[:\s]*(?:\(\s*DD/MM/AA(?:AA)?\s*\)\s*)?(\d{1,2}/\d{1,2}/\d{2,4})",
     re.IGNORECASE,
 )
 REGEX_FECHA_AFILIACION_ARL = re.compile(
-    r"FECHA\s+DE\s+AFILIACI[ÓO]N\s+(?:A\s+LA\s+)?ARL\s*[:\s]*(\d{1,2}/\d{1,2}/\d{2,4})",
+    r"FECHA\s+DE\s+(?:AFILIACI[ÓO]N|INGRESO)\s+(?:A\s+LA\s+)?ARL(?:\s*\(\s*SI\s+APLICA\s*\))?\s*[:\s]*(?:\(\s*DD/MM/AA(?:AA)?\s*\)\s*)?(\d{1,2}/\d{1,2}/\d{2,4})",
     re.IGNORECASE,
 )
 # Patrones para certificados de ARL emitidos por la aseguradora
@@ -230,10 +230,106 @@ def _copiar_placeholder(ruta: Path) -> Path:
     return destino
 
 
-def extraer_texto_archivo(ruta: str | Path, max_paginas: int = 2) -> str:
-    """Extrae el texto de un PDF o imagen con tolerancia a fallos.
+def _formatear_celda_excel(valor) -> str:
+    """Convierte un valor de celda Excel a texto legible (fechas -> DD/MM/AAAA)."""
+    if valor is None:
+        return ""
+    if isinstance(valor, datetime):
+        return valor.strftime("%d/%m/%Y")
+    if isinstance(valor, float) and valor.is_integer():
+        return str(int(valor))
+    return str(valor).strip()
 
-    Estrategia: PyMuPDF -> pdfplumber (fallback PDF) -> OCR (imagenes, opcional).
+
+def _extraer_texto_xlsx(ruta: Path) -> str:
+    """Extrae texto estructurado de un libro Excel (.xlsx/.xlsm) oficial SENA.
+
+    Prioriza las hojas de formulario diligenciable sobre las de instrucciones y
+    emite tanto las filas horizontales como los pares verticales (etiqueta en
+    fila N, valor en fila N+1) para preservar la relacion campo->valor de los
+    formatos GFPI-F-165 y GFPI-F-147.
+    """
+    import warnings
+    import openpyxl
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        wb = openpyxl.load_workbook(str(ruta), data_only=True)
+
+    try:
+        def _prioridad_hoja(nombre: str) -> int:
+            n = nombre.lower()
+            if "aviso" in n or "lista" in n or n == "hoja1":
+                return 3
+            if "instruc" in n:
+                return 2
+            if any(k in n for k in ("indiv", "bitacora", "bitácora", "formato", "seleccion", "selección")):
+                return 0
+            return 1
+
+        hojas = sorted(wb.sheetnames, key=_prioridad_hoja)
+        partes: list[str] = []
+        pares_verticales: list[str] = []
+
+        for nombre in hojas:
+            if _prioridad_hoja(nombre) >= 3:
+                continue
+            ws = wb[nombre]
+            max_r = min(ws.max_row or 1, 120)
+            max_c = min(ws.max_column or 1, 40)
+            for r in range(1, max_r + 1):
+                fila_txt: list[str] = []
+                for c in range(1, max_c + 1):
+                    texto_celda = _formatear_celda_excel(ws.cell(r, c).value)
+                    if not texto_celda:
+                        continue
+                    fila_txt.append(texto_celda)
+                    if r < max_r and _prioridad_hoja(nombre) == 0:
+                        texto_abajo = _formatear_celda_excel(ws.cell(r + 1, c).value)
+                        if texto_abajo and texto_abajo != texto_celda:
+                            pares_verticales.append(f"{texto_celda}: {texto_abajo}")
+                if fila_txt:
+                    partes.append(" ".join(fila_txt))
+        return "\n".join(partes + pares_verticales)
+    finally:
+        wb.close()
+
+
+def _extraer_texto_docx(ruta: Path) -> str:
+    """Extrae texto de parrafos y tablas de un documento Word (.docx) oficial SENA."""
+    from docx import Document
+
+    doc = Document(str(ruta))
+    partes: list[str] = []
+    for parrafo in doc.paragraphs:
+        txt = parrafo.text.strip()
+        if txt:
+            partes.append(txt)
+    for tabla in doc.tables[:15]:
+        for fila in tabla.rows:
+            vistos: set[int] = set()
+            celdas_fila: list[str] = []
+            for celda in fila.cells:
+                ident = id(celda._tc)
+                if ident in vistos:
+                    continue
+                vistos.add(ident)
+                txt = celda.text.strip()
+                if txt:
+                    celdas_fila.append(txt)
+            if celdas_fila:
+                partes.append(" ".join(celdas_fila))
+    return "\n".join(partes)
+
+
+def extraer_texto_archivo(ruta: str | Path, max_paginas: int = 2) -> str:
+    """Extrae el texto de un PDF, Word (.docx), Excel (.xlsx) o imagen con tolerancia a fallos.
+
+    Estrategia:
+    - PDF: PyMuPDF -> pdfplumber (fallback PDF).
+    - Excel (.xlsx/.xlsm): openpyxl con priorizacion de hojas de formulario y pares verticales.
+    - Word (.docx): python-docx (parrafos + tablas principales).
+    - Imagenes: OCR opcional via pytesseract.
     Si el archivo es un placeholder de OneDrive, se copia a disco local primero.
     """
     ruta = Path(ruta)
@@ -255,6 +351,20 @@ def extraer_texto_archivo(ruta: str | Path, max_paginas: int = 2) -> str:
                 except Exception as exc:  # noqa: BLE001
                     log.debug("pdfplumber fallo para '%s': %s", ruta.name, exc)
             return texto
+        if extension in {".xlsx", ".xlsm"}:
+            try:
+                return _extraer_texto_xlsx(ruta_lectura)
+            except PermissionError:
+                ruta_lectura = _copiar_placeholder(ruta)
+                limpiar_temp = True
+                return _extraer_texto_xlsx(ruta_lectura)
+        if extension == ".docx":
+            try:
+                return _extraer_texto_docx(ruta_lectura)
+            except PermissionError:
+                ruta_lectura = _copiar_placeholder(ruta)
+                limpiar_temp = True
+                return _extraer_texto_docx(ruta_lectura)
         if extension in {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"}:
             return _extraer_texto_ocr(ruta)
         return ""

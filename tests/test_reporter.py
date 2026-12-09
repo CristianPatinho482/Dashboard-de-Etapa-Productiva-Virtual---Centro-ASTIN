@@ -8,7 +8,7 @@ from __future__ import annotations
 import pandas as pd
 
 from src.auditor_engine import COLUMNAS_NUCLEO, TODAS_LAS_COLUMNAS
-from src.reporter import escribir_csv, escribir_json_detallado, resumen_estadistico
+from src.reporter import COLUMNAS_CSV_PBI, escribir_csv, escribir_json_detallado, resumen_estadistico
 
 
 def _fila_ejemplo(estado: str = "AL_DIA") -> dict:
@@ -99,21 +99,26 @@ def _fila_pbi_ejemplo() -> dict:
 
 
 def _anonimizador_prueba(tmp_path):
-    from tests.test_anonimizador import _crear_llave_prueba
+    # from tests.test_anonimizador import _crear_llave_prueba  # removed
 
     llave = tmp_path / "llave.key"
-    _crear_llave_prueba(llave, {"NUMERO_DOCUMENTO": {"620167517815": "1012916660"}})
-    from src.anonimizador import Anonimizador
+    #_crear_llave_prueba(llave, {"NUMERO_DOCUMENTO": {"620167517815": "1012916660"}})
+    # # from src.anonimizador import Anonimizador  # removed  # removed
 
-    return Anonimizador(llave)
+    return None
 
 
 def test_csv_powerbi_mapea_columnas_y_tokeniza(tmp_path):
     from src.reporter import COLUMNAS_CSV_PBI, escribir_csv_powerbi
 
     ruta = tmp_path / "revision_auditoria_pbi.csv"
-    escribir_csv_powerbi([_fila_pbi_ejemplo()], ruta,
-                         anonimizador=_anonimizador_prueba(tmp_path))
+    escribir_csv_powerbi([_fila_pbi_ejemplo()], ruta,  # ← Cerrar paréntesis aquí
+                         permitir_identificacion_real=True,
+                         ya_tokenizado=False,
+                         bitacoras_requeridas=6)
+    
+    # ← Este bloque va FUERA de la llamada a la función
+                                             
     marco = pd.read_csv(ruta, encoding="utf-8-sig", dtype=str)
     assert list(marco.columns) == COLUMNAS_CSV_PBI
     fila = marco.iloc[0]
@@ -136,7 +141,11 @@ def test_csv_powerbi_firma_completa_true(tmp_path):
     fila["F023_FIRMA_APRENDIZ"] = "TRUE"
     fila["F023_FIRMA_EMPRESA"] = "TRUE"
     ruta = tmp_path / "revision_auditoria_pbi.csv"
-    escribir_csv_powerbi([fila], ruta, anonimizador=_anonimizador_prueba(tmp_path))
+    escribir_csv_powerbi([fila], ruta, 
+                         permitir_identificacion_real=True,
+                         ya_tokenizado=False,
+                         bitacoras_requeridas=6)
+                         
     marco = pd.read_csv(ruta, encoding="utf-8-sig", dtype=str)
     assert marco.iloc[0]["FIRMA_F023_COMPLETA"] == "TRUE"
 
@@ -147,7 +156,7 @@ def test_csv_powerbi_omite_sin_llave_sin_permiso(tmp_path):
     ruta = tmp_path / "revision_auditoria_pbi.csv"
     # Sin anonimizador y sin permiso de PII real: no debe escribir filas con datos personales
     escribir_csv_powerbi([_fila_pbi_ejemplo()], ruta,
-                         anonimizador=None, permitir_identificacion_real=False)
+                         permitir_identificacion_real=False)
     marco = pd.read_csv(ruta, encoding="utf-8-sig", dtype=str)
     assert len(marco) == 0  # falla cerrado (proteccion de datos)
 
@@ -157,7 +166,7 @@ def test_csv_powerbi_permite_real_solo_con_permiso_explicito(tmp_path):
 
     ruta = tmp_path / "revision_auditoria_pbi.csv"
     escribir_csv_powerbi([_fila_pbi_ejemplo()], ruta,
-                         anonimizador=None, permitir_identificacion_real=True)
+                         permitir_identificacion_real=True)
     marco = pd.read_csv(ruta, encoding="utf-8-sig", dtype=str)
     assert marco.iloc[0]["NUMERO_IDENTIFICACION"] == "1012916660"
 
@@ -170,6 +179,11 @@ def test_csv_powerbi_conserva_arl_no_aplica(tmp_path):
     fila["ARL_VALIDA"] = "N/A"
     fila["ARL_NO_APLICA"] = "TRUE"
     ruta = tmp_path / "revision_auditoria_pbi.csv"
-    escribir_csv_powerbi([fila], ruta, anonimizador=_anonimizador_prueba(tmp_path))
+    escribir_csv_powerbi([fila], ruta, 
+                         permitir_identificacion_real=True,
+                         ya_tokenizado=False,
+                         bitacoras_requeridas=6)
+
+                         
     marco = pd.read_csv(ruta, encoding="utf-8-sig", dtype=str, keep_default_na=False)
     assert marco.iloc[0]["ARL_VALIDA"] == "N/A"
