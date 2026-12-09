@@ -1,0 +1,135 @@
+{
+  "_comentario_general": "Archivo de configuracion unico del sistema. Ninguna ruta debe estar hardcodeada en el codigo Python: todas se leen desde este archivo. Los valores opcionales pueden omitirse y el codigo usa valores por defecto.",
+  "rutas": {
+    "origen_datos": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\BACKUP DISCO\\Mis Documentos\\AREA LABORAL\\SENA\\Contrato 2026 - SENA\\Seguimiento Etapa Productiva",
+    "base_datos_aprendices": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\BACKUP DISCO\\Mis Documentos\\AREA LABORAL\\SENA\\Contrato 2026 - SENA\\Seguimiento Etapa Productiva\\BASE DE DATOS ETAPA PRODUCTIVA.xlsx",
+    "salida_csv": "output\\revision_auditoria.csv",
+    "salida_json": "output\\auditoria_detallada.json",
+    "salida_informe_md": "output\\informe_auditoria.md",
+    "carpeta_logs": "logs",
+    "cache_estado": "output\\cache_estado.json",
+    "carpeta_temporal": null
+  },
+  "ingesta": {
+    "_comentario_modalidad": "subcarpetas: cada subcarpeta del origen es un expediente de aprendiz. plano: los archivos sueltos en la raiz del origen se tratan como un unico expediente.",
+    "modalidad": "subcarpetas",
+    "excluir_carpetas": ["SENA_Agente_ASTIN", "logs", "output", ".git"],
+    "excluir_archivos": ["*cifrado*", "BASE DE DATOS*", "*.key", "*.xlsx", "*.csv", "*.docx"],
+    "extensiones_validas": [".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"],
+    "max_paginas_texto": 2,
+    "idempotente": true
+  },
+  "clasificacion": {
+    "_comentario_patrones": "La matriz canonica de regex vive en MEMORY.md seccion 2 y en src/classifier.py. Aqui solo se permiten patrones adicionales (opcional) y ajustes de prioridad.",
+    "patrones_extra": {},
+    "bonus_codigo_formulario": 15
+  },
+  "firmas": {
+    "dpi_render": 150,
+    "umbral_densidad": 0.035,
+    "umbral_intensidad_pixel": 230,
+    "ignorar_lineas_rectas": true,
+    "buscar_arriba_del_ancla": true,
+    "buscar_abajo_del_ancla": false,
+    "zonas": {
+      "F023": {
+        "_comentario": "Anclas textuales de las 3 cajas de firma al pie (ultima pagina). ROI en puntos PDF relativa al ancla.",
+        "pagina": "ultima",
+        "alto_roi_pt": 64,
+        "separacion_ancla_pt": 6,
+        "expansion_horizontal_factor": 0.35,
+        "cajas": {
+          "FIRMA_APRENDIZ":   { "anclas": ["Firma del aprendiz"] },
+          "FIRMA_INSTRUCTOR": { "anclas": ["Firma del instructor de seguimiento", "Firma instructor de seguimiento"] },
+          "FIRMA_COFORMADOR": { "anclas": ["Firma del ente co-formador", "Firma del co-formador", "Firma del jefe inmediato"] }
+        }
+      },
+      "F147": {
+        "_comentario": "Anclas de firma de la bitacora quincenal (pagina donde se encuentren las anclas).",
+        "pagina": "cualquiera",
+        "alto_roi_pt": 64,
+        "separacion_ancla_pt": 6,
+        "expansion_horizontal_factor": 0.35,
+        "cajas": {
+          "FIRMA_APRENDIZ":   { "anclas": ["Firma del aprendiz"] },
+          "FIRMA_INSTRUCTOR": { "anclas": ["Firma del instructor de seguimiento", "Firma instructor de seguimiento"] },
+          "FIRMA_COFORMADOR": { "anclas": ["Firma del ente co-formador", "Firma del co-formador", "Firma del jefe inmediato"] }
+        }
+      },
+      "F165": {
+        "_comentario": "Visto bueno de la Coordinacion Academica: firma de quien avala y firma del aprendiz.",
+        "pagina": "ultima",
+        "alto_roi_pt": 64,
+        "separacion_ancla_pt": 6,
+        "expansion_horizontal_factor": 0.35,
+        "cajas": {
+          "FIRMA_APRENDIZ":  { "anclas": ["Nombre y firma del aprendiz"] },
+          "FIRMA_AVAL":      { "anclas": ["Nombre y firma de quien avala", "Nombre y firma de quien avala (Coordinador"] }
+        }
+      }
+    }
+  },
+  "reglas": {
+    "_comentario": "Directiva del centro: los seguimientos de Etapa Productiva son MENSUALES (6), no quincenales. Ademas, la alternativa PROYECTO PRODUCTIVO no exige certificado ARL.",
+    "bitacoras_requeridas": 6,
+    "arl_no_aplica_proyecto_productivo": true,
+    "requiere_firma_aprendiz_f023": true,
+    "requiere_firma_instructor_f023": true,
+    "requiere_firma_empresa_f023": true,
+    "requiere_visto_bueno_f165": true,
+    "requiere_firmas_bitacoras": true,
+    "requiere_carta_empresa": true
+  },
+  "bd": {
+    "hoja": null,
+    "columnas": {
+      "ficha": "FICHA",
+      "numero_documento": "NUMERO_DOCUMENTO",
+      "nombre": "NOMBRE",
+      "primer_apellido": "PRIMER_APELLIDO",
+      "segundo_apellido": "SEGUNDO_APELLIDO",
+      "programa": "PROGRAMA",
+      "alternativa": "ALTERNATIVA REGISTRADA",
+      "fecha_inicio_ep": "FECHA INICIO ETAPA PRODUCTIVA",
+      "fecha_fin_ep": "FECHA FIN ETAPA PRODUCTIVA",
+      "fecha_afil_arl": "FECHA DE AFILIACIÓN ARL (SENA)",
+      "instructor_seguimiento_1": "INSTRUCTOR DE SEGUIMIENTO 1"
+    }
+  },
+  "ingesta_virtual": {
+    "_comentario": "Modalidad Titulada Virtual: jerarquia Programa -> Ficha -> Carpeta de Aprendiz -> subcarpetas (alternativa/bitacora/seguimiento). El cruce con aprendices activos se hace contra el maestro cifrado.",
+    "raiz": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\Coordinacion Académica - TITULADA VIRTUAL",
+    "maestro_cifrado": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\BACKUP DISCO\\Mis Documentos\\AREA LABORAL\\SENA\\Contrato 2026 - SENA\\Seguimiento Etapa Productiva\\BASE DE DATOS ETAPA PRODUCTIVA_cifrado.csv",
+    "subcarpetas": {
+      "alternativa": ["alternativa", "seleccion", "selección"],
+      "bitacora": ["bitacora", "bitácoras"],
+      "seguimiento": ["seguimiento", "planeacion", "planeación", "f-023"],
+      "proyecto": ["proyecto", "productivo"]
+    },
+    "excluir_carpetas": ["base de datos", "bd", "reuniones", "cierre etapa lectiva", "juicios evaluativos", "consultorio de proyectos", "documentos soporte", "soporte ep"],
+    "incluir_sin_carpeta": true
+  },
+  "incremental": {
+    "_comentario": "Escaneo aperiódico: solo se reprocesan carpetas nuevas o modificadas.",
+    "activo": true,
+    "metodo": "mtime_size",
+    "estado": "data/estado_escaneo.json",
+    "log_rutinario": "data/logs/escaneo_rutinario.log"
+  },
+  "dashboard_web": {
+    "_comentario": "Dashboard estatico reescribible para GitHub Pages (dist/).",
+    "activo": true,
+    "dist": "dist",
+    "titulo": "Auditoría Documental de Etapa Productiva",
+    "subtitulo": "ETAPA PRODUCTIVA  |  CENTRO ASTIN · SENA",
+    "fuente": "Sistema Automatizado de Auditoría Documental (ETL Python + OCR)",
+    "plantillas": "templates"
+  },
+  "pbi": {
+    "_comentario": "Exportacion para el tablero Power BI (proyecto PBIP dentro de este mismo proyecto, en pbi_tablero/). La identificacion se tokeniza con la llave institucional (GOR-POL-006) para unirse al libro maestro protegido (hoja Datos_Protegidos).",
+    "activo": true,
+    "ruta_salida": "pbi_tablero\\revision_auditoria.csv",
+    "ruta_llave": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\BACKUP DISCO\\Mis Documentos\\AREA LABORAL\\SENA\\Contrato 2026 - SENA\\Seguimiento Etapa Productiva\\BASE DE DATOS ETAPA PRODUCTIVA_llave.key",
+    "permitir_identificacion_real_sin_llave": false
+  }
+}

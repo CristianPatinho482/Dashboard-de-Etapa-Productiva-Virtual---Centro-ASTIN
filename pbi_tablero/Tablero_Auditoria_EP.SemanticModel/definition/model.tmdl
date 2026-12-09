@@ -1,0 +1,29 @@
+model Model
+	culture: es-CO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Bridge_Instructor_Aprendiz","Dim_Calendario","Dim_Causa_Hallazgo","Dim_Estado_Auditoria","Dim_Instructor_Seguimiento","Dim_Programa_Ficha","Fact_Auditoria_Aprendices","_Medidas_Auditoria","pRutaProyecto","pRutaBaseDatos"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Bridge_Instructor_Aprendiz
+ref table Dim_Calendario
+ref table Dim_Causa_Hallazgo
+ref table Dim_Estado_Auditoria
+ref table Dim_Instructor_Seguimiento
+ref table Dim_Programa_Ficha
+ref table Fact_Auditoria_Aprendices
+ref table _Medidas_Auditoria
+ref table DateTableTemplate_367f63b7-8c82-4d7b-ab3f-322808b644a0
+ref table LocalDateTable_c5ab177e-bd2e-4e3d-b534-39af937b3a58
+ref table LocalDateTable_2a08c81f-6675-4bbe-9a08-d15c5c1cead7
+ref table LocalDateTable_3cbf57a7-d72d-45e2-8fb8-b48118c571c3
+
+ref cultureInfo es-CO
+

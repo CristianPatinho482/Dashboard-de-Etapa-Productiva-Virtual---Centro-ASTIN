@@ -1,0 +1,64 @@
+[INICIO DE PROMPT PARA OPENCODE - MODIFICACIÓN Y AMPLIACIÓN DEL PROYECTO DE AUDITORÍA]
+
+Actúa como un Arquitecto de Software Senior y Desarrollador Full-Stack experto en Python 3.12, Automatización de Procesos, OCR, PyMuPDF, Data Visualization (HTML5, Tailwind CSS, ECharts/Chart.js) y GitHub Pages.
+
+OBJETIVO PRINCIPAL:
+Actualiza y amplía el proyecto de software del "Sistema Automatizado de Auditoría Documental de Etapa Productiva (SENA Centro ASTIN)" ubicado en:
+"C:\Users\capatino\Documents\Sistema de auditoria etapa productiva ASTIN\"
+
+Debes implementar una arquitectura de ingesta jerárquica para la modalidad Titulada Virtual, una rutina de escaneo incremental/aperiódico, el cruce sistemático con la base de datos de aprendices y la generación de un Dashboard Web Estático Reescribible (HTML/CSS/JS) preparado para ser desplegado en GitHub Pages (como alternativa ante restricciones de licenciamiento en Power BI Service).
+
+REQUERIMIENTOS TÉCNICOS DETALLADOS:
+
+1. INGESTA Y NAVEGACIÓN JERÁRQUICA EN ONEDRIVE (TITULADA VIRTUAL):
+   - Configurar la ruta raíz de monitoreo:
+     "C:\Users\capatino\OneDrive - Servicio Nacional de Aprendizaje\Coordinacion Académica - TITULADA VIRTUAL"
+   - Estructura de navegación dinámica:
+     [Programa de Formación] -> [Ficha] -> [Carpeta de Aprendiz] -> Subcarpetas: "alternativa" (o Selección), "bitacora" (o Bitácoras), "seguimiento" (o F-023).
+   - El clasificador debe mapear la carpeta del aprendiz independientemente de variaciones en los nombres de las carpetas o subcarpetas.
+   - Auditar los documentos reglamentarios según su ubicación ideal:
+     * Carpeta 'alternativa': Formato GFPI-F-165 (Selección de Alternativa) con visto bueno.
+     * Carpeta 'seguimiento': Formato GFPI-F-023 (Planeación, Seguimiento y Evaluación) con firmas de Aprendiz, Instructor y Co-formador.
+     * Carpeta 'bitacora': Formatos GFPI-F-147 (Secuencia de 12 bitácoras quincenales).
+     * Soportes transversales: Certificado ARL (Vigencia <= Fecha Inicio EP) y Carta de Certificación Empresarial.
+
+2. FLUJO DE ITERACIÓN SISTEMÁTICA Y CRUCE DE MAESTROS:
+   - Leer el listado maestro de aprendices en el archivo:
+     "BASE DE DATOS ETAPA PRODUCTIVA_cifrado" (.pdf / .csv)
+   - Iterar sistemáticamente en 3 niveles de anidación:
+     * Por cada Aprendiz dentro de su Ficha.
+     * Por cada Ficha dentro del Programa de Formación.
+     * Por cada Programa de Formación dentro de la Coordinación de Titulada Virtual.
+   - Cruzar los expedientes encontrados en OneDrive con la lista de aprendices matriculados/activos, identificando aprendices sin carpeta de evidencia o con expedientes incompletos.
+
+3. CONSOLIDACIÓN DE DATOS Y COMPATIBILIDAD CON POWER BI:
+   - Guardar y actualizar de forma transparente la matriz consolidada de auditoría en el directorio del proyecto de Power BI Desktop:
+     "C:\Users\capatino\Desktop\PBI - Sistema Automatizado de Auditoría Documental de Etapa Productiva (SENA Centro ASTIN"
+   - Actualizar el archivo `revision_auditoria.csv` en UTF-8 con delimitador coma y campos en mayúsculas.
+
+4. LECTURA RUTINARIA E INCREMENTAL (MONITOREO APERIÓDICO):
+   - Dado que los aprendices y coordinadores suben archivos de forma aperiódica, implementar un sistema de control de cambios (basado en hashes MD5/SHA256 o timestamps de modificación `mtime`).
+   - El script debe registrar un log de auditoría `data/logs/escaneo_rutinario.log` y procesar únicamente las carpetas o archivos nuevos/modificados para optimizar el rendimiento.
+
+5. GENERADOR DEL DASHBOARD WEB ESTÁTICO REESCRIBIBLE (GITHUB PAGES):
+   - Debido a las restricciones de licencias para publicar reportes interactivos en Power BI Service, construye un módulo generador frontend estático dentro de la carpeta `/dist/`:
+     * `dist/index.html`: Maquetado responsive con Tailwind CSS utilizando la paleta institucional del SENA (#006633 verde, #2F5496 azul).
+     * `dist/app.js`: Script en JavaScript puro (ES6) que consume `dist/data_dashboard.json` vía `fetch()`.
+     * `dist/data_dashboard.json`: Dataset consolidado reescrito automáticamente por la canalización de Python tras cada escaneo.
+   - Componentes Visuales del Dashboard Web:
+     * Header con logotipo institucional del SENA y fecha de última actualización.
+     * Tarjetas KPI: Total Aprendices en EP, % Cumplimiento Documental, Al Día, Incompletos y Alertas Críticas (ARL / Firmas Faltantes).
+     * Gráficos interactivos (Apache ECharts o Chart.js): Cumplimiento por Programa, Cumplimiento por Ficha y Tipología de Hallazgos.
+     * Tabla interactiva de seguimiento con buscador general, filtros dinámicos (Programa, Ficha, Estado, Instructor) y columna de Observaciones/Recomendaciones en lenguaje natural.
+     * Archivo `CNAME` / configuración lista para despliegue directo en GitHub Pages.
+
+ESTRUCTURA DE ARCHIVOS A CREAR/ACTUALIZAR:
+- `src/virtual_ingestor.py`: Módulo de navegación e ingesta de carpetas en Titulada Virtual.
+- `src/incremental_scanner.py`: Módulo de detección de cambios e incrementalidad (hashes/mtime).
+- `src/web_dashboard_generator.py`: Generador automático del dataset JSON y los artefactos HTML/JS para `/dist/`.
+- `main.py`: Orquestador principal que ejecuta el escaneo rutinario, actualiza `revision_auditoria.csv` y recompila el sitio estático en `/dist/`.
+
+ENTREGABLE REQUERIDO:
+Entrega los módulos actualizados, ejecuta la suite de pruebas unitarias verificando que el sitio en `/dist/index.html` sea 100% funcional y genera el reporte de actualización.
+
+[FIN DE PROMPT PARA OPENCODE]

@@ -1,0 +1,26 @@
+table Dim_Causa_Hallazgo
+	lineageTag: 6e63bc69-e6ac-4e56-960b-281dbfb442e8
+
+	column Causa
+		dataType: string
+		lineageTag: 89a65e15-7a3c-41a0-ba80-fbe48d595b57
+		summarizeBy: none
+		sourceColumn: Causa
+		sortByColumn: Orden
+
+	column Orden
+		dataType: int64
+		isHidden
+		lineageTag: 38deb60e-48ed-428a-92ef-9c5de7eb11bd
+		summarizeBy: none
+		sourceColumn: Orden
+
+	partition Dim_Causa_Hallazgo = m
+		mode: import
+		source =
+				#table(type table [Causa = text, Orden = Int64.Type], {
+				    {"Falta firma F-023", 1},
+				    {"Bitácoras incompletas", 2},
+				    {"Inconsistencia ARL", 3}
+				})
+

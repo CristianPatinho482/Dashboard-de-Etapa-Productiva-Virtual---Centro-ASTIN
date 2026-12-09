@@ -1,0 +1,86 @@
+"""Pruebas unitarias del modulo de clasificacion (Agent-ETL-Parser).
+
+Validan que la clasificacion dependa EXCLUSIVAMENTE del contenido interno del
+documento y no del nombre del archivo (nombres aleatorios tipo scan_001.pdf).
+"""
+
+from __future__ import annotations
+
+from src.classifier import clasificar_archivo, extraer_texto_archivo, parsear_fecha
+
+
+def test_clasifica_f165_por_contenido_sin_importar_nombre(fabrica_documentos):
+    ruta = fabrica_documentos.f165(nombre="scan_001.pdf")
+    resultado = clasificar_archivo(ruta)
+    assert resultado.tipo == "F165"
+    assert resultado.confianza > 0
+    assert resultado.seleccion_marcada is True
+    assert resultado.numero_documento == "1012916660"
+
+
+def test_clasifica_f023(fabrica_documentos):
+    ruta = fabrica_documentos.f023(nombre="doc_juan.pdf")
+    resultado = clasificar_archivo(ruta)
+    assert resultado.tipo == "F023"
+    assert resultado.fecha_inicio_ep == "08/05/2026"
+    assert resultado.fecha_afiliacion_arl == "05/05/2026"
+
+
+def test_clasifica_f147_y_extrae_numero_bitacora(fabrica_documentos):
+    ruta = fabrica_documentos.f147(numero=3, nombre="foto.jpg.pdf")
+    resultado = clasificar_archivo(ruta)
+    assert resultado.tipo == "F147"
+    assert resultado.bitacora_numero == 3
+    assert resultado.numero_documento == "1012916660"
+
+
+def test_bitacora_con_decreto_055_no_se_clasifica_como_arl(fabrica_documentos):
+    """La bitacora real contiene 'Decreto 055'; la prioridad F147 debe ganar."""
+    ruta = fabrica_documentos.f147(numero=1, incluir_decreto=True)
+    resultado = clasificar_archivo(ruta)
+    assert resultado.tipo == "F147"
+
+
+def test_clasifica_arl_y_extrae_fecha(fabrica_documentos):
+    ruta = fabrica_documentos.arl(nombre="img_2026.pdf", fecha_afiliacion="02/05/2026")
+    resultado = clasificar_archivo(ruta)
+    assert resultado.tipo == "ARL"
+    assert resultado.fecha_afiliacion_arl == "02/05/2026"
+
+
+def test_clasifica_carta_empresa(fabrica_documentos):
+    ruta = fabrica_documentos.carta(nombre="documento_final.pdf")
+    resultado = clasificar_archivo(ruta)
+    assert resultado.tipo == "CARTA_EMPRESA"
+
+
+def test_documento_sin_patrones_es_desconocido(fabrica_documentos):
+    ruta = fabrica_documentos.generico(
+        "apunte.pdf", ["Notas personales del aprendiz", "Recordar entregar evidencias"]
+    )
+    resultado = clasificar_archivo(ruta)
+    assert resultado.tipo == "DESCONOCIDO"
+    assert resultado.confianza == 0.0
+
+
+def test_clave_debil_aislada_no_clasifica(fabrica_documentos):
+    """'Decreto 055' o 'etapa productiva' solos no definen tipo documental."""
+    ruta = fabrica_documentos.generico(
+        "hoja_suelta.pdf",
+        ["Decreto 055 de 2015", "Referencia normativa de la etapa productiva"],
+    )
+    resultado = clasificar_archivo(ruta)
+    assert resultado.tipo == "DESCONOCIDO"
+
+
+def test_extraccion_texto_pdf_con_contenido(fabrica_documentos):
+    ruta = fabrica_documentos.f165(nombre="scan_001.pdf")
+    texto = extraer_texto_archivo(ruta)
+    assert "GFPI-F-165" in texto
+
+
+def test_parsear_fecha_valida_e_invalida():
+    assert parsear_fecha("08/05/2026") is not None
+    assert parsear_fecha("2026-05-08") is None
+    assert parsear_fecha(None) is None
+    assert parsear_fecha("32/13/2026") is None

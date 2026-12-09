@@ -1,0 +1,33 @@
+# Artefactos generados por el sistema
+output/
+logs/
+data/
+dist/
+informes/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Datos sensibles / bases de datos locales
+*.xlsx
+*.csv
+*.key
+*_cifrado*
+BASE DE DATOS*
+
+# Bitacoras de trabajo (pueden contener datos personales reales: GOR-POL-006)
+bitacoras/
+
+# Caches locales de Power BI Desktop (contienen datos importados)
+pbi_tablero/**/.pbi/
+
+# Configuraciones locales (no versionar credenciales)
+config_local.json
+
+# IDE
+.idea/
+.vscode/

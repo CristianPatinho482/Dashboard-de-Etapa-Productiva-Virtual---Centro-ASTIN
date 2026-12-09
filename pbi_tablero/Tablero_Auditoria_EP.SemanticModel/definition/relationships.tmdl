@@ -1,0 +1,36 @@
+relationship 62e3bf5d-7eeb-4c22-9964-d2801c41db11
+	fromColumn: Fact_Auditoria_Aprendices.FICHA
+	toColumn: Dim_Programa_Ficha.FICHA
+
+relationship 99ac5a30-d887-4b70-8ae2-fd007054e8de
+	fromColumn: Fact_Auditoria_Aprendices.ESTADO_GLOBAL
+	toColumn: Dim_Estado_Auditoria.ESTADO_GLOBAL
+
+relationship 9fedb3f7-63dc-4256-baee-673a60f52ce3
+	fromColumn: Fact_Auditoria_Aprendices.FECHA_INICIO_EP
+	toColumn: Dim_Calendario.Fecha
+
+relationship 92c74235-a3f9-46f2-812a-fdeb10921e7a
+	fromColumn: Bridge_Instructor_Aprendiz.INSTRUCTOR_SEGUIMIENTO
+	toColumn: Dim_Instructor_Seguimiento.INSTRUCTOR
+
+relationship 39ad8eaf-5363-45ec-96c4-90bd912fa9c8
+	crossFilteringBehavior: bothDirections
+	fromColumn: Bridge_Instructor_Aprendiz.NUMERO_IDENTIFICACION
+	toColumn: Fact_Auditoria_Aprendices.NUMERO_IDENTIFICACION
+
+relationship 565fac30-fb6b-45b9-93d1-1b4d5c16ba2f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Calendario.Fecha
+	toColumn: LocalDateTable_c5ab177e-bd2e-4e3d-b534-39af937b3a58.Date
+
+relationship 756f9749-b8b0-4a2f-b341-566fa2ae98dc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Auditoria_Aprendices.FECHA_FIN_EP
+	toColumn: LocalDateTable_2a08c81f-6675-4bbe-9a08-d15c5c1cead7.Date
+
+relationship c09ae77c-85ff-4d2e-815b-d4779a06ba07
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Auditoria_Aprendices.FECHA_ESCANEO
+	toColumn: LocalDateTable_3cbf57a7-d72d-45e2-8fb8-b48118c571c3.Date
+

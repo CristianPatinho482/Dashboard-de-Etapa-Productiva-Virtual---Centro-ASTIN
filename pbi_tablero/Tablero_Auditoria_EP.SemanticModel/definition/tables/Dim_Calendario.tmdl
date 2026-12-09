@@ -1,0 +1,75 @@
+table Dim_Calendario
+	lineageTag: cbab8045-e587-4953-bbc8-1fa28919731e
+
+	column Fecha
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: abc8e753-5568-4a07-9d59-ff9e365fb2a8
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		variation Variation
+			isDefault
+			relationship: 565fac30-fb6b-45b9-93d1-1b4d5c16ba2f
+			defaultHierarchy: LocalDateTable_c5ab177e-bd2e-4e3d-b534-39af937b3a58.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 55853e27-647b-446c-ab68-d0ddacd13b4d
+		summarizeBy: sum
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Numero
+		dataType: int64
+		isHidden
+		lineageTag: 655b502e-2e40-40fb-8584-03cd45fa01f2
+		summarizeBy: sum
+		sourceColumn: Mes_Numero
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: string
+		lineageTag: a6ca851f-88e2-469a-9218-40f7c97f554e
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: Mes_Numero
+
+	column AnioMes
+		dataType: string
+		lineageTag: b5a166cc-b1d2-44c5-b1ed-c58b6b8a525a
+		summarizeBy: none
+		sourceColumn: AnioMes
+		sortByColumn: AnioMes_Orden
+
+	column AnioMes_Orden
+		dataType: int64
+		isHidden
+		lineageTag: 28c09020-ff91-4a5e-ab42-1b37eb269435
+		summarizeBy: sum
+		sourceColumn: AnioMes_Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Calendario = m
+		mode: import
+		source =
+				let
+				    Dates = List.RemoveNulls(Table.Column(Fact_Auditoria_Aprendices, "FECHA_INICIO_EP")),
+				    TodayDate = Date.From(DateTime.LocalNow()),
+				    StartDate = if List.IsEmpty(Dates) then #date(Date.Year(TodayDate), 1, 1) else Date.StartOfYear(List.Min(Dates)),
+				    EndDate = if List.IsEmpty(Dates) then Date.EndOfYear(TodayDate) else Date.EndOfYear(List.Max(Dates)),
+				    AllDates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+				    Rows = List.Transform(AllDates, (d) => {d, Date.Year(d), Date.Month(d), Date.ToText(d, [Format = "MMMM", Culture = "es-CO"]), Date.ToText(d, [Format = "yyyy-MM", Culture = "es-CO"]), Date.Year(d) * 100 + Date.Month(d)}),
+				    Result = #table(type table [Fecha = date, Anio = Int64.Type, Mes_Numero = Int64.Type, Mes = text, AnioMes = text, AnioMes_Orden = Int64.Type], Rows)
+				in Result
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

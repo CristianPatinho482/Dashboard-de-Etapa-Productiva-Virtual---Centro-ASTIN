@@ -1,0 +1,337 @@
+table Fact_Auditoria_Aprendices
+	lineageTag: bc61dcbf-cfcb-497d-837b-0df3cc5d496b
+
+	column NUMERO_IDENTIFICACION
+		dataType: string
+		lineageTag: 1701f678-3da6-44e8-8bd0-82e12d1ef86b
+		summarizeBy: none
+		sourceColumn: NUMERO_IDENTIFICACION
+
+	column NOMBRE_COMPLETO
+		dataType: string
+		lineageTag: 36d4e5c2-9222-4344-b4ab-f74fd415bdde
+		summarizeBy: none
+		sourceColumn: NOMBRE_COMPLETO
+
+	column PROGRAMA_FORMACION
+		dataType: string
+		lineageTag: 059743c4-b303-43fa-be63-f9d310de68c2
+		summarizeBy: none
+		sourceColumn: PROGRAMA_FORMACION
+
+	column FICHA
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 3082e904-8fb2-4e00-ac43-3abe9c73a1cb
+		summarizeBy: none
+		sourceColumn: FICHA
+
+	column ALTERNATIVA_SELECCIONADA
+		dataType: string
+		lineageTag: 1d73e7a9-c386-49b5-82ce-efb2b0661b96
+		summarizeBy: none
+		sourceColumn: ALTERNATIVA_SELECCIONADA
+
+	column FECHA_INICIO_EP
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: a8d9e65f-a1f5-4c19-afc4-4c43950864ab
+		summarizeBy: none
+		sourceColumn: FECHA_INICIO_EP
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FECHA_FIN_EP
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 7f832b1a-a475-448b-beeb-6640fecea94d
+		summarizeBy: none
+		sourceColumn: FECHA_FIN_EP
+
+		variation Variation
+			isDefault
+			relationship: 756f9749-b8b0-4a2f-b341-566fa2ae98dc
+			defaultHierarchy: LocalDateTable_2a08c81f-6675-4bbe-9a08-d15c5c1cead7.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ESTADO_GLOBAL
+		dataType: string
+		lineageTag: 67c0daa7-5a39-44ad-b0bf-07c48004d1dc
+		summarizeBy: none
+		sourceColumn: ESTADO_GLOBAL
+
+	column BITACORAS_CARGADAS
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 95887719-10b2-4cde-b3bf-85ddf85672de
+		summarizeBy: sum
+		sourceColumn: BITACORAS_CARGADAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column BITACORAS_FALTANTES
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 0475a6f8-9ee6-494f-b3ca-dab38553c54e
+		summarizeBy: sum
+		sourceColumn: BITACORAS_FALTANTES
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIRMA_F023_COMPLETA
+		dataType: boolean
+		isHidden
+		lineageTag: 9b4315de-4a68-4635-9c86-8ded1e7e1a38
+		summarizeBy: none
+		sourceColumn: FIRMA_F023_COMPLETA
+
+	column FIRMA_INSTRUCTOR_F023
+		dataType: boolean
+		lineageTag: e1686e11-9a16-4f0d-ba6e-f3f935aabfc1
+		summarizeBy: none
+		sourceColumn: FIRMA_INSTRUCTOR_F023
+
+	column ARL_VALIDA
+		dataType: boolean
+		lineageTag: b6429ff6-77e9-489e-8fab-08ffe47cdd48
+		summarizeBy: none
+		sourceColumn: ARL_VALIDA
+
+	column OBSERVACIONES_RECOMENDACIONES
+		dataType: string
+		lineageTag: d0246bb0-b564-4a1b-b7f1-814b2a25fc7a
+		summarizeBy: none
+		sourceColumn: OBSERVACIONES_RECOMENDACIONES
+
+	column FECHA_ESCANEO
+		dataType: dateTime
+		isHidden
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: 4efc6182-3f07-4163-932f-fb26bd72ea8e
+		summarizeBy: none
+		sourceColumn: FECHA_ESCANEO
+
+		variation Variation
+			isDefault
+			relationship: c09ae77c-85ff-4d2e-815b-d4779a06ba07
+			defaultHierarchy: LocalDateTable_3cbf57a7-d72d-45e2-8fb8-b48118c571c3.'Jerarquía de fechas'
+
+	column AUDITORIA_ENCONTRADA
+		dataType: boolean
+		isHidden
+		lineageTag: b67f489e-aeed-4ac2-ae37-bde104e8841d
+		summarizeBy: none
+		sourceColumn: AUDITORIA_ENCONTRADA
+
+	column ARL_ESTADO
+		dataType: string
+		lineageTag: 312cb327-5a96-4843-bb12-b4bcc03a1c21
+		summarizeBy: none
+		sourceColumn: ARL_ESTADO
+
+	column INSTRUCTOR_DE_SEGUIMIENTO
+		dataType: string
+		isHidden
+		lineageTag: 15192bc3-feae-4b10-bc6d-36ef7c1d8eb8
+		summarizeBy: none
+		sourceColumn: INSTRUCTOR_DE_SEGUIMIENTO
+
+	column INSTRUCTOR_SEGUIMIENTO_1
+		dataType: string
+		isHidden
+		lineageTag: 344d8fe0-975d-453a-a620-32fe2252e757
+		summarizeBy: none
+		sourceColumn: INSTRUCTOR_SEGUIMIENTO_1
+
+	column INSTRUCTOR_SEGUIMIENTO_2
+		dataType: string
+		isHidden
+		lineageTag: a5e2a9ae-a468-4fea-b619-8761dcfba114
+		summarizeBy: none
+		sourceColumn: INSTRUCTOR_SEGUIMIENTO_2
+
+	column INSTRUCTOR_SEGUIMIENTO_3
+		dataType: string
+		isHidden
+		lineageTag: b70f7500-315d-4d3b-9b3a-165dc05a5de4
+		summarizeBy: none
+		sourceColumn: INSTRUCTOR_SEGUIMIENTO_3
+
+	column COLOR_ESTADO
+		dataType: string
+		isHidden
+		lineageTag: adcbdf8c-d4b4-413b-9a00-6068e5ca5a8d
+		summarizeBy: none
+		sourceColumn: COLOR_ESTADO
+
+	column COLOR_ESTADO_TEXTO
+		dataType: string
+		isHidden
+		lineageTag: f3b99cda-6e43-47ed-899b-87f0d4bd4bd6
+		summarizeBy: none
+		sourceColumn: COLOR_ESTADO_TEXTO
+
+	partition Fact_Auditoria_Aprendices = m
+		mode: import
+		source =
+				let
+				    GetField = (r as record, candidates as list) as any =>
+				        let
+				            fields = Record.FieldNames(r),
+				            found = List.First(List.Select(fields, (f) => List.Contains(candidates, f, Comparer.OrdinalIgnoreCase)), null)
+				        in
+				            if found = null then null else Record.Field(r, found),
+				    ToText = (v as any) as nullable text =>
+				        if v = null then null else
+				        let t = Text.Trim(Text.Clean(Text.From(v, "es-CO"))) in if t = "" then null else t,
+				    Key = (v as any) as nullable text =>
+				        let t = ToText(v) in if t = null then null else Text.Upper(t),
+				    ToInt = (v as any) as nullable number =>
+				        if v = null then null else
+				        (try Int64.From(v) otherwise try Int64.From(Number.FromText(Text.From(v, "es-CO"), "es-CO")) otherwise null),
+				    ToDate = (v as any) as nullable date =>
+				        if v = null then null else if Value.Is(v, type text) then
+				            (try Date.FromText(Text.Trim(v), [Culture = "es-CO"]) otherwise null)
+				        else (try Date.From(v) otherwise null),
+				    ToDateTime = (v as any) as nullable datetime =>
+				        if v = null then null else
+				        let
+				            direct = try DateTime.From(v) otherwise null,
+				            textValue = try Text.Trim(Text.From(v, "es-CO")) otherwise "",
+				            parsed = if direct <> null then direct else try DateTime.FromText(textValue, [Culture = "es-CO"]) otherwise null
+				        in parsed,
+				    ToLogical = (v as any) as nullable logical =>
+				        if v = null then null else
+				        let t = Text.Upper(Text.Trim(Text.From(v, "es-CO"))) in
+				            if List.Contains({"TRUE", "1", "SI", "SÍ", "S", "YES", "VALIDA", "VÁLIDA", "VIGENTE", "COMPLETA", "COMPLETO", "OK"}, t) then true
+				            else if List.Contains({"FALSE", "0", "NO", "N", "INVALIDA", "INVÁLIDA", "INCONSISTENTE", "INCONSISTENCIA", "NO VIGENTE", "SIN VIGENCIA", "VENCIDA", "INCOMPLETA", "PENDIENTE"}, t) then false
+				            else null,
+				    NormalizeStatus = (v as any, auditFound as logical) as text =>
+				        if not auditFound then "Pendiente de auditoría" else
+				        let t = Text.Lower(Text.Trim(if v = null then "" else Text.From(v, "es-CO"))) in
+				            if List.Contains({"al día", "al dia", "al_dia", "aldia", "completo", "completa", "aprobado", "cumple"}, t) then "Al Día"
+				            else if List.Contains({"incompleto", "incompleta", "pendiente"}, t) then "Incompleto"
+				            else if List.Contains({"rechazado", "crítico", "critico", "reprobado"}, t) then "Rechazado"
+				            else if t = "" then "Pendiente de auditoría"
+				            else Text.Proper(Text.Trim(Text.From(v, "es-CO")), "es-CO"),
+				    SourceWorkbook = Excel.Workbook(File.Contents(pRutaBaseDatos), null, true),
+				    SourceSheet = SourceWorkbook{[Item = "Datos_Protegidos", Kind = "Sheet"]}[Data],
+				    MasterHeaders = Table.PromoteHeaders(SourceSheet, [PromoteAllScalars = true]),
+				    MasterRows = Table.FromRecords(
+				        List.Transform(Table.ToRecords(MasterHeaders), (r) =>
+				            let
+				                instructors = List.Distinct(List.RemoveNulls({
+				                    ToText(GetField(r, {"INSTRUCTOR DE SEGUIMIENTO 1"})),
+				                    ToText(GetField(r, {"INSTRUCTOR DE SEGUIMIENTO 2"})),
+				                    ToText(GetField(r, {"INSTRUCTOR DE SEGUIMIENTO 3"}))
+				                })),
+				                name = Text.Combine(List.RemoveNulls({
+				                    ToText(GetField(r, {"NOMBRE"})),
+				                    ToText(GetField(r, {"PRIMER_APELLIDO"})),
+				                    ToText(GetField(r, {"SEGUNDO_APELLIDO"}))
+				                }), " ")
+				            in [
+				                NUMERO_IDENTIFICACION = Key(GetField(r, {"NUMERO_DOCUMENTO", "NUMERO_IDENTIFICACION"})),
+				                NOMBRE_COMPLETO = if name = "" then null else name,
+				                PROGRAMA_FORMACION = ToText(GetField(r, {"PROGRAMA", "PROGRAMA_FORMACION"})),
+				                FICHA = ToInt(GetField(r, {"FICHA"})),
+				                ALTERNATIVA_SELECCIONADA = ToText(GetField(r, {"ALTERNATIVA REGISTRADA", "ALTERNATIVA_SELECCIONADA"})),
+				                FECHA_INICIO_EP = ToDate(GetField(r, {"FECHA INICIO ETAPA PRODUCTIVA", "FECHA_INICIO_EP"})),
+				                FECHA_FIN_EP = ToDate(GetField(r, {"FECHA FIN ETAPA PRODUCTIVA", "FECHA_FIN_EP"})),
+				                INSTRUCTOR_SEGUIMIENTO_1 = ToText(GetField(r, {"INSTRUCTOR DE SEGUIMIENTO 1"})),
+				                INSTRUCTOR_SEGUIMIENTO_2 = ToText(GetField(r, {"INSTRUCTOR DE SEGUIMIENTO 2"})),
+				                INSTRUCTOR_SEGUIMIENTO_3 = ToText(GetField(r, {"INSTRUCTOR DE SEGUIMIENTO 3"})),
+				                INSTRUCTOR_DE_SEGUIMIENTO = if List.IsEmpty(instructors) then null else Text.Combine(instructors, "; ")
+				            ]),
+				        type table [
+				            NUMERO_IDENTIFICACION = nullable text,
+				            NOMBRE_COMPLETO = nullable text,
+				            PROGRAMA_FORMACION = nullable text,
+				            FICHA = nullable number,
+				            ALTERNATIVA_SELECCIONADA = nullable text,
+				            FECHA_INICIO_EP = nullable date,
+				            FECHA_FIN_EP = nullable date,
+				            INSTRUCTOR_SEGUIMIENTO_1 = nullable text,
+				            INSTRUCTOR_SEGUIMIENTO_2 = nullable text,
+				            INSTRUCTOR_SEGUIMIENTO_3 = nullable text,
+				            INSTRUCTOR_DE_SEGUIMIENTO = nullable text
+				        ], MissingField.UseNull),
+				    MasterValid = Table.SelectRows(MasterRows, each [NUMERO_IDENTIFICACION] <> null),
+				    AuditPath = pRutaProyecto & "\revision_auditoria.csv",
+				    AuditBinary = try Binary.Buffer(File.Contents(AuditPath)) otherwise null,
+				    AuditRaw = if AuditBinary = null then
+				        #table(type table [NUMERO_IDENTIFICACION = text], {})
+				        else
+				            let
+				                firstLine = try Lines.FromBinary(AuditBinary, null, null, 65001){0} otherwise "",
+				                delimiter = if List.Count(Text.Split(firstLine, ";")) > List.Count(Text.Split(firstLine, ",")) then ";" else ",",
+				                csv = Csv.Document(AuditBinary, [Delimiter = delimiter, Encoding = 65001, QuoteStyle = QuoteStyle.Csv])
+				            in Table.PromoteHeaders(csv, [PromoteAllScalars = true]),
+				    AuditRows = Table.FromRecords(
+				        List.Transform(Table.ToRecords(AuditRaw), (r) =>
+				            let signature = ToLogical(GetField(r, {"FIRMA_INSTRUCTOR_F023", "FIRMA_F023_COMPLETA"}))
+				            in [
+				                __KEY = Key(GetField(r, {"NUMERO_IDENTIFICACION", "NUMERO_DOCUMENTO"})),
+				                ESTADO_GLOBAL = ToText(GetField(r, {"ESTADO_GLOBAL"})),
+				                BITACORAS_CARGADAS = ToInt(GetField(r, {"BITACORAS_CARGADAS"})),
+				                BITACORAS_FALTANTES = ToInt(GetField(r, {"BITACORAS_FALTANTES"})),
+				                FIRMA_INSTRUCTOR_F023 = signature,
+				                FIRMA_F023_COMPLETA = signature,
+				                ARL_VALIDA = ToLogical(GetField(r, {"ARL_VALIDA"})),
+				                OBSERVACIONES_RECOMENDACIONES = ToText(GetField(r, {"OBSERVACIONES_RECOMENDACIONES", "OBSERVACIONES", "RECOMENDACIONES"})),
+				                FECHA_ESCANEO = ToDateTime(GetField(r, {"FECHA_ESCANEO", "FECHA_ULTIMO_ESCANEO", "FECHA_AUDITORIA", "FECHA_REVISION"}))
+				            ]),
+				        type table [
+				            __KEY = nullable text,
+				            ESTADO_GLOBAL = nullable text,
+				            BITACORAS_CARGADAS = nullable number,
+				            BITACORAS_FALTANTES = nullable number,
+				            FIRMA_INSTRUCTOR_F023 = nullable logical,
+				            FIRMA_F023_COMPLETA = nullable logical,
+				            ARL_VALIDA = nullable logical,
+				            OBSERVACIONES_RECOMENDACIONES = nullable text,
+				            FECHA_ESCANEO = nullable datetime
+				        ], MissingField.UseNull),
+				    AuditValid = Table.SelectRows(AuditRows, each [__KEY] <> null),
+				    AuditIndexed = Table.AddIndexColumn(AuditValid, "__ORDEN_ARCHIVO", 0, 1, Int64.Type),
+				    AuditSorted = Table.Sort(AuditIndexed, {{"FECHA_ESCANEO", Order.Descending}, {"__ORDEN_ARCHIVO", Order.Descending}}),
+				    AuditGrouped = Table.Group(AuditSorted, {"__KEY"}, {{"Revision", each Table.FirstN(_, 1){0}, type record}}),
+				    AuditLatest = Table.ExpandRecordColumn(AuditGrouped, "Revision", {
+				        "ESTADO_GLOBAL", "BITACORAS_CARGADAS", "BITACORAS_FALTANTES", "FIRMA_INSTRUCTOR_F023", "FIRMA_F023_COMPLETA", "ARL_VALIDA", "OBSERVACIONES_RECOMENDACIONES", "FECHA_ESCANEO"
+				    }),
+				    Joined = Table.NestedJoin(MasterValid, {"NUMERO_IDENTIFICACION"}, AuditLatest, {"__KEY"}, "Revision", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "Revision", {
+				        "__KEY", "ESTADO_GLOBAL", "BITACORAS_CARGADAS", "BITACORAS_FALTANTES", "FIRMA_INSTRUCTOR_F023", "FIRMA_F023_COMPLETA", "ARL_VALIDA", "OBSERVACIONES_RECOMENDACIONES", "FECHA_ESCANEO"
+				    }, {
+				        "__KEY_AUDITORIA", "ESTADO_GLOBAL_ORIGEN", "BITACORAS_CARGADAS", "BITACORAS_FALTANTES", "FIRMA_INSTRUCTOR_F023", "FIRMA_F023_COMPLETA", "ARL_VALIDA", "OBSERVACIONES_RECOMENDACIONES", "FECHA_ESCANEO"
+				    }),
+				    AddAuditFlag = Table.AddColumn(Expanded, "AUDITORIA_ENCONTRADA", each [__KEY_AUDITORIA] <> null, type logical),
+				    KeepEP = Table.SelectRows(AddAuditFlag, each [FECHA_INICIO_EP] <> null or [AUDITORIA_ENCONTRADA]),
+				    AddState = Table.AddColumn(KeepEP, "ESTADO_GLOBAL", each NormalizeStatus([ESTADO_GLOBAL_ORIGEN], [AUDITORIA_ENCONTRADA]), type text),
+				    DropSourceState = Table.RemoveColumns(AddState, {"__KEY_AUDITORIA", "ESTADO_GLOBAL_ORIGEN"}),
+				    AddARLStatus = Table.AddColumn(DropSourceState, "ARL_ESTADO", each if [ARL_VALIDA] = true then "Válida" else if [ARL_VALIDA] = false then "Inconsistencia" else "Sin dato", type text),
+				    AddStatusColor = Table.AddColumn(AddARLStatus, "COLOR_ESTADO", each if [ESTADO_GLOBAL] = "Al Día" then "#39A900" else if [ESTADO_GLOBAL] = "Incompleto" then "#FDC300" else if [ESTADO_GLOBAL] = "Rechazado" then "#B3261E" else "#00304D", type text),
+				    AddStatusTextColor = Table.AddColumn(AddStatusColor, "COLOR_ESTADO_TEXTO", each if [ESTADO_GLOBAL] = "Incompleto" then "#00304D" else "#FFFFFF", type text),
+				    Typed = Table.TransformColumnTypes(AddStatusTextColor, {
+				        {"NUMERO_IDENTIFICACION", type text}, {"NOMBRE_COMPLETO", type text}, {"PROGRAMA_FORMACION", type text}, {"FICHA", Int64.Type},
+				        {"ALTERNATIVA_SELECCIONADA", type text}, {"FECHA_INICIO_EP", type date}, {"FECHA_FIN_EP", type date}, {"ESTADO_GLOBAL", type text},
+				        {"BITACORAS_CARGADAS", Int64.Type}, {"BITACORAS_FALTANTES", Int64.Type}, {"FIRMA_F023_COMPLETA", type logical}, {"FIRMA_INSTRUCTOR_F023", type logical},
+				        {"ARL_VALIDA", type logical}, {"OBSERVACIONES_RECOMENDACIONES", type text}, {"FECHA_ESCANEO", type datetime},
+				        {"AUDITORIA_ENCONTRADA", type logical}, {"ARL_ESTADO", type text}, {"INSTRUCTOR_DE_SEGUIMIENTO", type text},
+				        {"INSTRUCTOR_SEGUIMIENTO_1", type text}, {"INSTRUCTOR_SEGUIMIENTO_2", type text}, {"INSTRUCTOR_SEGUIMIENTO_3", type text},
+				        {"COLOR_ESTADO", type text}, {"COLOR_ESTADO_TEXTO", type text}
+				    }, "es-CO"),
+				    Result = Table.SelectColumns(Typed, {
+				        "NUMERO_IDENTIFICACION", "NOMBRE_COMPLETO", "PROGRAMA_FORMACION", "FICHA", "ALTERNATIVA_SELECCIONADA", "FECHA_INICIO_EP", "FECHA_FIN_EP",
+				        "ESTADO_GLOBAL", "BITACORAS_CARGADAS", "BITACORAS_FALTANTES", "FIRMA_F023_COMPLETA", "FIRMA_INSTRUCTOR_F023", "ARL_VALIDA",
+				        "OBSERVACIONES_RECOMENDACIONES", "FECHA_ESCANEO", "AUDITORIA_ENCONTRADA", "ARL_ESTADO", "INSTRUCTOR_DE_SEGUIMIENTO",
+				        "INSTRUCTOR_SEGUIMIENTO_1", "INSTRUCTOR_SEGUIMIENTO_2", "INSTRUCTOR_SEGUIMIENTO_3", "COLOR_ESTADO", "COLOR_ESTADO_TEXTO"
+				    })
+				in
+				    Result
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navegación
+

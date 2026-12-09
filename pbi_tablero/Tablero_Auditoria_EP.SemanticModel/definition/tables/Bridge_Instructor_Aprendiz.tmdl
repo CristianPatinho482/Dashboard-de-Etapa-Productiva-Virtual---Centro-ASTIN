@@ -1,0 +1,31 @@
+table Bridge_Instructor_Aprendiz
+	lineageTag: 08114956-9dbf-419b-a1a7-06628c83d5b5
+
+	column NUMERO_IDENTIFICACION
+		dataType: string
+		lineageTag: ec3ef2d3-7e3d-468b-8f5f-0d46a9a26765
+		summarizeBy: none
+		sourceColumn: NUMERO_IDENTIFICACION
+
+	column INSTRUCTOR_SEGUIMIENTO
+		dataType: string
+		lineageTag: 6f27ad56-4307-46a2-b4fb-d3230514e40f
+		summarizeBy: none
+		sourceColumn: INSTRUCTOR_SEGUIMIENTO
+
+	partition Bridge_Instructor_Aprendiz = m
+		mode: import
+		source =
+				let
+				    Source = Table.SelectColumns(Fact_Auditoria_Aprendices, {"NUMERO_IDENTIFICACION", "INSTRUCTOR_SEGUIMIENTO_1", "INSTRUCTOR_SEGUIMIENTO_2", "INSTRUCTOR_SEGUIMIENTO_3"}),
+				    Unpivot = Table.UnpivotOtherColumns(Source, {"NUMERO_IDENTIFICACION"}, "Rol", "INSTRUCTOR_SEGUIMIENTO"),
+				    Clean = Table.TransformColumns(Unpivot, {{"INSTRUCTOR_SEGUIMIENTO", each if _ = null then null else Text.Trim(Text.Clean(Text.From(_))), type text}}),
+				    Valid = Table.SelectRows(Clean, each [INSTRUCTOR_SEGUIMIENTO] <> null and [INSTRUCTOR_SEGUIMIENTO] <> ""),
+				    Selected = Table.SelectColumns(Valid, {"NUMERO_IDENTIFICACION", "INSTRUCTOR_SEGUIMIENTO"}),
+				    Result = Table.Distinct(Selected)
+				in Result
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

@@ -1,0 +1,46 @@
+table Dim_Estado_Auditoria
+	lineageTag: ba049427-cfb7-472f-9fb2-2131ab6b910e
+
+	column ESTADO_GLOBAL
+		dataType: string
+		lineageTag: 6d5dbfde-3f77-4bae-99e6-a2ae8d083efa
+		summarizeBy: none
+		sourceColumn: ESTADO_GLOBAL
+		sortByColumn: Orden
+
+	column Orden
+		dataType: int64
+		isHidden
+		lineageTag: 45171c60-d5b5-47ab-9747-4e2a2e8731e3
+		summarizeBy: none
+		sourceColumn: Orden
+
+	column Color
+		dataType: string
+		isHidden
+		lineageTag: f107c4e9-d5e6-44c6-8a7f-71fe24207706
+		summarizeBy: none
+		sourceColumn: Color
+
+	column ColorTexto
+		dataType: string
+		isHidden
+		lineageTag: 6d4300f8-01a5-42db-95de-457d89e35bca
+		summarizeBy: none
+		sourceColumn: ColorTexto
+
+	partition Dim_Estado_Auditoria = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Fact_Auditoria_Aprendices, {"ESTADO_GLOBAL"})),
+				    AddOrder = Table.AddColumn(Source, "Orden", each if [ESTADO_GLOBAL] = "Al Día" then 1 else if [ESTADO_GLOBAL] = "Incompleto" then 2 else if [ESTADO_GLOBAL] = "Rechazado" then 3 else if [ESTADO_GLOBAL] = "Pendiente de auditoría" then 4 else 99, Int64.Type),
+				    AddColor = Table.AddColumn(AddOrder, "Color", each if [ESTADO_GLOBAL] = "Al Día" then "#39A900" else if [ESTADO_GLOBAL] = "Incompleto" then "#FDC300" else if [ESTADO_GLOBAL] = "Rechazado" then "#B3261E" else "#00304D", type text),
+				    AddTextColor = Table.AddColumn(AddColor, "ColorTexto", each if [ESTADO_GLOBAL] = "Incompleto" then "#00304D" else "#FFFFFF", type text),
+				    Result = Table.TransformColumnTypes(AddTextColor, {{"ESTADO_GLOBAL", type text}, {"Orden", Int64.Type}, {"Color", type text}, {"ColorTexto", type text}})
+				in Result
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

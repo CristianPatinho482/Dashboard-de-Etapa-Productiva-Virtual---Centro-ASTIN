@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3c3a4be9b4a4339c92b4",
+  "position": {
+    "x": 980,
+    "y": 320,
+    "z": 21000,
+    "height": 246,
+    "width": 588,
+    "tabOrder": 21
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Estado_Auditoria"
+                    }
+                  },
+                  "Property": "ESTADO_GLOBAL"
+                }
+              },
+              "queryRef": "Dim_Estado_Auditoria.ESTADO_GLOBAL",
+              "nativeQueryRef": "ESTADO_GLOBAL",
+              "active": true,
+              "displayName": "Estado documental"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_Auditoria"
+                    }
+                  },
+                  "Property": "Total_Aprendices_EP"
+                }
+              },
+              "queryRef": "_Medidas_Auditoria.Total_Aprendices_EP",
+              "nativeQueryRef": "Total_Aprendices_EP",
+              "displayName": "Aprendices"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Distribución por estado documental'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

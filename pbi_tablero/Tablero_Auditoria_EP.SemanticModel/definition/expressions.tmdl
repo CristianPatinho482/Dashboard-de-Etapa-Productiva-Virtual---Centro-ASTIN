@@ -1,0 +1,14 @@
+expression pRutaProyecto = "C:\Users\capatino\Documents\Sistema de auditoria etapa productiva ASTIN\pbi_tablero" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9256c5cc-4743-44a3-b0ad-8bf70bdbb1f7
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression pRutaBaseDatos = "C:\Users\capatino\OneDrive - Servicio Nacional de Aprendizaje\BACKUP DISCO\Mis Documentos\AREA LABORAL\SENA\Contrato 2026 - SENA\Seguimiento Etapa Productiva\BASE DE DATOS ETAPA PRODUCTIVA_cifrado.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c6335d9f-fbf6-4812-b2ad-b8f7b2679b30
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navegación
+

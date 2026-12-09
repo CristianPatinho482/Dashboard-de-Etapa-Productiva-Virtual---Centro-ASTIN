@@ -1,0 +1,577 @@
+cultureInfo es-CO
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "table_medidas_auditoria.aprendices_al_dia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_Auditoria",
+			          "ConceptualProperty": "Aprendices_Al_Dia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Al día": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_auditoria.aprendices_incompletos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_Auditoria",
+			          "ConceptualProperty": "Aprendices_Incompletos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Incompletos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_auditoria.aprendices_criticos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_Auditoria",
+			          "ConceptualProperty": "Aprendices_Criticos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rechazados": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Críticos / rechazados": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_auditoria.total_aprendices_ep": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_Auditoria",
+			          "ConceptualProperty": "Total_Aprendices_EP"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Aprendices": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Aprendices en EP": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_auditoria.texto_ultimo_escaneo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_Auditoria",
+			          "ConceptualProperty": "Texto_Ultimo_Escaneo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Último escaneo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_auditoria.casos_por_hallazgo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_Auditoria",
+			          "ConceptualProperty": "Casos_por_Hallazgo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Casos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_auditoria.porc_cumplimiento_documental": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_Auditoria",
+			          "ConceptualProperty": "Porc_Cumplimiento_Documental"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% cumplimiento": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_auditoria.casos_alerta_arl": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_Auditoria",
+			          "ConceptualProperty": "Casos_Alerta_ARL"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Alertas ARL": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_auditoria.total_bitacoras_pendientes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_Auditoria",
+			          "ConceptualProperty": "Total_Bitacoras_Pendientes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bitácoras pendientes": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_auditoria.aprendices_pendientes_auditoria": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_Auditoria",
+			          "ConceptualProperty": "Aprendices_Pendientes_Auditoria"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pendientes de auditoría": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidas_auditoria.casos_falta_firma_instructor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas_Auditoria",
+			          "ConceptualProperty": "Casos_Falta_Firma_Instructor"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Falta firma F-023": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_programa_ficha.programa_formacion": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Programa_Ficha",
+			          "ConceptualProperty": "PROGRAMA_FORMACION"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Programa de formación": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_programa_ficha.ficha": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Programa_Ficha",
+			          "ConceptualProperty": "FICHA"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ficha": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_instructor_seguimiento.instructor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Instructor_Seguimiento",
+			          "ConceptualProperty": "INSTRUCTOR"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Instructor de seguimiento": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_estado_auditoria.estado_global": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Estado_Auditoria",
+			          "ConceptualProperty": "ESTADO_GLOBAL"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Estado documental": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_causa_hallazgo.causa": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Causa_Hallazgo",
+			          "ConceptualProperty": "Causa"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Causa de retraso": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_auditoria_aprendices.numero_identificacion": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Auditoria_Aprendices",
+			          "ConceptualProperty": "NUMERO_IDENTIFICACION"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Documento": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_auditoria_aprendices.nombre_completo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Auditoria_Aprendices",
+			          "ConceptualProperty": "NOMBRE_COMPLETO"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Aprendiz": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_auditoria_aprendices.ficha": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Auditoria_Aprendices",
+			          "ConceptualProperty": "FICHA"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ficha": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_auditoria_aprendices.alternativa_seleccionada": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Auditoria_Aprendices",
+			          "ConceptualProperty": "ALTERNATIVA_SELECCIONADA"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Alternativa": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_auditoria_aprendices.bitacoras_cargadas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Auditoria_Aprendices",
+			          "ConceptualProperty": "BITACORAS_CARGADAS"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bitácoras cargadas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_auditoria_aprendices.bitacoras_faltantes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Auditoria_Aprendices",
+			          "ConceptualProperty": "BITACORAS_FALTANTES"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bitácoras faltantes": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_auditoria_aprendices.firma_instructor_f023": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Auditoria_Aprendices",
+			          "ConceptualProperty": "FIRMA_INSTRUCTOR_F023"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Firma F-023": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_auditoria_aprendices.arl_estado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Auditoria_Aprendices",
+			          "ConceptualProperty": "ARL_ESTADO"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ARL": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_auditoria_aprendices.estado_global": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Auditoria_Aprendices",
+			          "ConceptualProperty": "ESTADO_GLOBAL"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Estado global": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_auditoria_aprendices.observaciones_recomendaciones": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Auditoria_Aprendices",
+			          "ConceptualProperty": "OBSERVACIONES_RECOMENDACIONES"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Observaciones / recomendaciones": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

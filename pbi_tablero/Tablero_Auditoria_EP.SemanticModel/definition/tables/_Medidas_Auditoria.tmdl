@@ -1,0 +1,84 @@
+/// Medidas de cumplimiento y alertas de auditoría documental.
+table _Medidas_Auditoria
+	lineageTag: 2209abc2-9083-4970-8a0c-645f40d0668b
+
+	measure Total_Aprendices_EP = COUNTROWS('Fact_Auditoria_Aprendices')
+		formatString: #,##0
+		displayFolder: Volumen y cumplimiento
+		lineageTag: 96cfcac8-8600-4fdf-9ab7-472b16edd610
+
+	measure Aprendices_Al_Dia = COALESCE(CALCULATE([Total_Aprendices_EP], 'Fact_Auditoria_Aprendices'[ESTADO_GLOBAL] = "Al Día"), 0)
+		formatString: #,##0
+		displayFolder: Volumen y cumplimiento
+		lineageTag: 3aacab09-0178-4aeb-a5a1-e5b1e785708b
+
+	measure Aprendices_Incompletos = COALESCE(CALCULATE([Total_Aprendices_EP], 'Fact_Auditoria_Aprendices'[ESTADO_GLOBAL] = "Incompleto"), 0)
+		formatString: #,##0
+		displayFolder: Volumen y cumplimiento
+		lineageTag: 2d5be2a1-6f3d-4678-b503-764bb7b3938b
+
+	measure Aprendices_Criticos = COALESCE(CALCULATE([Total_Aprendices_EP], 'Fact_Auditoria_Aprendices'[ESTADO_GLOBAL] = "Rechazado"), 0)
+		formatString: #,##0
+		displayFolder: Volumen y cumplimiento
+		lineageTag: ee9f3c12-fdbd-42ea-a576-0aedf20d706e
+
+	measure Porc_Cumplimiento_Documental = DIVIDE([Aprendices_Al_Dia], [Total_Aprendices_EP], 0)
+		formatString: 0%
+		displayFolder: Volumen y cumplimiento
+		lineageTag: 09117e7a-bd7b-428e-b24b-8a86d99de2ba
+
+	measure Casos_Falta_Firma_Instructor = COALESCE(CALCULATE([Total_Aprendices_EP], 'Fact_Auditoria_Aprendices'[FIRMA_INSTRUCTOR_F023] == FALSE()), 0)
+		formatString: #,##0
+		displayFolder: Alertas
+		lineageTag: 506966b0-aeb9-4fbf-a113-11f66ad186d8
+
+	measure Casos_Alerta_ARL = COALESCE(CALCULATE([Total_Aprendices_EP], 'Fact_Auditoria_Aprendices'[ARL_VALIDA] == FALSE()), 0)
+		formatString: #,##0
+		displayFolder: Alertas
+		lineageTag: 68863a90-9684-41dc-a02e-f3c1814c1f62
+
+	measure Total_Bitacoras_Pendientes = COALESCE(SUM('Fact_Auditoria_Aprendices'[BITACORAS_FALTANTES]), 0)
+		formatString: #,##0
+		displayFolder: Alertas
+		lineageTag: 55cc5433-94e0-4868-9086-52e79000df79
+
+	measure Casos_Bitacoras_Incompletas = COALESCE(CALCULATE(DISTINCTCOUNT('Fact_Auditoria_Aprendices'[NUMERO_IDENTIFICACION]), 'Fact_Auditoria_Aprendices'[BITACORAS_FALTANTES] > 0), 0)
+		formatString: #,##0
+		displayFolder: Alertas
+		lineageTag: 2428ff33-94f2-4829-8d65-699adc9c92b3
+
+	measure Casos_por_Hallazgo =
+			VAR Hallazgo = SELECTEDVALUE('Dim_Causa_Hallazgo'[Causa])
+			RETURN SWITCH(
+			    Hallazgo,
+			    "Falta firma F-023", [Casos_Falta_Firma_Instructor],
+			    "Bitácoras incompletas", [Casos_Bitacoras_Incompletas],
+			    "Inconsistencia ARL", [Casos_Alerta_ARL],
+			    BLANK()
+			)
+		formatString: #,##0
+		displayFolder: Alertas
+		lineageTag: 766b2991-d826-417b-9832-902ded190094
+
+	measure Aprendices_Pendientes_Auditoria = COALESCE(CALCULATE([Total_Aprendices_EP], 'Fact_Auditoria_Aprendices'[ESTADO_GLOBAL] = "Pendiente de auditoría"), 0)
+		formatString: #,##0
+		displayFolder: Alertas
+		lineageTag: 195387e9-67f8-41d1-bc5f-bb48d350bb5d
+
+	measure Texto_Ultimo_Escaneo =
+			VAR FechaEscaneo = CALCULATE(MAX('Fact_Auditoria_Aprendices'[FECHA_ESCANEO]), REMOVEFILTERS())
+			RETURN IF(ISBLANK(FechaEscaneo), "No informado", FORMAT(FechaEscaneo, "dd/MM/yyyy HH:mm"))
+		displayFolder: Contexto
+		lineageTag: 9bee9684-c580-4384-a38f-14f550ece41d
+
+	column Contenedor
+		dataType: string
+		isHidden
+		lineageTag: fa4277b6-591a-4160-bf3a-b284a71646a8
+		summarizeBy: none
+		sourceColumn: Contenedor
+
+	partition _Medidas_Auditoria = m
+		mode: import
+		source = #table(type table [Contenedor = text], {{"Medidas"}})
+

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "01d92e22de229d4c7d5b",
+  "position": {
+    "x": 32,
+    "y": 320,
+    "z": 20000,
+    "height": 538,
+    "width": 930,
+    "tabOrder": 20
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Programa_Ficha"
+                    }
+                  },
+                  "Property": "PROGRAMA_FORMACION"
+                }
+              },
+              "queryRef": "Dim_Programa_Ficha.PROGRAMA_FORMACION",
+              "nativeQueryRef": "PROGRAMA_FORMACION",
+              "active": true,
+              "displayName": "Programa de formación"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_Auditoria"
+                    }
+                  },
+                  "Property": "Aprendices_Al_Dia"
+                }
+              },
+              "queryRef": "_Medidas_Auditoria.Aprendices_Al_Dia",
+              "nativeQueryRef": "Aprendices_Al_Dia",
+              "displayName": "Al día"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_Auditoria"
+                    }
+                  },
+                  "Property": "Aprendices_Incompletos"
+                }
+              },
+              "queryRef": "_Medidas_Auditoria.Aprendices_Incompletos",
+              "nativeQueryRef": "Aprendices_Incompletos",
+              "displayName": "Incompletos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_Auditoria"
+                    }
+                  },
+                  "Property": "Aprendices_Criticos"
+                }
+              },
+              "queryRef": "_Medidas_Auditoria.Aprendices_Criticos",
+              "nativeQueryRef": "Aprendices_Criticos",
+              "displayName": "Rechazados"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cumplimiento por programa · filtra por ficha'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

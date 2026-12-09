@@ -1,0 +1,36 @@
+table Dim_Programa_Ficha
+	lineageTag: 0229bb4b-8221-40e9-866e-557c5cb026c4
+
+	column FICHA
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 66c818e4-2604-4168-b538-2f4f25c7112d
+		summarizeBy: none
+		sourceColumn: FICHA
+
+	column PROGRAMA_FORMACION
+		dataType: string
+		lineageTag: 948502b1-1e54-49ef-92ea-824493500176
+		summarizeBy: none
+		sourceColumn: PROGRAMA_FORMACION
+
+	column PROGRAMA_FICHA
+		dataType: string
+		lineageTag: 05a31a90-e97f-4e89-9231-0cfae9aa9c25
+		summarizeBy: none
+		sourceColumn: PROGRAMA_FICHA
+
+	partition Dim_Programa_Ficha = m
+		mode: import
+		source =
+				let
+				    Source = Table.SelectColumns(Fact_Auditoria_Aprendices, {"FICHA", "PROGRAMA_FORMACION"}),
+				    Grouped = Table.Group(Source, {"FICHA"}, {{"PROGRAMA_FORMACION", each try List.First(List.RemoveNulls([PROGRAMA_FORMACION])) otherwise null, type nullable text}}),
+				    AddLabel = Table.AddColumn(Grouped, "PROGRAMA_FICHA", each (if [PROGRAMA_FORMACION] = null then "Sin programa" else [PROGRAMA_FORMACION]) & " | Ficha " & (if [FICHA] = null then "Sin ficha" else Text.From([FICHA], "es-CO")), type text),
+				    Result = Table.TransformColumnTypes(AddLabel, {{"FICHA", Int64.Type}, {"PROGRAMA_FORMACION", type text}, {"PROGRAMA_FICHA", type text}}, "es-CO")
+				in Result
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

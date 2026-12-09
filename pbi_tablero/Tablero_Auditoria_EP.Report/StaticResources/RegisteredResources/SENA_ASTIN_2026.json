@@ -1,0 +1,90 @@
+{
+  "name": "SENA ASTIN",
+  "dataColors": [
+    "#39A900",
+    "#00304D",
+    "#FDC300",
+    "#007832",
+    "#71277A",
+    "#50E5F9",
+    "#B3261E"
+  ],
+  "background": "#F6F6F6",
+  "foreground": "#00304D",
+  "tableAccent": "#39A900",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontFamily": "Work Sans",
+            "fontSize": 12,
+            "fontColor": {
+              "solid": {
+                "color": "#00304D"
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "fontFamily": "Work Sans",
+            "color": {
+              "solid": {
+                "color": "#00304D"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontFamily": "Work Sans",
+            "fontSize": 10,
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#00304D"
+              }
+            },
+            "autoSizeColumnWidth": true,
+            "columnAdjustment": "growToFit"
+          }
+        ],
+        "values": [
+          {
+            "fontFamily": "Work Sans",
+            "fontSize": 9,
+            "backColorPrimary": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#F6F6F6"
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#00304D"
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": "#00304D"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

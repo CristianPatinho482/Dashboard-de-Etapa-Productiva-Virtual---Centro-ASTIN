@@ -1,0 +1,23 @@
+table Dim_Instructor_Seguimiento
+	lineageTag: 9109b6d0-330d-48b3-9233-f271fe4d5311
+
+	column INSTRUCTOR
+		dataType: string
+		lineageTag: 023c49c4-0565-4e5a-9bd3-060abb69f46f
+		summarizeBy: none
+		sourceColumn: INSTRUCTOR
+
+	partition Dim_Instructor_Seguimiento = m
+		mode: import
+		source =
+				let
+				    Source = Table.SelectColumns(Bridge_Instructor_Aprendiz, {"INSTRUCTOR_SEGUIMIENTO"}),
+				    Valid = Table.SelectRows(Source, each [INSTRUCTOR_SEGUIMIENTO] <> null and [INSTRUCTOR_SEGUIMIENTO] <> ""),
+				    DistinctValues = Table.Distinct(Valid),
+				    Result = Table.RenameColumns(DistinctValues, {{"INSTRUCTOR_SEGUIMIENTO", "INSTRUCTOR"}})
+				in Result
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

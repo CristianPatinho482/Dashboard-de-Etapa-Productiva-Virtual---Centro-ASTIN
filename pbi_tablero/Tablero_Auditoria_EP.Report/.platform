@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Tablero_Auditoria_EP"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "638488a8-27fc-4238-aa7e-a5b8a63cf20d"
+  }
+}
