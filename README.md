@@ -22,17 +22,18 @@ Sistema de auditoria etapa productiva ASTIN/
 │   ├── signature_detector.py   # Agent-OCR-Signature: ROI, densidad de trazado
 │   ├── auditor_engine.py       # Agent-Rules-Engine: reglas de negocio SENA
 │   ├── reporter.py             # Agent-Reporter: CSV, JSON, informe Markdown
-│   └── (anonimizador removido del código fuente)  # Tokenización institucional (GOR-POL-006) - removido
 │   ├── virtual_ingestor.py     # Navegación jerárquica Titulada Virtual
 │   ├── incremental_scanner.py  # Control de cambios (hashes/mtime) y log rutinario
 │   └── web_dashboard_generator.py  # Dashboard web estático para GitHub Pages
 ├── scripts/            # Utilidades (validación PBI, config de prueba a escala)
-├── templates/          # Activos vendored (ECharts, isotipo SENA) copiados a dist/
+├── templates/          # Activos vendored opcionales (ECharts, isotipo SENA)
 ├── pbi_tablero/        # Proyecto Power BI (PBIP) que consume revision_auditoria.csv
 ├── informes/           # Informes de integración y validación (HTML/Markdown)
 ├── bitacoras/          # Bitácoras de trabajo del proyecto
-├── tests/              # Suite pytest (75 pruebas)
-├── dist/               # (generado) Sitio estático publicable en GitHub Pages
+├── tests/              # Suite pytest
+├── index.html          # (generado) Dashboard publicado en GitHub Pages
+├── app.js              # (generado) Lógica ES6 del dashboard
+├── data_dashboard.json # (generado) Dataset embebido del dashboard
 └── output/             # (generado) revision_auditoria.csv + informes
 ```
 
@@ -90,12 +91,13 @@ python main.py --solo-aprendiz 1012916660 --sin-firmas
 Navega la jerarquía `[Programa] → [Ficha] → [Carpeta de Aprendiz] → Subcarpetas`
 (`alternativa`, `bitacora`, `seguimiento`, tolerante a variaciones como
 `0. ALTERNATIVA`, `1. BITÁCORAS`, `Selección`, `Ficha 2977697` o `2834818 - ADSO`),
-clasifica por contenido, cruza contra el **maestro cifrado** de aprendices activos
+clasifica por contenido, cruza contra el **maestro de aprendices activos**
 (identificando aprendices sin carpeta de evidencias) y emite:
 
 - `output/revision_auditoria.csv` — consolidado **sin tokenizar** (una fila por aprendiz activo).
 - CSV de integración Power BI (carpeta del proyecto PBI).
-- `dist/` — dashboard web estático (GitHub Pages) reescrito en cada corrida.
+- `index.html`, `app.js` y `data_dashboard.json` — dashboard web estático en la raíz
+  del repositorio (GitHub Pages), reescrito en cada corrida.
 - `data/estado_escaneo.json` y `data/logs/escaneo_rutinario.log` — escaneo incremental:
   solo se reprocesan carpetas nuevas o modificadas (método `mtime_size` por defecto;
   `sha256` opcional). `--fuerza` reprocesa todo pero conserva el estado para la siguiente corrida.
@@ -155,9 +157,10 @@ abre `pbi_tablero\Tablero_Auditoria_EP.pbip` con Power BI Desktop y actualiza.
 
 ## Dashboard web estático (GitHub Pages)
 
-Cada corrida reescribe `dist/` (`index.html` Tailwind CSS + `app.js` ES6 +
-`data_dashboard.json` + ECharts local). El dataset está sin tokenizar (GOR-POL-006), por lo
-que el sitio puede publicarse directamente. Ver `dist/README_DESPLIEGUE.md`.
+Cada corrida reescribe `index.html` (Tailwind CSS), `app.js` (ES6) y
+`data_dashboard.json` en la raíz del repositorio. El dataset incluye los datos
+reales del pipeline (sin tokenizar), por lo que el sitio es de uso interno.
+Ver `README_DESPLIEGUE.md`.
 
 Para validar el pipeline a escala (modo lectura, salidas a temporal, sin tocar producción):
 

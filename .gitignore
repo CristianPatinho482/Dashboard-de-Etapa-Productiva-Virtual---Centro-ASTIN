@@ -1,13 +1,13 @@
-<<<<<<< HEAD
 # Artefactos generados por el sistema
 output/
+outputs/
 logs/
 data/
-dist/
 informes/
 __pycache__/
 .pytest_cache/
 *.py[cod]
+*.egg-info/
 
 # Entornos virtuales
 .venv/
@@ -15,12 +15,14 @@ venv/
 
 # Datos sensibles / bases de datos locales
 *.xlsx
+*.xls
 *.csv
 *.key
 *_cifrado*
 BASE DE DATOS*
+dashboard_etapa_productiva_virtual.html
 
-# Bitacoras de trabajo (pueden contener datos personales reales: GOR-POL-006)
+# Bitacoras de trabajo (pueden contener datos personales reales)
 bitacoras/
 
 # Caches locales de Power BI Desktop (contienen datos importados)
@@ -29,30 +31,11 @@ pbi_tablero/**/.pbi/
 # Configuraciones locales (no versionar credenciales)
 config_local.json
 
-# IDE
-.idea/
-.vscode/
-=======
-# ── Datos personales y salidas generadas (NO versionar) ──────────────
-# El dashboard contiene cédulas, nombres y empresas de aprendices (Ley 1581 de 2012)
-dashboard_etapa_productiva_virtual.html
-outputs/
-data/
-*.csv
-*.xlsx
-*.xls
+# Temporales de trabajo
+tmp_*
 
-# ── Python ────────────────────────────────────────────────────────────
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-*.egg-info/
-
-# ── IDE / SO ──────────────────────────────────────────────────────────
+# IDE / Sistema operativo
 .idea/
 .vscode/
 Thumbs.db
 Desktop.ini
-tmp_*
->>>>>>> d2dfb0d5ea6bee8cb02d83b85957d706c1f6322b

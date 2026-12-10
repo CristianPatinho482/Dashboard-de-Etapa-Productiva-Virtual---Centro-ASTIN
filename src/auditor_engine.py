@@ -406,8 +406,8 @@ def construir_fila_sin_evidencias(registro: dict, fecha_auditoria: Optional[str]
     """Construye la fila del dataset para un aprendiz del maestro SIN carpeta en OneDrive.
 
     Args:
-        registro: fila del maestro cifrado (token, nombre_tkn, ficha, programa,
-                  alternativa, fechas e instructores ya tokenizados).
+        registro: fila del maestro (token/documento, nombre, ficha, programa,
+                  alternativa, fechas e instructores reales).
         bitacoras_requeridas: seguimientos mensuales esperados (6 por directiva).
 
     Returns:

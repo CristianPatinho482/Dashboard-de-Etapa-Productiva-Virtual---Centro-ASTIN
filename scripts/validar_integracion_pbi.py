@@ -1,7 +1,7 @@
 """Validacion de integracion Power BI + generacion de dashboard HTML.
 
 Simula la consulta M del modelo semantico (Fact_Auditoria_Aprendices):
-1. Lee el libro maestro protegido (hoja 'Datos_Protegidos', datos tokenizados).
+1. Lee el libro maestro de aprendices (hoja 'Datos_Protegidos').
 2. Lee el CSV de auditoria entregado en la raiz del proyecto PBI.
 3. Une por NUMERO_IDENTIFICACION (LeftOuter) y normaliza estados como Power Query.
 4. Valida el contrato de columnas y emite:
@@ -40,7 +40,7 @@ COLORES = {
 
 
 def _abrir_master(ruta: Path) -> pd.DataFrame:
-    """Lee el libro maestro protegido (tolerante a placeholders OneDrive)."""
+    """Lee el libro maestro de aprendices (tolerante a placeholders OneDrive)."""
     ruta_local = ruta
     temporal = None
     try:
@@ -272,7 +272,7 @@ def _escribir_html(resumen: dict, unido: pd.DataFrame, salida: Path, carpeta_pbi
     {_kpi_html('Alertas firma F-023', str(resumen['alertas_firma']), 'sin firma del instructor', '#B3261E')}
     {_kpi_html('Último escaneo', (resumen['ultimo_escaneo'] or '—').replace('T', ' ')[:16], 'FECHA_ESCANEO', '#39A900')}
   </div>
-  {''.join(f'<div class="aviso">⚠ {p}</div>' for p in resumen['problemas']) if resumen['problemas'] else '<div class="aviso ok">✔ Contrato de columnas verificado: el CSV cumple el esquema esperado por la consulta M y las identificaciones están tokenizadas (GOR-POL-006).</div>'}
+  {''.join(f'<div class="aviso">⚠ {p}</div>' for p in resumen['problemas']) if resumen['problemas'] else '<div class="aviso ok">✔ Contrato de columnas verificado: el CSV cumple el esquema esperado por la consulta M y las identificaciones se conservan reales (sin tokenizar).</div>'}
   <div class="panel">
     <h2>Distribución del estado documental</h2>
     {_barra_html('Al Día', resumen['al_dia'], total, '#39A900')}
@@ -288,7 +288,7 @@ def _escribir_html(resumen: dict, unido: pd.DataFrame, salida: Path, carpeta_pbi
       {filas_tabla}
     </table></div>
   </div>
-  <div class="pie">Datos del pipeline Python (clasificación estructural + detección de firmas) unidos al libro maestro protegido con la llave institucional ANONIMIZADOR_UNIVERSAL_V1 · {carpeta_pbi}</div>
+  <div class="pie">Datos del pipeline Python (clasificación estructural + detección de firmas) unidos al libro maestro de aprendices · {carpeta_pbi}</div>
 </div>
 </body></html>"""
     salida.write_text(html, encoding="utf-8")
@@ -316,7 +316,7 @@ def _escribir_markdown(resumen: dict, unido: pd.DataFrame, salida: Path, carpeta
             lineas.append(f"- ❌ {p}")
     else:
         lineas.append("- ✔ Columnas del CSV conformes al esquema de `Fact_Auditoria_Aprendices`.")
-        lineas.append("- ✔ Identificaciones tokenizadas (sin PII real en la carpeta del tablero).")
+        lineas.append("- ✔ Identificaciones reales (sin tokenizar) para la unión.")
         lineas.append("- ✔ Unión LeftOuter por `NUMERO_IDENTIFICACION` resuelta sin duplicados.")
     salida.write_text("\n".join(lineas), encoding="utf-8")
 
@@ -326,7 +326,7 @@ def main(argv=None) -> int:
     parser.add_argument("--carpeta-pbi", required=True,
                         help="Carpeta raiz del proyecto Power BI (contiene revision_auditoria.csv).")
     parser.add_argument("--ruta-master", default=None,
-                        help="Ruta del libro maestro protegido (BASE DE DATOS ETAPA PRODUCTIVA_cifrado.xlsx).")
+                        help="Ruta del libro maestro de aprendices (BASE DE DATOS ETAPA PRODUCTIVA.xlsx).")
     parser.add_argument("--salida-html", default=None,
                         help="Ruta del dashboard HTML (defecto: <carpeta-pbi>\\dashboard_integracion.html).")
     parser.add_argument("--salida-md", default=None,
@@ -337,7 +337,7 @@ def main(argv=None) -> int:
     ruta_master = Path(args.ruta_master) if args.ruta_master else Path(
         r"C:\Users\capatino\OneDrive - Servicio Nacional de Aprendizaje\BACKUP DISCO\Mis Documentos"
         r"\AREA LABORAL\SENA\Contrato 2026 - SENA\Seguimiento Etapa Productiva"
-        r"\BASE DE DATOS ETAPA PRODUCTIVA_cifrado.xlsx"
+        r"\BASE DE DATOS ETAPA PRODUCTIVA.xlsx"
     )
     salida_html = Path(args.salida_html) if args.salida_html else (
         carpeta_pbi.parent / "informes" / "dashboard_integracion.html")

@@ -1,17 +1,17 @@
 """Generador del Dashboard Web Estático Reescribible (GitHub Pages).
 
-Produce dentro de /dist/ un sitio 100% estático que se regenera tras cada
-escaneo rutinario:
+Produce un sitio 100% estático que se regenera tras cada escaneo rutinario.
+Por defecto se publica en la raíz del repositorio (la misma carpeta que sirve
+GitHub Pages), pero `generar_sitio()` acepta cualquier carpeta destino:
 
-    dist/index.html            maquetado responsive (Tailwind CSS, paleta SENA)
-    dist/app.js                logica ES6: fetch de data_dashboard.json
-    dist/data_dashboard.json   dataset consolidado reescrito por la canalizacion
-    dist/assets/echarts.min.js libreria grafica local (si esta vendored)
-    dist/CNAME | .nojekyll     configuracion lista para GitHub Pages
+    index.html            maquetado responsive (Tailwind CSS, paleta SENA)
+    app.js                logica ES6: fetch de data_dashboard.json
+    data_dashboard.json   dataset consolidado reescrito por la canalizacion
+    assets/echarts.min.js libreria grafica local (si esta vendored)
+    CNAME | .nojekyll     configuracion lista para GitHub Pages
 
-El dataset NO incluye datos personales reales: el pipeline entrega las
-identificaciones y nombres ya tokenizados (GOR-POL-006), por lo que el sitio
-puede publicarse de forma segura.
+El dataset incluye identificaciones y nombres reales (sin tokenizar), tal como
+los entrega el pipeline; el sitio se publica solo en el repositorio interno.
 """
 
 from __future__ import annotations
@@ -284,8 +284,8 @@ PLANTILLA_INDEX = """<!DOCTYPE html>
    CDN; de lo contrario los colores personalizados no se registran y los
    elementos quedan sin fondo (texto blanco sobre fondo blanco). */
 tailwind.config = { theme: { extend: { colors: {
-  sena: '#__COLOR_VERDE__', senaazul: '#__COLOR_AZUL__', senaamarillo: '#__COLOR_AMARILLO__',
-  senarojo: '#__COLOR_ROJO__', senaoscuro: '#__COLOR_OSCURO__'
+  sena: '__COLOR_VERDE__', senaazul: '__COLOR_AZUL__', senaamarillo: '__COLOR_AMARILLO__',
+  senarojo: '__COLOR_ROJO__', senaoscuro: '__COLOR_OSCURO__'
 } } } };
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
@@ -617,13 +617,13 @@ document.addEventListener("DOMContentLoaded", iniciar);
 
 ARCHIVO_README_DESPLIEGUE = """# Despliegue del Dashboard Web en GitHub Pages
 
-Este directorio (`dist/`) es un sitio estatico autosuficiente generado por la
-canalizacion Python del Sistema de Auditoria Documental de Etapa Productiva.
+El sitio estatico (index.html + app.js + data_dashboard.json) se genera en la
+raiz del repositorio, que es la carpeta publicada por GitHub Pages.
 
 ## Pasos
 
-1. Crea un repositorio en GitHub y sube la carpeta `dist/` (o todo el proyecto
-   y publica la carpeta `dist` desde Settings > Pages > Source).
+1. Publica el repositorio en GitHub y configura Settings > Pages > Source para
+   servir la rama principal desde la raiz (`/`).
 2. Para usar dominio propio, escribe el dominio en el archivo `CNAME`
    (ej. `auditoria.astin.sena.edu.co`) y configura el registro CNAME en tu DNS.
 3. El archivo `.nojekyll` evita el procesamiento de Jekyll (obligatorio para
@@ -632,8 +632,8 @@ canalizacion Python del Sistema de Auditoria Documental de Etapa Productiva.
 ## Actualizacion
 
 Cada ejecucion de la canalizacion (escaneo rutinario) reescribe
-`dist/data_dashboard.json`, `dist/index.html` y `dist/app.js`. Solo debes
-volver a publicar la carpeta `dist/` en el repositorio.
+`data_dashboard.json`, `index.html` y `app.js` en la raiz del proyecto. No hay
+que copiar archivos a otra carpeta: el cambio se publica al hacer commit/push.
 
 ## Proteccion de datos
 
@@ -670,11 +670,11 @@ def generar_sitio(dataset: dict, dist_dir: str | Path,
     sustituciones = {
         "__TITULO__": dataset["metadata"].get("titulo", "Auditoría Documental"),
         "__SUBTITULO__": dataset["metadata"].get("subtitulo", ""),
-        "__COLOR_VERDE__": paleta.get("verde", "006633"),
-        "__COLOR_AZUL__": paleta.get("azul", "2F5496"),
-        "__COLOR_AMARILLO__": paleta.get("amarillo", "FDC300"),
-        "__COLOR_ROJO__": paleta.get("rojo", "B3261E"),
-        "__COLOR_OSCURO__": paleta.get("oscuro", "00304D"),
+        "__COLOR_VERDE__": paleta.get("verde", "#006633"),
+        "__COLOR_AZUL__": paleta.get("azul", "#2F5496"),
+        "__COLOR_AMARILLO__": paleta.get("amarillo", "#FDC300"),
+        "__COLOR_ROJO__": paleta.get("rojo", "#B3261E"),
+        "__COLOR_OSCURO__": paleta.get("oscuro", "#00304D"),
         "__ECHARTS__": ruta_echarts,
         "__DATOS_EMBEBIDOS__": datos_embebidos,
     }

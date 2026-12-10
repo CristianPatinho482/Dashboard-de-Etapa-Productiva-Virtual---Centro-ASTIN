@@ -342,6 +342,7 @@ def extraer_texto_archivo(ruta: str | Path, max_paginas: int = 2) -> str:
             try:
                 texto = _extraer_texto_fitz(ruta_lectura, max_paginas)
             except PermissionError:
+                # Intentar copiar el placeholder de OneDrive primero
                 ruta_lectura = _copiar_placeholder(ruta)
                 limpiar_temp = True
                 texto = _extraer_texto_fitz(ruta_lectura, max_paginas)
@@ -349,7 +350,13 @@ def extraer_texto_archivo(ruta: str | Path, max_paginas: int = 2) -> str:
                 try:
                     texto = _extraer_texto_pdfplumber(ruta_lectura, max_paginas)
                 except Exception as exc:  # noqa: BLE001
-                    log.debug("pdfplumber fallo para '%s': %s", ruta.name, exc)
+                    # Si pdfplumber también falla, podría ser un PDF cifrado/contrasena
+                    log.warning(
+                        "No fue posible extraer texto del PDF '%s': posible archivo cifrado o protegido con contrasena. Error: %s",
+                        ruta.name,
+                        exc,
+                    )
+                    return "[ARCHIVO PDF PROTEGIDO: No se pudo extraer texto - archivo cifrado o protegido con contrasena]"
             return texto
         if extension in {".xlsx", ".xlsm"}:
             try:

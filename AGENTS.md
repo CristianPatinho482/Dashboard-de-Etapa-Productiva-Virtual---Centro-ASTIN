@@ -25,7 +25,7 @@ la certificación final, independientemente de los nombres aleatorios de los arc
 5. **Registro Continuo de Criterios**: Cada criterio de auditoría adoptado por la Coordinación
    Académica se registra en `MEMORY.md` (matriz de regex, umbrales de densidad, esquema CSV y
    motor de observaciones).
-6. **Gestión de los archivos a consultar**: Los archivos a revisar, deben ser única y exclusivamente aquellos cuya ruta ha sido definida, en este caso, C:\Users\capatino\Documents\Copia prueba Coordinacion Académica - TITULADA VIRTUAL.  
+#6. **Gestión de los archivos a consultar**: Los archivos a revisar, deben ser única y exclusivamente aquellos cuya ruta ha sido definida, en #este caso, C:\Users\capatino\Documents\Copia prueba Coordinacion Académica - TITULADA VIRTUAL.  
 
 ## Estructura de Trabajo (Flujos SOP)
 - Leer `MEMORY.md` antes de modificar reglas de clasificación, umbrales de firma o el esquema del CSV.
@@ -34,7 +34,7 @@ la certificación final, independientemente de los nombres aleatorios de los arc
 - Flujo Titulada Virtual: (1) descubrir la jerarquía
   Programa/Ficha/Aprendiz → (2) escaneo incremental (solo carpetas nuevas o modificadas) →
   (3) clasificar por contenido y detectar firmas → (4) cruzar por documento real →
-  (5) emitir CSV consolidado, CSV Power BI y sitio `/dist/` → (6) registrar el log rutinario.
+  (5) emitir CSV consolidado, CSV Power BI y sitio en la raíz → (6) registrar el log rutinario.
 - Toda salida externa (Power BI, GitHub Pages) se emite SIN tokenización: los valores reales
   de NUMERO_DOCUMENTO y NOMBRE_APRENDIZ se escriben directamente para permitir la
   visualización completa en dashboards y reportes. El anonimizador institucional ha sido
@@ -49,9 +49,8 @@ la certificación final, independientemente de los nombres aleatorios de los arc
 | **Agent-ETL-Parser** | `src/classifier.py` | Extracción de texto (primeras 2 páginas), clasificación por regex (GFPI-F-165, GFPI-F-023, GFPI-F-147, ARL, CARTA_EMPRESA) y extracción de datos (número de bitácora, fechas, documento del aprendiz). |
 | **Agent-OCR-Signature** | `src/signature_detector.py` | Render de páginas a imagen, localización de cajas ROI de firma por anclas textuales, análisis de densidad de trazado (> 3.5% píxeles no blancos), objetos `/XObject` tipo `/Image` y trazados vectoriales `/Drawing`. |
 | **Agent-Rules-Engine** | `src/auditor_engine.py` | Reglas de negocio SENA: 6 bitácoras mensuales sin vacíos (directiva del centro), `Fecha_Afiliacion_ARL <= Fecha_Inicio_Etapa_Productiva` (Decreto 055, con exención para la alternativa PROYECTO PRODUCTIVO), 3 firmas tripartitas en F-023, visto bueno de Coordinación en F-165, carta de la empresa. Detección de aprendices sin carpeta de evidencias. |
-| **Agent-Reporter** | `src/reporter.py` | Generación de `revision_auditoria.csv` con el esquema de `MEMORY.md`, exportación de integración Power BI y observaciones automáticas en lenguaje natural para el Coordinador Académico. |
-| **Agent-Web-Dashboard** | `src/web_dashboard_generator.py` | Dataset `data_dashboard.json` sin tokenizar y sitio estático reescribible en `/dist/` (Tailwind + ECharts + JS ES6) listo para GitHub Pages. Los datos PII se muestran tal cual. |
-| **Agent-Reporter** | `src/reporter.py` | Generación de `revision_auditoria.csv` con el esquema de `MEMORY.md` sección 4 (columnas nucleo) y anade columnas de diagnostico complementarias al final. Se codifica en UTF-8-SIG para compatibilidad total con Power BI Desktop y Excel. Los datos PII se muestran sin tokenizar. | |
+| **Agent-Reporter** | `src/reporter.py` | Generación de `revision_auditoria.csv` con el esquema de `MEMORY.md` sección 4 (UTF-8-SIG para Power BI/Excel), exportación de integración Power BI y observaciones automáticas en lenguaje natural para el Coordinador Académico. Los datos PII se muestran sin tokenizar. |
+| **Agent-Web-Dashboard** | `src/web_dashboard_generator.py` | Dataset `data_dashboard.json` sin tokenizar y sitio estático (`index.html`, `app.js`) reescrito en la raíz del repositorio (Tailwind + ECharts + JS ES6) listo para GitHub Pages. Los datos PII se muestran tal cual. |
 
 ## Estándar de Salida
 Para cada aprendiz analizado el sistema emite una fila en `revision_auditoria.csv` con:

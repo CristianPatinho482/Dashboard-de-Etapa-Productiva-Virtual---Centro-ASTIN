@@ -98,32 +98,17 @@ def _fila_pbi_ejemplo() -> dict:
     return fila
 
 
-def _anonimizador_prueba(tmp_path):
-    # from tests.test_anonimizador import _crear_llave_prueba  # removed
-
-    llave = tmp_path / "llave.key"
-    #_crear_llave_prueba(llave, {"NUMERO_DOCUMENTO": {"620167517815": "1012916660"}})
-    # # from src.anonimizador import Anonimizador  # removed  # removed
-
-    return None
-
-
-def test_csv_powerbi_mapea_columnas_y_tokeniza(tmp_path):
+def test_csv_powerbi_mapea_columnas_y_escribe_identificacion_real(tmp_path):
     from src.reporter import COLUMNAS_CSV_PBI, escribir_csv_powerbi
 
     ruta = tmp_path / "revision_auditoria_pbi.csv"
-    escribir_csv_powerbi([_fila_pbi_ejemplo()], ruta,  # ← Cerrar paréntesis aquí
-                         permitir_identificacion_real=True,
-                         ya_tokenizado=False,
-                         bitacoras_requeridas=6)
-    
-    # ← Este bloque va FUERA de la llamada a la función
-                                             
+    escribir_csv_powerbi([_fila_pbi_ejemplo()], ruta, bitacoras_requeridas=6)
+
     marco = pd.read_csv(ruta, encoding="utf-8-sig", dtype=str)
     assert list(marco.columns) == COLUMNAS_CSV_PBI
     fila = marco.iloc[0]
-    assert fila["NUMERO_IDENTIFICACION"] == "620167517815"  # tokenizado, no PII real
-    assert "1012916660" not in ruta.read_text(encoding="utf-8-sig")  # sin datos reales
+    assert fila["NUMERO_IDENTIFICACION"] == "1012916660"  # datos reales, sin tokenizar
+    assert "1012916660" in ruta.read_text(encoding="utf-8-sig")
     assert fila["ESTADO_GLOBAL"] == "INCOMPLETO"
     assert fila["BITACORAS_CARGADAS"] == "4"
     assert fila["BITACORAS_FALTANTES"] == "2"  # entero, no lista
@@ -141,34 +126,22 @@ def test_csv_powerbi_firma_completa_true(tmp_path):
     fila["F023_FIRMA_APRENDIZ"] = "TRUE"
     fila["F023_FIRMA_EMPRESA"] = "TRUE"
     ruta = tmp_path / "revision_auditoria_pbi.csv"
-    escribir_csv_powerbi([fila], ruta, 
-                         permitir_identificacion_real=True,
-                         ya_tokenizado=False,
-                         bitacoras_requeridas=6)
-                         
+    escribir_csv_powerbi([fila], ruta, bitacoras_requeridas=6)
+
     marco = pd.read_csv(ruta, encoding="utf-8-sig", dtype=str)
     assert marco.iloc[0]["FIRMA_F023_COMPLETA"] == "TRUE"
 
 
-def test_csv_powerbi_omite_sin_llave_sin_permiso(tmp_path):
+def test_csv_powerbi_omite_filas_sin_identificacion(tmp_path):
     from src.reporter import escribir_csv_powerbi
 
+    fila = _fila_pbi_ejemplo()
+    fila["NUMERO_DOCUMENTO"] = "SIN_IDENTIFICAR"
     ruta = tmp_path / "revision_auditoria_pbi.csv"
-    # Sin anonimizador y sin permiso de PII real: no debe escribir filas con datos personales
-    escribir_csv_powerbi([_fila_pbi_ejemplo()], ruta,
-                         permitir_identificacion_real=False)
+    escribir_csv_powerbi([fila], ruta)
+
     marco = pd.read_csv(ruta, encoding="utf-8-sig", dtype=str)
-    assert len(marco) == 0  # falla cerrado (proteccion de datos)
-
-
-def test_csv_powerbi_permite_real_solo_con_permiso_explicito(tmp_path):
-    from src.reporter import escribir_csv_powerbi
-
-    ruta = tmp_path / "revision_auditoria_pbi.csv"
-    escribir_csv_powerbi([_fila_pbi_ejemplo()], ruta,
-                         permitir_identificacion_real=True)
-    marco = pd.read_csv(ruta, encoding="utf-8-sig", dtype=str)
-    assert marco.iloc[0]["NUMERO_IDENTIFICACION"] == "1012916660"
+    assert len(marco) == 0
 
 
 def test_csv_powerbi_conserva_arl_no_aplica(tmp_path):
@@ -179,11 +152,7 @@ def test_csv_powerbi_conserva_arl_no_aplica(tmp_path):
     fila["ARL_VALIDA"] = "N/A"
     fila["ARL_NO_APLICA"] = "TRUE"
     ruta = tmp_path / "revision_auditoria_pbi.csv"
-    escribir_csv_powerbi([fila], ruta, 
-                         permitir_identificacion_real=True,
-                         ya_tokenizado=False,
-                         bitacoras_requeridas=6)
+    escribir_csv_powerbi([fila], ruta, bitacoras_requeridas=6)
 
-                         
     marco = pd.read_csv(ruta, encoding="utf-8-sig", dtype=str, keep_default_na=False)
     assert marco.iloc[0]["ARL_VALIDA"] == "N/A"

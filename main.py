@@ -401,24 +401,6 @@ def procesar_expediente(nombre: str, archivos: list[Path], config: dict,
 # ---------------------------------------------------------------------------
 # Modalidad Titulada Virtual (jerarquia Programa -> Ficha -> Aprendiz)
 # ---------------------------------------------------------------------------
-def _anonimizar_fila_para_publicacion(fila: dict) -> dict:
-    """Prepara una fila para publicacion (dashboard web): sin tokenizacion.
-    
-    Muestra los valores reales sin enmascarar, permitiendo la visualizacion
-    completa de nombres, documentos y otros datos PII en el dashboard.
-    """
-    fila_publica = dict(fila)
-    # Sin tokenizacion: usar valores reales directamente
-    documento = str(fila.get("NUMERO_DOCUMENTO", "") or "")
-    fila_publica["NUMERO_DOCUMENTO"] = documento or "SIN_IDENTIFICAR"
-    fila_publica["NOMBRE_APRENDIZ"] = str(fila.get("NOMBRE_APRENDIZ", "") or "")
-    fila_publica["INSTRUCTOR_SEGUIMIENTO"] = str(fila.get("INSTRUCTOR_SEGUIMIENTO", "") or "")
-    fila_publica["OBSERVACIONES_COORDINADOR"] = str(fila.get("OBSERVACIONES_COORDINADOR", "") or "")
-    fila_publica["CARPETA_EXPEDIENTE"] = ""  # puede contener nombres reales
-    fila_publica["ARCHIVOS_PROCESADOS"] = ""  # nombres de archivo con PII potencial
-    return fila_publica
-
-
 def cargar_maestro_cifrado(ruta: Optional[str]) -> list[dict]:
     """Carga el maestro protegido (cifrado) de aprendices activos en EP.
 
@@ -554,6 +536,18 @@ def _identificador_anonimo(clave: str) -> str:
     return "EXP-" + hashlib.sha256(clave.encode("utf-8")).hexdigest()[:10].upper()
 
 
+def _coincide_solo_aprendiz(fila: dict, objetivo: Optional[str]) -> bool:
+    """True si la fila corresponde al documento solicitado (o si no hay filtro).
+
+    El filtro debe aplicarse tambien a las filas reutilizadas desde el cache de
+    idempotencia y a los aprendices sin carpeta, no solo al procesamiento nuevo.
+    """
+    if not objetivo:
+        return True
+    documento = str(fila.get("NUMERO_DOCUMENTO", "") or "").strip()
+    return documento == str(objetivo).strip()
+
+
 def procesar_expediente_virtual(vexp, config: dict,
                                 maestro_por_token: dict[str, dict],
                                 maestro: list[dict],
@@ -593,7 +587,7 @@ def procesar_expediente_virtual(vexp, config: dict,
         }.get(doc.tipo, expediente.desconocidos)
         destino.append(doc)
 
-    # Identificacion: PDFs -> carpeta -> BD real -> nombre tokenizado (misma ficha)
+    # Identificacion: PDFs -> carpeta -> BD real -> nombre en la ficha (misma ficha)
     numero_real = _identificar_aprendiz(
         expediente.f165 + expediente.f023 + expediente.f147 + expediente.arl, vexp.carpeta
     )
@@ -698,8 +692,13 @@ def _ejecutar_titulada_virtual(config: dict, args, bd_real: dict[str, dict],
             fila_cache = incremental.consultar(vexp.clave, huella)
             if fila_cache is not None:
                 fila_cache["FECHA_AUDITORIA"] = fecha_auditoria
+                token_cache = str(fila_cache.get("NUMERO_DOCUMENTO", "") or "")
+                if token_cache:
+                    tokens_vistos.add(token_cache)
+                if not _coincide_solo_aprendiz(fila_cache, args.solo_aprendiz):
+                    incremental.registrar_log_rutinario(vexp.clave, "REUTILIZADO", "sin cambios")
+                    continue
                 filas.append(fila_cache)
-                tokens_vistos.add(str(fila_cache.get("NUMERO_DOCUMENTO", "") or ""))
                 reutilizados += 1
                 incremental.registrar_log_rutinario(vexp.clave, "REUTILIZADO", "sin cambios")
                 continue
@@ -708,8 +707,6 @@ def _ejecutar_titulada_virtual(config: dict, args, bd_real: dict[str, dict],
             vexp, config, maestro_por_token, maestro, bd_real,
             analizar_firmas=not args.sin_firmas,
         )
-        if args.solo_aprendiz and fila["NUMERO_DOCUMENTO"] != args.solo_aprendiz:
-            continue
 
         # Carpeta no estandar que referencia a un aprendiz ya procesado
         if token and token in tokens_vistos:
@@ -721,15 +718,21 @@ def _ejecutar_titulada_virtual(config: dict, args, bd_real: dict[str, dict],
                 if fila["OBSERVACIONES_COORDINADOR"] else ""
             )
 
-        filas.append(fila)
-        detalle.append(detalle_exp)
         if token:
             tokens_vistos.add(token)
+
         if incremental_activo:
             incremental.registrar(vexp.clave, huella, fila)
             incremental.registrar_log_rutinario(vexp.clave, "PROCESADO", fila["ESTADO_AUDITORIA"])
             if incremental.procesados() % 5 == 0:
                 incremental.guardar()  # persistencia periodica (corridas retomables)
+
+        if not _coincide_solo_aprendiz(fila, args.solo_aprendiz):
+            log.info("[%s] Omitido por filtro --solo-aprendiz.", vexp.clave)
+            continue
+
+        filas.append(fila)
+        detalle.append(detalle_exp)
 
     # Aprendices del maestro sin carpeta de evidencias en OneDrive
     if config_iv.get("incluir_sin_carpeta", True):
@@ -738,9 +741,12 @@ def _ejecutar_titulada_virtual(config: dict, args, bd_real: dict[str, dict],
         for registro in maestro:
             token = registro.get("token")
             if token and token not in tokens_vistos:
-                filas.append(construir_fila_sin_evidencias(
+                fila_sin_carpeta = construir_fila_sin_evidencias(
                     registro, fecha_auditoria, bitacoras_requeridas=bitacoras_requeridas
-                ))
+                )
+                if not _coincide_solo_aprendiz(fila_sin_carpeta, args.solo_aprendiz):
+                    continue
+                filas.append(fila_sin_carpeta)
                 sin_carpeta += 1
         if sin_carpeta:
             log.info("Aprendices activos sin carpeta de evidencias: %d.", sin_carpeta)
@@ -842,6 +848,9 @@ def main(argv: Optional[list[str]] = None) -> int:
                 fila_cache = dict(entrada_cache.get("fila", {}))
                 fila_cache["FECHA_AUDITORIA"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                 fila_cache["CARPETA_EXPEDIENTE"] = nombre
+                if not _coincide_solo_aprendiz(fila_cache, args.solo_aprendiz):
+                    log.info("[%s] Omitido por filtro --solo-aprendiz (cache).", nombre)
+                    continue
                 filas.append(fila_cache)
                 reutilizados += 1
                 log.info("[%s] Sin cambios: se reutiliza resultado previo (idempotencia).", nombre)
@@ -851,7 +860,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                                             analizar_firmas=not args.sin_firmas)
             fila = resultado["fila"]
 
-            if args.solo_aprendiz and fila["NUMERO_DOCUMENTO"] != args.solo_aprendiz:
+            if not _coincide_solo_aprendiz(fila, args.solo_aprendiz):
                 log.info("[%s] Omitido por filtro --solo-aprendiz.", nombre)
                 continue
 
@@ -871,42 +880,28 @@ def main(argv: Optional[list[str]] = None) -> int:
     else:
         log.warning("No se generaron filas; no se escribio el CSV.")
 
-    # 5. Exportacion de integracion con el tablero Power BI (tokenizada)
+    # 5. Exportacion de integracion con el tablero Power BI (datos reales)
     if config_pbi.get("activo") and filas and config_pbi.get("ruta_salida"):
         escribir_csv_powerbi(
             filas,
             config_pbi["ruta_salida"],
-            
-            ya_tokenizado=(modalidad == "titulada_virtual"),
             bitacoras_requeridas=int(config.get("reglas", {}).get("bitacoras_requeridas", 6)),
-            permitir_identificacion_real=bool(
-                config_pbi.get("permitir_identificacion_real_sin_llave", False)
-            ),
         )
     elif config_pbi.get("activo") and not filas:
         log.warning("Exportacion PBI omitida: no hay filas de auditoria.")
 
-    # 6. Dashboard web estatico (GitHub Pages)
+    # 6. Dashboard web estatico (GitHub Pages, misma raiz publicada)
     config_dash = config.get("dashboard_web", {})
     if config_dash.get("activo") and filas:
-        if modalidad == "titulada_virtual":
-            filas_publicas = filas  # ya tokenizadas por la canalizacion
-        
-            
-        else:
-            log.warning("Dashboard web omitido: sin llave de anonimizacion para "
-                        "proteger los datos (GOR-POL-006).")
-            filas_publicas = []
-        if filas_publicas:
-            dataset = construir_dataset(
-                filas_publicas,
-                titulo=config_dash.get("titulo", ""),
-                subtitulo=config_dash.get("subtitulo", ""),
-                fuente=config_dash.get("fuente", ""),
-                bitacoras_requeridas=int(config.get("reglas", {}).get("bitacoras_requeridas", 6)),
-            )
-            generar_sitio(dataset, config_dash.get("dist", "dist"),
-                          plantillas_dir=config_dash.get("plantillas"))
+        dataset = construir_dataset(
+            filas,
+            titulo=config_dash.get("titulo", ""),
+            subtitulo=config_dash.get("subtitulo", ""),
+            fuente=config_dash.get("fuente", ""),
+            bitacoras_requeridas=int(config.get("reglas", {}).get("bitacoras_requeridas", 6)),
+        )
+        generar_sitio(dataset, config_dash.get("dist", "."),
+                      plantillas_dir=config_dash.get("plantillas"))
 
     if idempotente:
         guardar_cache(rutas["cache_estado"], cache)

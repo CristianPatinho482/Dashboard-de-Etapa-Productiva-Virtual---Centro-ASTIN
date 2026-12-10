@@ -65,8 +65,6 @@ def _crear_expediente_completo(carpeta: Path) -> None:
 
 
 def _config_prueba(tmp_path: Path) -> Path:
-    # Import removed: anonymizer removed
-
     config = json.loads(CONFIG_PROYECTO.read_text(encoding="utf-8"))
     config["rutas"]["origen_datos"] = str(tmp_path / "expedientes")
     config["rutas"]["base_datos_aprendices"] = str(tmp_path / "bd_prueba.xlsx")
@@ -78,14 +76,19 @@ def _config_prueba(tmp_path: Path) -> Path:
     config["ingesta"]["modalidad"] = "subcarpetas"
     config["firmas"]["dpi_render"] = 72  # acelerar la prueba
     config["reglas"]["requiere_firmas_bitacoras"] = False  # evitar 12 renders extra
-    # Exportacion PBI de prueba (llave sintetica con el token del aprendiz)
-    llave_pbi = tmp_path / "llave_pbi.key"
-    _crear_llave_prueba(llave_pbi, {"NUMERO_DOCUMENTO": {"620167517815": "1012916660"}})
+    # Aislar el dashboard: las pruebas nunca deben escribir en la raiz publicada
+    config["dashboard_web"] = {
+        "activo": True,
+        "dist": str(tmp_path / "dist"),
+        "titulo": "Auditoría EP (prueba)",
+        "subtitulo": "Prueba",
+        "fuente": "Prueba",
+        "plantillas": None,
+    }
+    # Exportacion PBI de prueba: identificacion real (sin tokenizar)
     config["pbi"] = {
         "activo": True,
         "ruta_salida": str(tmp_path / "output" / "revision_auditoria_pbi.csv"),
-        "ruta_llave": str(llave_pbi),
-        "permitir_identificacion_real_sin_llave": False,
     }
     ruta = tmp_path / "config_prueba.json"
     ruta.write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
@@ -131,20 +134,20 @@ def test_ejecucion_completa_estado_al_dia(entorno_integracion):
     assert (tmp_path / "output" / "auditoria_detallada.json").exists()
     assert (tmp_path / "output" / "informe_auditoria.md").exists()
 
-    # Integracion Power BI: CSV tokenizado con el contrato de columnas del modelo
+    # Integracion Power BI: CSV con el contrato de columnas del modelo
     pbi_csv = tmp_path / "output" / "revision_auditoria_pbi.csv"
     assert pbi_csv.exists()
     marco_pbi = pd.read_csv(pbi_csv, encoding="utf-8-sig", dtype=str, keep_default_na=False)
     assert len(marco_pbi) == 1
     fila_pbi = marco_pbi.iloc[0]
-    assert fila_pbi["NUMERO_IDENTIFICACION"] == "620167517815"  # token, sin PII real
+    assert fila_pbi["NUMERO_IDENTIFICACION"] == "1012916660"  # dato real, sin tokenizar
     assert fila_pbi["ESTADO_GLOBAL"] == "AL_DIA"
     assert fila_pbi["BITACORAS_CARGADAS"] == "6"
     assert fila_pbi["BITACORAS_FALTANTES"] == "0"
     assert fila_pbi["FIRMA_INSTRUCTOR_F023"] == "TRUE"
     assert fila_pbi["FIRMA_F023_COMPLETA"] == "TRUE"
     assert fila_pbi["ARL_VALIDA"] == "N/A"  # pasa tal cual: PBI muestra 'Sin dato'
-    assert "1012916660" not in pbi_csv.read_text(encoding="utf-8-sig")
+    assert "1012916660" in pbi_csv.read_text(encoding="utf-8-sig")
 
 
 def test_idempotencia_reutiliza_cache(entorno_integracion):
@@ -174,6 +177,32 @@ def test_filtro_solo_aprendiz(entorno_integracion):
     assert not csv_ruta.exists()  # sin filas => no se escribe CSV
 
 
+def test_filtro_solo_aprendiz_aplica_a_filas_cacheadas(entorno_integracion):
+    """Regresion: una segunda corrida con cache debe seguir filtrando la salida."""
+    from tests.conftest import crear_pdf_generico
+
+    tmp_path, config = entorno_integracion
+    otra = tmp_path / "expedientes" / "Gestion_de_redes_1077665544"
+    otra.mkdir(parents=True)
+    crear_pdf_generico(otra / "ficha.pdf", [
+        "Número de documento: 1077665544",
+        "Aprendiz de prueba",
+    ])
+
+    # Primera corrida: procesa y cachea ambos expedientes
+    assert main(["--config", str(config), "--fuerza"]) == 0
+    csv_ruta = tmp_path / "output" / "revision_auditoria.csv"
+    primera = pd.read_csv(csv_ruta, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+    assert set(primera["NUMERO_DOCUMENTO"]) == {"1012916660", "1077665544"}
+
+    # Segunda corrida SIN --fuerza: ambos vienen de cache, pero solo pasa el filtrado
+    assert main(["--config", str(config), "--solo-aprendiz", "1012916660"]) == 0
+    filtrada = pd.read_csv(csv_ruta, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+    assert len(filtrada) == 1
+    assert filtrada.iloc[0]["NUMERO_DOCUMENTO"] == "1012916660"
+    assert filtrada.iloc[0]["NOMBRE_APRENDIZ"] == "VANESA GALINDO GONZALEZ"
+
+
 def test_config_inexistente_devuelve_codigo_2(tmp_path):
     codigo = main(["--config", str(tmp_path / "no_existe.json")])
     assert codigo == 2
@@ -200,33 +229,33 @@ def test_coaccionar_fecha_tolera_componente_horario():
 def _crear_maestro_cifrado_prueba(ruta: Path) -> None:
     filas = [
         {
-            "FICHA": 2834818, "NUMERO_DOCUMENTO": "620167517815",
-            "NOMBRE": "TKN_Nom1", "PRIMER_APELLIDO": "TKN_Ape1", "SEGUNDO_APELLIDO": "TKN_Ape2",
+            "FICHA": 2834818, "NUMERO_DOCUMENTO": "1012916660",
+            "NOMBRE": "VANESA", "PRIMER_APELLIDO": "GALINDO", "SEGUNDO_APELLIDO": "GONZALEZ",
             "PROGRAMA": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
             "ALTERNATIVA REGISTRADA": "PROYECTO PRODUCTIVO",
             "FECHA INICIO ETAPA PRODUCTIVA": "2026-05-08",
             "FECHA FIN ETAPA PRODUCTIVA": "2026-11-08",
-            "INSTRUCTOR DE SEGUIMIENTO 1": "TKN_Inst1",
+            "INSTRUCTOR DE SEGUIMIENTO 1": "SANTIAGO LONDOÑO",
             "FECHA DE AFILIACIÓN ARL (SENA)": None,
         },
         {
             "FICHA": 2834818, "NUMERO_DOCUMENTO": "111111111111",
-            "NOMBRE": "TKN_Sin", "PRIMER_APELLIDO": "TKN_Carpeta",
+            "NOMBRE": "SIN", "PRIMER_APELLIDO": "CARPETA",
             "PROGRAMA": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
             "ALTERNATIVA REGISTRADA": "PROYECTO PRODUCTIVO",
             "FECHA INICIO ETAPA PRODUCTIVA": "2026-05-08",
             "FECHA FIN ETAPA PRODUCTIVA": "2026-11-08",
-            "INSTRUCTOR DE SEGUIMIENTO 1": "TKN_Inst1",
+            "INSTRUCTOR DE SEGUIMIENTO 1": "SANTIAGO LONDOÑO",
         },
         {
-            # Aprendiz identificable SOLO por nombre tokenizado (misma ficha)
+            # Aprendiz identificable por el nombre de su carpeta (misma ficha)
             "FICHA": 2834818, "NUMERO_DOCUMENTO": "777777777777",
-            "NOMBRE": "TKN_Juan", "PRIMER_APELLIDO": "TKN_Perez",
+            "NOMBRE": "JUAN", "PRIMER_APELLIDO": "PEREZ",
             "PROGRAMA": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
             "ALTERNATIVA REGISTRADA": "PROYECTO PRODUCTIVO",
             "FECHA INICIO ETAPA PRODUCTIVA": "2026-05-08",
             "FECHA FIN ETAPA PRODUCTIVA": "2026-11-08",
-            "INSTRUCTOR DE SEGUIMIENTO 1": "TKN_Inst1",
+            "INSTRUCTOR DE SEGUIMIENTO 1": "SANTIAGO LONDOÑO",
         },
     ]
     pd.DataFrame(filas).to_csv(ruta, sep=";", index=False, encoding="utf-8-sig")
@@ -252,7 +281,7 @@ def _crear_arbol_titulada_virtual(carpeta: Path) -> None:
     for numero in range(1, 7):  # 6 bitacoras mensuales
         crear_f147(aprendiz / "1. BITACORAS" / f"evidencia_{numero}.pdf", numero)
 
-    # Aprendiz sin documento en los PDFs: identificacion por nombre tokenizado
+    # Aprendiz sin documento en los PDFs: identificacion por nombre en la ficha
     from tests.conftest import crear_pdf_generico
 
     juan = carpeta / "ANALISIS Y DESARROLLO DE SOFTWARE" / "2834818 - ADSO" / "02. JUAN_PEREZ"
@@ -271,8 +300,6 @@ def _crear_arbol_titulada_virtual(carpeta: Path) -> None:
 
 
 def _config_prueba_virtual(tmp_path: Path) -> Path:
-    # Import removed: anonymizer removed
-
     config = json.loads(CONFIG_PROYECTO.read_text(encoding="utf-8"))
     config["rutas"]["salida_csv"] = str(tmp_path / "output" / "revision_auditoria.csv")
     config["rutas"]["salida_json"] = str(tmp_path / "output" / "auditoria_detallada.json")
@@ -305,16 +332,9 @@ def _config_prueba_virtual(tmp_path: Path) -> Path:
         "fuente": "Prueba",
         "plantillas": None,
     }
-    llave = tmp_path / "llave.key"
-    _crear_llave_prueba(llave, {"NUMERO_DOCUMENTO": {"620167517815": "1012916660"},
-                                "NOMBRE": {"TKN_Real": "Vanesa Galindo",
-                                           "TKN_Juan": "Juan",
-                                           "TKN_Perez": "Perez"}})
     config["pbi"] = {
         "activo": True,
         "ruta_salida": str(tmp_path / "output" / "revision_auditoria_pbi.csv"),
-        "ruta_llave": str(llave),
-        "permitir_identificacion_real_sin_llave": False,
     }
     ruta = tmp_path / "config_virtual.json"
     ruta.write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
@@ -335,21 +355,21 @@ def test_titulada_virtual_cruce_maestro_y_sin_carpeta(entorno_virtual):
 
     marco = pd.read_csv(tmp_path / "output" / "revision_auditoria.csv",
                         encoding="utf-8-sig", dtype=str)
-    # 1 al dia + 1 identificado por nombre tokenizado + 1 huerfano + 1 sin carpeta
+    # 1 al dia + 1 identificado por nombre + 1 huerfano + 1 sin carpeta
     assert len(marco) == 4
 
-    al_dia = marco[marco["NUMERO_DOCUMENTO"] == "620167517815"].iloc[0]
+    al_dia = marco[marco["NUMERO_DOCUMENTO"] == "1012916660"].iloc[0]
     assert al_dia["ESTADO_AUDITORIA"] == "AL_DIA"
-    assert al_dia["NOMBRE_APRENDIZ"].startswith("TKN_")  # tokenizado
+    assert al_dia["NOMBRE_APRENDIZ"] == "VANESA GALINDO GONZALEZ"
     assert al_dia["PROGRAMA_FORMACION"] == "ANÁLISIS Y DESARROLLO DE SOFTWARE"
     assert al_dia["FICHA_FORMACION"] == "2834818"
     assert al_dia["BITACORAS_ENCONTRADAS"] == "6"
     assert al_dia["F023_FIRMA_INSTRUCTOR"] == "TRUE"
 
     juan = marco[marco["NUMERO_DOCUMENTO"] == "777777777777"].iloc[0]
-    assert "TKN_Juan" in juan["NOMBRE_APRENDIZ"]  # identificado por nombre (misma ficha)
+    assert juan["NOMBRE_APRENDIZ"] == "JUAN PEREZ"  # identificado por nombre (misma ficha)
 
-    huerfano = marco[marco["NUMERO_DOCUMENTO"].str.startswith("EXP-")].iloc[0]
+    huerfano = marco[marco["MOTIVO_ESTADO"] == "SIN_REGISTRO_MAESTRO"].iloc[0]
     assert huerfano["MOTIVO_ESTADO"] == "SIN_REGISTRO_MAESTRO"
     assert "no se encontró en el maestro" in huerfano["OBSERVACIONES_COORDINADOR"]
 
@@ -358,11 +378,11 @@ def test_titulada_virtual_cruce_maestro_y_sin_carpeta(entorno_virtual):
     assert sin_carpeta["MOTIVO_ESTADO"] == "SIN_CARPETA_EVIDENCIAS"
     assert "Sin carpeta de evidencias en OneDrive" in sin_carpeta["OBSERVACIONES_COORDINADOR"]
 
-    # CSV PBI (token passthrough; sin huerfanos)
+    # CSV PBI (identificaciones reales; sin huerfanos)
     pbi = pd.read_csv(tmp_path / "output" / "revision_auditoria_pbi.csv",
                       encoding="utf-8-sig", dtype=str)
     assert len(pbi) == 3
-    assert "1012916660" not in (tmp_path / "output" / "revision_auditoria_pbi.csv") \
+    assert "1012916660" in (tmp_path / "output" / "revision_auditoria_pbi.csv") \
         .read_text(encoding="utf-8-sig")
 
     # Dashboard web estatico en dist/
@@ -373,7 +393,7 @@ def test_titulada_virtual_cruce_maestro_y_sin_carpeta(entorno_virtual):
     assert datos["kpis"]["al_dia"] == 1
     assert datos["kpis"]["sin_carpeta"] == 1
     texto_datos = json.dumps(datos, ensure_ascii=False)
-    assert "1012916660" not in texto_datos  # sin PII real en el sitio publico
+    assert "1012916660" in texto_datos  # datos reales en el dashboard interno
 
     # Estado incremental y log rutinario
     estado = json.loads((tmp_path / "data" / "estado_escaneo.json").read_text(encoding="utf-8"))
@@ -397,3 +417,26 @@ def test_titulada_virtual_incremental_reutiliza_sin_cambios(entorno_virtual):
     log_rutinario = (tmp_path / "data" / "logs" / "escaneo_rutinario.log") \
         .read_text(encoding="utf-8")
     assert "REUTILIZADO" in log_rutinario
+
+
+def test_titulada_virtual_filtro_solo_aprendiz_con_cache(entorno_virtual):
+    """Regresion: el filtro tambien aplica a filas virtuales cacheadas y sin carpeta."""
+    tmp_path, config = entorno_virtual
+    assert main(["--config", str(config), "--modalidad", "titulada_virtual",
+                 "--fuerza"]) == 0
+
+    # Segunda corrida reutiliza todo desde el incremental y limita a un aprendiz
+    assert main(["--config", str(config), "--modalidad", "titulada_virtual",
+                 "--solo-aprendiz", "1012916660"]) == 0
+    csv_ruta = tmp_path / "output" / "revision_auditoria.csv"
+    filtrada = pd.read_csv(csv_ruta, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+    assert len(filtrada) == 1
+    assert filtrada.iloc[0]["NUMERO_DOCUMENTO"] == "1012916660"
+
+    # Un aprendiz sin carpeta tambien debe poder consultarse de forma aislada
+    assert main(["--config", str(config), "--modalidad", "titulada_virtual",
+                 "--solo-aprendiz", "111111111111"]) == 0
+    sin_carpeta = pd.read_csv(csv_ruta, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+    assert len(sin_carpeta) == 1
+    assert sin_carpeta.iloc[0]["NUMERO_DOCUMENTO"] == "111111111111"
+    assert sin_carpeta.iloc[0]["MOTIVO_ESTADO"] == "SIN_CARPETA_EVIDENCIAS"

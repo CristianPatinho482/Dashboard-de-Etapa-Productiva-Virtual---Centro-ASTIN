@@ -17,8 +17,8 @@ def _fila(estado="AL_DIA", motivo="", bitacoras=6, arl_valida="TRUE",
           f165=True, carta=True,
           programa="ANÁLISIS Y DESARROLLO DE SOFTWARE", ficha="2834818"):
     return {
-        "NUMERO_DOCUMENTO": "620167517815",
-        "NOMBRE_APRENDIZ": "TKN_Nombre TKN_Apellido",
+        "NUMERO_DOCUMENTO": "1012916660",
+        "NOMBRE_APRENDIZ": "VANESA GALINDO GONZALEZ",
         "FICHA_FORMACION": ficha,
         "ESTADO_AUDITORIA": estado,
         "MOTIVO_ESTADO": motivo,
@@ -38,7 +38,7 @@ def _fila(estado="AL_DIA", motivo="", bitacoras=6, arl_valida="TRUE",
         "BITACORAS_FALTANTES_CANTIDAD": 6 - bitacoras,
         "ALTERNATIVA_REGISTRADA": "PROYECTO PRODUCTIVO",
         "PROGRAMA_FORMACION": programa,
-        "INSTRUCTOR_SEGUIMIENTO": "TKN_Instructor",
+        "INSTRUCTOR_SEGUIMIENTO": "SANTIAGO LONDOÑO",
         "FECHA_AUDITORIA": "2026-12-09T10:00:00",
         "CARPETA_EXPEDIENTE": "",
     }
@@ -70,15 +70,16 @@ def test_construir_dataset_kpis_y_agregados():
     hallazgos = {h["hallazgo"]: h["cantidad"] for h in dataset["hallazgos"]}
     assert hallazgos["Bitácoras mensuales incompletas"] == 2
     assert hallazgos["Sin carpeta de evidencias en OneDrive"] == 1
-    assert dataset["aprendices"][0]["identificacion"] == "620167517815"
+    assert dataset["aprendices"][0]["identificacion"] == "1012916660"
     assert dataset["metadata"]["bitacoras_requeridas"] == 6
 
 
-def test_dataset_serializable_y_sin_pii_real():
+def test_dataset_serializable_con_datos_reales():
     dataset = construir_dataset([_fila()])
     texto = json.dumps(dataset, ensure_ascii=False)
-    assert "1012916660" not in texto  # solo tokens
-    assert "Vanesa" not in texto
+    assert "1012916660" in texto  # identificacion real, sin tokenizar
+    assert "VANESA GALINDO GONZALEZ" in texto
+    assert "TKN_" not in texto
 
 
 def test_generar_sitio_crea_artefactos_completos(tmp_path):
@@ -133,6 +134,9 @@ def test_encabezado_institucional_legible_y_orden_de_tailwind(tmp_path):
     assert "ETAPA PRODUCTIVA  |  CENTRO ASTIN · SENA" in index
     # Fondo de pagina y cabecera de tabla con el tema SENA ASTIN 2026
     assert "#F6F6F6" in index
+    # La paleta debe tener un solo '#' (evita '##006633' y colores invalidos)
+    assert "sena: '#006633'" in index
+    assert "##006633" not in index
 
 
 def test_generar_sitio_reescribe_al_repetir(tmp_path):

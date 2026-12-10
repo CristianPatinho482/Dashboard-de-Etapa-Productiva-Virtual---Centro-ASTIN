@@ -1,12 +1,12 @@
 # Despliegue del Dashboard Web en GitHub Pages
 
-Este directorio (`dist/`) es un sitio estatico autosuficiente generado por la
-canalizacion Python del Sistema de Auditoria Documental de Etapa Productiva.
+El sitio estatico (index.html + app.js + data_dashboard.json) se genera en la
+raiz del repositorio, que es la carpeta publicada por GitHub Pages.
 
 ## Pasos
 
-1. Crea un repositorio en GitHub y sube la carpeta `dist/` (o todo el proyecto
-   y publica la carpeta `dist` desde Settings > Pages > Source).
+1. Publica el repositorio en GitHub y configura Settings > Pages > Source para
+   servir la rama principal desde la raiz (`/`).
 2. Para usar dominio propio, escribe el dominio en el archivo `CNAME`
    (ej. `auditoria.astin.sena.edu.co`) y configura el registro CNAME en tu DNS.
 3. El archivo `.nojekyll` evita el procesamiento de Jekyll (obligatorio para
@@ -15,8 +15,8 @@ canalizacion Python del Sistema de Auditoria Documental de Etapa Productiva.
 ## Actualizacion
 
 Cada ejecucion de la canalizacion (escaneo rutinario) reescribe
-`dist/data_dashboard.json`, `dist/index.html` y `dist/app.js`. Solo debes
-volver a publicar la carpeta `dist/` en el repositorio.
+`data_dashboard.json`, `index.html` y `app.js` en la raiz del proyecto. No hay
+que copiar archivos a otra carpeta: el cambio se publica al hacer commit/push.
 
 ## Proteccion de datos
 

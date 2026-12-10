@@ -202,19 +202,19 @@
     "log_rutinario": "data/logs/escaneo_rutinario.log"
   },
   "dashboard_web": {
-    "_comentario": "Dashboard estatico reescribible para GitHub Pages (dist/).",
+    "_comentario": "Dashboard estatico en la raiz del repositorio (GitHub Pages).",
     "activo": true,
-    "dist": "dist",
+    "dist": ".",
     "titulo": "Auditoría Documental de Etapa Productiva",
     "subtitulo": "ETAPA PRODUCTIVA  |  CENTRO ASTIN · SENA",
     "fuente": "Sistema Automatizado de Auditoría Documental (ETL Python + OCR)",
-    "plantillas": "templates"
+    "plantillas": null
   },
   "pbi": {
-    "_comentario": "Exportacion para el tablero Power BI (proyecto PBIP dentro de este mismo proyecto, en pbi_tablero/). La identificacion se tokeniza con la llave institucional (GOR-POL-006) para unirse al libro maestro protegido (hoja Datos_Protegidos).",
+    "_comentario": "Exportacion para el tablero Power BI (proyecto PBIP dentro de este mismo proyecto, en pbi_tablero/). La identificacion se escribe sin tokenizar (valor real de NUMERO_DOCUMENTO).",
     "activo": true,
     "ruta_salida": "pbi_tablero\\revision_auditoria.csv",
     "ruta_llave": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\BACKUP DISCO\\Mis Documentos\\AREA LABORAL\\SENA\\Contrato 2026 - SENA\\Seguimiento Etapa Productiva\\BASE DE DATOS ETAPA PRODUCTIVA_llave.key",
-    "permitir_identificacion_real_sin_llave": false
+    "permitir_identificacion_real_sin_llave": true
   }
 }

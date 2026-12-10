@@ -77,8 +77,6 @@ ARL_NA = "N/A"
 
 
 def escribir_csv_powerbi(filas: list[dict], ruta: str | Path,
-                         permitir_identificacion_real: bool = True,
-                         ya_tokenizado: bool = False,
                          bitacoras_requeridas: int = 6) -> Path:
     """Exporta el CSV de integracion para el tablero Power BI.
 
@@ -88,11 +86,9 @@ def escribir_csv_powerbi(filas: list[dict], ruta: str | Path,
     FIRMA_F023_COMPLETA (booleano), ARL_VALIDA (booleano),
     OBSERVACIONES_RECOMENDACIONES y FECHA_ESCANEO (datetime).
 
-    La identificacion se usa SIN tokenizacion: los valores reales de NUMERO_DOCUMENTO
-    y NOMBRE_APRENDIZ se escriben directamente para permitir la union y visualizacion
-    completa en Power BI sin necesidad de un libro maestro cifrado.
-    `ya_tokenizado=True` indica que las filas YA vienen con identificadores tokenizados
-    (caso heredado): se usan tal cual.
+    La identificacion se escribe SIN tokenizacion: se usa el valor real de
+    NUMERO_DOCUMENTO. Las filas sin documento (SIN_IDENTIFICAR o expedientes
+    huerfanos EXP-*) se omiten porque no permiten la union en Power BI.
     """
     ruta = Path(ruta)
     ruta.parent.mkdir(parents=True, exist_ok=True)
@@ -109,21 +105,11 @@ def escribir_csv_powerbi(filas: list[dict], ruta: str | Path,
         if (not documento or documento == "SIN_IDENTIFICAR"
                 or documento.upper().startswith("EXP-")):
             # SIN_IDENTIFICAR y expedientes huerfanos (sin registro en el
-            # maestro) no unen con el libro protegido de Power BI.
+            # maestro) no permiten la union en el tablero.
             omitidas += 1
             continue
 
-        identificacion: Optional[str]
-        if ya_tokenizado:
-            identificacion = documento
-        else:
-            # Sin anonimizador: usar el documento real directamente
-            identificacion = documento if permitir_identificacion_real else None
-
-        if not identificacion:
-            omitidas += 1
-            log.debug("Fila omitida del CSV PBI (sin token): documento=%s", documento)
-            continue
+        identificacion = documento
 
         firma_instructor = _bool(fila.get("F023_FIRMA_INSTRUCTOR", "FALSE"))
         firma_completa = (
@@ -172,7 +158,7 @@ def escribir_csv_powerbi(filas: list[dict], ruta: str | Path,
             for fila_pbi in filas_pbi:
                 escritor.writerow(fila_pbi)
 
-    log.info("CSV Power BI escrito: %s (%d filas, %d omitidas sin token)",
+    log.info("CSV Power BI escrito: %s (%d filas, %d omitidas sin identificacion)",
              ruta, len(filas_pbi), omitidas)
     return ruta
 
