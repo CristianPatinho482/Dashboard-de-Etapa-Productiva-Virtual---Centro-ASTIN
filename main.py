@@ -210,8 +210,10 @@ def cargar_base_datos(ruta: Optional[str], config_bd: dict) -> dict[str, dict]:
         if not numero:
             continue
         nombre = " ".join(
-            str(fila.get(c)) for c in (col_nombre, col_apellido1, col_apellido2)
-            if fila.get(c) is not None and str(fila.get(c)).strip()
+            parte for parte in (
+                _coaccionar_texto(fila.get(c))
+                for c in (col_nombre, col_apellido1, col_apellido2)
+            ) if parte
         ).strip()
         registros[numero] = {
             "numero_documento": numero,
@@ -548,6 +550,84 @@ def _coincide_solo_aprendiz(fila: dict, objetivo: Optional[str]) -> bool:
     return documento == str(objetivo).strip()
 
 
+def _texto_visible(valor) -> str:
+    """Devuelve el texto real y descarta nombres/instructores tokenizados.
+
+    El maestro cifrado historico conserva valores 'TKN_...' que no deben
+    publicarse en el dashboard cuando la BD real no tiene el registro.
+    """
+    texto = str(valor or "").strip()
+    return "" if "TKN_" in texto else texto
+
+
+def _enriquecer_maestro_con_bd(maestro: list[dict],
+                               bd_real: dict[str, dict]) -> list[dict]:
+    """Reemplaza nombres e instructores tokenizados por los datos reales de la BD.
+
+    La BD Etapa Productiva sin cifrar es la fuente de nombres reales indexada
+    por NUMERO_DOCUMENTO; el maestro cifrado legado solo aporta la estructura.
+    """
+    for registro in maestro:
+        token = str(registro.get("token", "") or "")
+        real = bd_real.get(token, {})
+        if real:
+            registro["nombre_tkn"] = real.get("nombre") or _texto_visible(
+                registro.get("nombre_tkn"))
+            if real.get("instructores"):
+                registro["instructores"] = real["instructores"]
+            for campo in ("ficha", "programa", "alternativa",
+                          "fecha_inicio_ep", "fecha_fin_ep", "fecha_afil_arl"):
+                if real.get(campo) is not None:
+                    registro[campo] = real[campo]
+        registro["nombre_tkn"] = _texto_visible(registro.get("nombre_tkn"))
+        registro["instructores"] = _texto_visible(registro.get("instructores"))
+    return maestro
+
+
+def _cargar_maestro_desde_bd(bd_real: dict[str, dict]) -> list[dict]:
+    """Construye el maestro de aprendices activos en EP desde la BD real.
+
+    Se usa cuando el maestro cifrado legado tiene documentos y nombres
+    tokenizados (sin ninguna coincidencia con la BD), para no perder los
+    nombres reales ni duplicar aprendices con y sin carpeta.
+    """
+    registros: list[dict] = []
+    for documento, real in bd_real.items():
+        if not real.get("fecha_inicio_ep"):
+            continue
+        registros.append({
+            "token": str(documento),
+            "nombre_tkn": str(real.get("nombre", "") or ""),
+            "ficha": str(real.get("ficha", "") or ""),
+            "programa": str(real.get("programa", "") or ""),
+            "alternativa": str(real.get("alternativa", "") or ""),
+            "fecha_inicio_ep": real.get("fecha_inicio_ep"),
+            "fecha_fin_ep": real.get("fecha_fin_ep"),
+            "fecha_afil_arl": real.get("fecha_afil_arl"),
+            "instructores": str(real.get("instructores", "") or ""),
+        })
+    return registros
+
+
+def _tokens_nombre(nombre: str) -> list[str]:
+    """Tokens alfabeticos del nombre de una carpeta o de la BD."""
+    return [t for t in normalizar(nombre).split() if not t.isdigit() and len(t) > 1]
+
+
+def _nombre_coincide_carpeta(nombre_carpeta: str, nombre_bd: str) -> bool:
+    """True si el nombre de la carpeta coincide con el nombre real de la BD.
+
+    Evita asignar a un aprendiz el documento de otro cuando la carpeta contiene
+    un archivo compartido con varias identificaciones.
+    """
+    tokens = _tokens_nombre(nombre_carpeta)
+    if len(tokens) < 2:
+        return True  # sin suficientes datos no se puede validar
+    nombre_norm = normalizar(nombre_bd)
+    aciertos = sum(1 for token in tokens if token in nombre_norm)
+    return aciertos >= 2
+
+
 def procesar_expediente_virtual(vexp, config: dict,
                                 maestro_por_token: dict[str, dict],
                                 maestro: list[dict],
@@ -587,32 +667,47 @@ def procesar_expediente_virtual(vexp, config: dict,
         }.get(doc.tipo, expediente.desconocidos)
         destino.append(doc)
 
-    # Identificacion: PDFs -> carpeta -> BD real -> nombre en la ficha (misma ficha)
-    numero_real = _identificar_aprendiz(
+    # Identificacion: carpeta -> nombre en BD -> PDFs (con validacion de nombre)
+    doc_pdf = _identificar_aprendiz(
         expediente.f165 + expediente.f023 + expediente.f147 + expediente.arl, vexp.carpeta
     )
-    if not numero_real:
-        numero_real = vexp.documento_carpeta
-    if not numero_real:
-        numero_real = _buscar_documento_por_nombre_bd(vexp.carpeta, bd_real)
+    doc_nombre = _buscar_documento_por_nombre_bd(vexp.carpeta, bd_real)
+    numero_real = vexp.documento_carpeta or doc_nombre or doc_pdf
 
-    token = None
-    if not token:
-        token = _buscar_token_por_nombre_en_ficha(vexp, maestro)
+    if not vexp.documento_carpeta and not doc_nombre and doc_pdf:
+        registro_pdf = bd_real.get(doc_pdf, {})
+        if registro_pdf and not _nombre_coincide_carpeta(
+                vexp.carpeta, registro_pdf.get("nombre", "")):
+            log.warning(
+                "Documento %s de '%s' no coincide con el nombre de la carpeta; "
+                "se omite para evitar una identificacion cruzada.",
+                doc_pdf, vexp.carpeta,
+            )
+            numero_real = None
 
-    huerfano = token is None
-    if huerfano:
-        expediente.numero_documento = token or "SIN_IDENTIFICAR"
-    else:
-        expediente.numero_documento = token
+    token = numero_real or _buscar_token_por_nombre_en_ficha(vexp, maestro)
+
+    huerfano = not token
+    expediente.numero_documento = token or "SIN_IDENTIFICAR"
 
     registro_maestro = maestro_por_token.get(token or "", {})
-    if registro_maestro:
-        expediente.nombre_aprendiz = registro_maestro.get("nombre_tkn")
+    registro_bd = bd_real.get(token or "", {})
+    if registro_bd:
+        expediente.nombre_aprendiz = registro_bd.get("nombre")
+        expediente.ficha_formacion = registro_bd.get("ficha") or vexp.ficha
+        expediente.programa_formacion = registro_bd.get("programa") or vexp.programa
+        expediente.alternativa = registro_bd.get("alternativa")
+        expediente.instructor_seguimiento = registro_bd.get("instructores")
+        expediente.bd_fecha_inicio_ep = registro_bd.get("fecha_inicio_ep")
+        expediente.bd_fecha_fin_ep = registro_bd.get("fecha_fin_ep")
+        expediente.bd_fecha_afil_arl = registro_bd.get("fecha_afil_arl")
+    elif registro_maestro:
+        expediente.nombre_aprendiz = _texto_visible(registro_maestro.get("nombre_tkn"))
         expediente.ficha_formacion = registro_maestro.get("ficha") or vexp.ficha
         expediente.programa_formacion = registro_maestro.get("programa") or vexp.programa
         expediente.alternativa = registro_maestro.get("alternativa")
-        expediente.instructor_seguimiento = registro_maestro.get("instructores")
+        expediente.instructor_seguimiento = _texto_visible(
+            registro_maestro.get("instructores"))
         expediente.bd_fecha_inicio_ep = registro_maestro.get("fecha_inicio_ep")
         expediente.bd_fecha_fin_ep = registro_maestro.get("fecha_fin_ep")
         expediente.bd_fecha_afil_arl = registro_maestro.get("fecha_afil_arl")
@@ -665,7 +760,19 @@ def _ejecutar_titulada_virtual(config: dict, args, bd_real: dict[str, dict],
         log.error("Raiz de Titulada Virtual inexistente: %s", raiz)
         return [], [], raiz
 
-    maestro = cargar_maestro_cifrado(config_iv.get("maestro_cifrado"))
+    maestro_csv = cargar_maestro_cifrado(config_iv.get("maestro_cifrado"))
+    maestro_bd = _cargar_maestro_desde_bd(bd_real)
+    if not maestro_csv:
+        maestro = maestro_bd
+    elif maestro_bd and not any(
+            str(m.get("token", "") or "") in bd_real for m in maestro_csv):
+        log.warning("El maestro cifrado no coincide con la BD real (datos tokenizados); "
+                    "se usa la BD Etapa Productiva como maestro.")
+        maestro = maestro_bd
+    else:
+        maestro = _enriquecer_maestro_con_bd(maestro_csv, bd_real)
+        tokens_maestro = {str(m.get("token", "") or "") for m in maestro}
+        maestro.extend(r for r in maestro_bd if r["token"] not in tokens_maestro)
     maestro_por_token = {m["token"]: m for m in maestro if m.get("token")}
 
     extensiones = config.get("ingesta", {}).get("extensiones_validas")

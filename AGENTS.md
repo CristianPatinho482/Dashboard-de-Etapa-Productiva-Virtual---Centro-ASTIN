@@ -25,7 +25,7 @@ la certificación final, independientemente de los nombres aleatorios de los arc
 5. **Registro Continuo de Criterios**: Cada criterio de auditoría adoptado por la Coordinación
    Académica se registra en `MEMORY.md` (matriz de regex, umbrales de densidad, esquema CSV y
    motor de observaciones).
-#6. **Gestión de los archivos a consultar**: Los archivos a revisar, deben ser única y exclusivamente aquellos cuya ruta ha sido definida, en #este caso, C:\Users\capatino\Documents\Copia prueba Coordinacion Académica - TITULADA VIRTUAL.  
+6. **Gestión de los archivos a consultar**: Los archivos a revisar, deben ser única y exclusivamente aquellos cuya ruta ha sido definida, en este caso, C:\Users\capatino\Desktop\Copia prueba Coordinacion Académica - TITULADA VIRTUAL\ANALISIS Y DESARROLLO DE SOFTWARE".  
 
 ## Estructura de Trabajo (Flujos SOP)
 - Leer `MEMORY.md` antes de modificar reglas de clasificación, umbrales de firma o el esquema del CSV.

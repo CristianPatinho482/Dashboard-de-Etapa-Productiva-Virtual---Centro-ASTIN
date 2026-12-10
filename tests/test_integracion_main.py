@@ -43,6 +43,28 @@ def _crear_bd_prueba(ruta: Path) -> None:
     marco.to_excel(ruta, index=False, engine="openpyxl")
 
 
+def _crear_bd_virtual_prueba(ruta: Path) -> None:
+    """BD de prueba con los 3 aprendices del arbol virtual (todos activos en EP)."""
+    comun = {
+        "FICHA": 2834818,
+        "TIPO_DOCUMENTO": "CC",
+        "PROGRAMA": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
+        "ALTERNATIVA REGISTRADA": "PROYECTO PRODUCTIVO",
+        "FECHA INICIO ETAPA PRODUCTIVA": datetime(2026, 5, 8),
+        "FECHA FIN ETAPA PRODUCTIVA": datetime(2026, 11, 8),
+        "INSTRUCTOR DE SEGUIMIENTO 1": "SANTIAGO LONDOÑO",
+    }
+    filas = [
+        {**comun, "NUMERO_DOCUMENTO": 1012916660, "NOMBRE": "VANESA",
+         "PRIMER_APELLIDO": "GALINDO", "SEGUNDO_APELLIDO": "GONZALEZ"},
+        {**comun, "NUMERO_DOCUMENTO": 777777777777, "NOMBRE": "JUAN",
+         "PRIMER_APELLIDO": "PEREZ", "SEGUNDO_APELLIDO": "GOMEZ"},
+        {**comun, "NUMERO_DOCUMENTO": 111111111111, "NOMBRE": "SIN",
+         "PRIMER_APELLIDO": "CARPETA", "SEGUNDO_APELLIDO": ""},
+    ]
+    pd.DataFrame(filas).to_excel(ruta, index=False, engine="openpyxl")
+
+
 def _crear_expediente_completo(carpeta: Path) -> None:
     """Expediente sintetico completo: F165 firmado, F023 con 3 firmas,
     ARL previa al inicio, carta empresa y 12 bitacoras."""
@@ -301,6 +323,7 @@ def _crear_arbol_titulada_virtual(carpeta: Path) -> None:
 
 def _config_prueba_virtual(tmp_path: Path) -> Path:
     config = json.loads(CONFIG_PROYECTO.read_text(encoding="utf-8"))
+    config["rutas"]["base_datos_aprendices"] = str(tmp_path / "bd_prueba.xlsx")
     config["rutas"]["salida_csv"] = str(tmp_path / "output" / "revision_auditoria.csv")
     config["rutas"]["salida_json"] = str(tmp_path / "output" / "auditoria_detallada.json")
     config["rutas"]["salida_informe_md"] = str(tmp_path / "output" / "informe_auditoria.md")
@@ -344,6 +367,7 @@ def _config_prueba_virtual(tmp_path: Path) -> Path:
 @pytest.fixture
 def entorno_virtual(tmp_path):
     _crear_arbol_titulada_virtual(tmp_path / "arbol")
+    _crear_bd_prueba(tmp_path / "bd_prueba.xlsx")
     config = _config_prueba_virtual(tmp_path)
     return tmp_path, config
 
@@ -440,3 +464,78 @@ def test_titulada_virtual_filtro_solo_aprendiz_con_cache(entorno_virtual):
     assert len(sin_carpeta) == 1
     assert sin_carpeta.iloc[0]["NUMERO_DOCUMENTO"] == "111111111111"
     assert sin_carpeta.iloc[0]["MOTIVO_ESTADO"] == "SIN_CARPETA_EVIDENCIAS"
+
+
+def test_titulada_virtual_identifica_por_documento_con_maestro_tokenizado(entorno_virtual):
+    """Regresion: el documento escaneado manda aunque el maestro tenga nombres TKN_.
+
+    El maestro cifrado legado conserva NOMBRE/APELLIDO como TKN_..., por lo que
+    la identificacion por nombre falla. El flujo debe usar el documento de los
+    PDFs y los nombres reales de la BD Etapa Productiva.
+    """
+    tmp_path, config = entorno_virtual
+    maestro_csv = tmp_path / "maestro_cifrado.csv"
+    maestro = pd.read_csv(maestro_csv, sep=";", dtype=str, keep_default_na=False)
+    objetivo = maestro["NUMERO_DOCUMENTO"] == "1012916660"
+    maestro.loc[objetivo, "NOMBRE"] = "TKN_nombre"
+    maestro.loc[objetivo, "PRIMER_APELLIDO"] = "TKN_apellido"
+    maestro.loc[objetivo, "SEGUNDO_APELLIDO"] = "TKN_apellido2"
+    maestro.loc[objetivo, "INSTRUCTOR DE SEGUIMIENTO 1"] = "TKN_instructor"
+    maestro.to_csv(maestro_csv, sep=";", index=False, encoding="utf-8-sig")
+
+    assert main(["--config", str(config), "--modalidad", "titulada_virtual",
+                 "--fuerza"]) == 0
+
+    csv_ruta = tmp_path / "output" / "revision_auditoria.csv"
+    filas = pd.read_csv(csv_ruta, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+    vanesa = filas[filas["NUMERO_DOCUMENTO"] == "1012916660"]
+    assert len(vanesa) == 1
+    assert vanesa.iloc[0]["NOMBRE_APRENDIZ"] == "VANESA GALINDO GONZALEZ"
+    assert "santiago londoño" in vanesa.iloc[0]["INSTRUCTOR_SEGUIMIENTO"].lower()
+
+    datos = json.loads((tmp_path / "dist" / "data_dashboard.json").read_text(encoding="utf-8"))
+    publicada = [a for a in datos["aprendices"] if a["identificacion"] == "1012916660"]
+    assert len(publicada) == 1
+    assert publicada[0]["nombre"] == "VANESA GALINDO GONZALEZ"
+    assert "TKN_" not in json.dumps(datos, ensure_ascii=False)
+
+
+def test_titulada_virtual_reemplaza_maestro_tokenizado_por_bd(entorno_virtual):
+    """Si el maestro legado esta completamente tokenizado, manda la BD real.
+
+    Evita duplicar aprendices (con carpeta y sin carpeta) y publicar documentos
+    o nombres que en realidad son tokens.
+    """
+    tmp_path, config = entorno_virtual
+    _crear_bd_virtual_prueba(tmp_path / "bd_prueba.xlsx")
+
+    maestro_csv = tmp_path / "maestro_cifrado.csv"
+    maestro = pd.read_csv(maestro_csv, sep=";", dtype=str, keep_default_na=False)
+    for indice in maestro.index:
+        maestro.loc[indice, "NUMERO_DOCUMENTO"] = f"TKN_DOC_{indice}"
+        maestro.loc[indice, "NOMBRE"] = "TKN_nombre"
+        maestro.loc[indice, "PRIMER_APELLIDO"] = "TKN_apellido"
+        maestro.loc[indice, "SEGUNDO_APELLIDO"] = "TKN_apellido2"
+        maestro.loc[indice, "INSTRUCTOR DE SEGUIMIENTO 1"] = "TKN_instructor"
+    maestro.to_csv(maestro_csv, sep=";", index=False, encoding="utf-8-sig")
+
+    assert main(["--config", str(config), "--modalidad", "titulada_virtual",
+                 "--fuerza"]) == 0
+
+    filas = pd.read_csv(tmp_path / "output" / "revision_auditoria.csv",
+                        encoding="utf-8-sig", dtype=str, keep_default_na=False)
+    assert len(filas) == 4
+    assert set(filas["NUMERO_DOCUMENTO"]) == {
+        "1012916660", "777777777777", "111111111111", "SIN_IDENTIFICAR"}
+
+    vanesa = filas[filas["NUMERO_DOCUMENTO"] == "1012916660"]
+    assert len(vanesa) == 1
+    assert vanesa.iloc[0]["NOMBRE_APRENDIZ"] == "VANESA GALINDO GONZALEZ"
+
+    sin_carpeta = filas[filas["NUMERO_DOCUMENTO"] == "111111111111"].iloc[0]
+    assert sin_carpeta["NOMBRE_APRENDIZ"] == "SIN CARPETA"
+    assert sin_carpeta["MOTIVO_ESTADO"] == "SIN_CARPETA_EVIDENCIAS"
+
+    datos = json.loads((tmp_path / "dist" / "data_dashboard.json").read_text(encoding="utf-8"))
+    assert datos["kpis"]["total_aprendices"] == 4
+    assert "TKN_" not in json.dumps(datos, ensure_ascii=False)

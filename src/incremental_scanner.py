@@ -28,6 +28,10 @@ log = logging.getLogger("astin.incremental")
 class EscaneoIncremental:
     """Gestiona la deteccion de cambios y la reutilizacion de resultados."""
 
+    # Version del analisis: al cambiarla se invalidan filas de versiones previas
+    # (p. ej. identificaciones SIN_IDENTIFICAR generadas antes de una correccion).
+    VERSION_ANALISIS = 3
+
     def __init__(self, ruta_estado: str | Path, metodo: str = "mtime_size",
                  log_rutinario: Optional[str | Path] = None):
         self.ruta_estado = Path(ruta_estado)
@@ -79,12 +83,14 @@ class EscaneoIncremental:
     def consultar(self, clave: str, huella: str) -> Optional[dict]:
         """Devuelve la fila cacheada si la huella coincide; None si hay que reprocesar."""
         entrada = self.estado.get(clave)
-        if entrada and entrada.get("huella") == huella and entrada.get("fila"):
+        if (entrada and entrada.get("version") == self.VERSION_ANALISIS
+                and entrada.get("huella") == huella and entrada.get("fila")):
             return dict(entrada["fila"])
         return None
 
     def registrar(self, clave: str, huella: str, fila: dict) -> None:
         self.estado[clave] = {
+            "version": self.VERSION_ANALISIS,
             "huella": huella,
             "fila": fila,
             "ts": datetime.now().isoformat(timespec="seconds"),
