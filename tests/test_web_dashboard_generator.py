@@ -82,6 +82,24 @@ def test_dataset_serializable_con_datos_reales():
     assert "TKN_" not in texto
 
 
+def test_dataset_omite_filas_sin_identificar_o_tokenizadas():
+    """El tablero nunca publica SIN_IDENTIFICAR ni valores TKN_ del maestro."""
+    sin_identificar = _fila()
+    sin_identificar["NUMERO_DOCUMENTO"] = "SIN_IDENTIFICAR"
+    sin_identificar["NOMBRE_APRENDIZ"] = ""
+
+    tokenizada = _fila()
+    tokenizada["NUMERO_DOCUMENTO"] = "TKN_DOC_1"
+    tokenizada["NOMBRE_APRENDIZ"] = "TKN_nombre TKN_apellido"
+
+    dataset = construir_dataset([_fila(), sin_identificar, tokenizada])
+    texto = json.dumps(dataset, ensure_ascii=False)
+    assert dataset["kpis"]["total_aprendices"] == 1
+    assert len(dataset["aprendices"]) == 1
+    assert "SIN_IDENTIFICAR" not in texto
+    assert "TKN_" not in texto
+
+
 def test_generar_sitio_crea_artefactos_completos(tmp_path):
     dist = tmp_path / "dist"
     dataset = construir_dataset([_fila()], titulo="Auditoría EP",

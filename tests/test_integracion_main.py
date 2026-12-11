@@ -413,7 +413,9 @@ def test_titulada_virtual_cruce_maestro_y_sin_carpeta(entorno_virtual):
     assert (tmp_path / "dist" / "index.html").exists()
     assert (tmp_path / "dist" / "app.js").exists()
     datos = json.loads((tmp_path / "dist" / "data_dashboard.json").read_text(encoding="utf-8"))
-    assert datos["kpis"]["total_aprendices"] == 4
+    # Publica solo identidades reales; el huerfano se conserva en el CSV.
+    assert datos["kpis"]["total_aprendices"] == 3
+    assert "SIN_IDENTIFICAR" not in json.dumps(datos, ensure_ascii=False)
     assert datos["kpis"]["al_dia"] == 1
     assert datos["kpis"]["sin_carpeta"] == 1
     texto_datos = json.dumps(datos, ensure_ascii=False)
@@ -537,5 +539,7 @@ def test_titulada_virtual_reemplaza_maestro_tokenizado_por_bd(entorno_virtual):
     assert sin_carpeta["MOTIVO_ESTADO"] == "SIN_CARPETA_EVIDENCIAS"
 
     datos = json.loads((tmp_path / "dist" / "data_dashboard.json").read_text(encoding="utf-8"))
-    assert datos["kpis"]["total_aprendices"] == 4
+    # El huerfano queda en el CSV, pero el dashboard publica solo 3 identidades reales.
+    assert datos["kpis"]["total_aprendices"] == 3
     assert "TKN_" not in json.dumps(datos, ensure_ascii=False)
+    assert "SIN_IDENTIFICAR" not in json.dumps(datos, ensure_ascii=False)

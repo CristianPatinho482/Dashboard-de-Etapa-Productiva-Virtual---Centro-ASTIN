@@ -99,6 +99,7 @@ def construir_dataset(filas: list[dict], titulo: str = "", subtitulo: str = "",
     paleta = paleta or PALETA_DEFAULT
     aprendices: list[dict] = []
     contadores: dict[str, dict] = {}
+    omitidos = 0
 
     def _bump(contenedor: dict, clave: str, campo: str) -> None:
         contenedor.setdefault(clave, {"total": 0, "al_dia": 0, "incompleto": 0,
@@ -112,6 +113,16 @@ def construir_dataset(filas: list[dict], titulo: str = "", subtitulo: str = "",
     total_alertas_firmas = 0
 
     for fila in filas:
+        identificacion = str(fila.get("NUMERO_DOCUMENTO", "") or "").strip()
+        nombre = str(fila.get("NOMBRE_APRENDIZ", "") or "").strip()
+        # El tablero publica solo identidades reales: una fila sin identificar o
+        # con tokens del maestro cifrado se conserva en el CSV para revision
+        # manual, pero nunca se muestra en el sitio.
+        if (not identificacion or identificacion == "SIN_IDENTIFICAR"
+                or "TKN_" in identificacion or "TKN_" in nombre):
+            omitidos += 1
+            continue
+
         estado = estado_dashboard(fila)
         campo_estado = {
             "Al Día": "al_dia",
@@ -175,6 +186,10 @@ def construir_dataset(filas: list[dict], titulo: str = "", subtitulo: str = "",
             "fecha_escaneo": str(fila.get("FECHA_AUDITORIA", "") or ""),
             "sin_carpeta": estado == "Sin Carpeta",
         })
+
+    if omitidos:
+        log.warning("Dashboard: %d fila(s) sin identificacion o con tokens se "
+                    "omiten del sitio y quedan solo en el CSV.", omitidos)
 
     total = len(aprendices)
     al_dia = sum(1 for a in aprendices if a["estado"] == "Al Día")

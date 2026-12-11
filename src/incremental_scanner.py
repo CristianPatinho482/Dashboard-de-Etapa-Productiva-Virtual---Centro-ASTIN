@@ -30,7 +30,7 @@ class EscaneoIncremental:
 
     # Version del analisis: al cambiarla se invalidan filas de versiones previas
     # (p. ej. identificaciones SIN_IDENTIFICAR generadas antes de una correccion).
-    VERSION_ANALISIS = 3
+    VERSION_ANALISIS = 4
 
     def __init__(self, ruta_estado: str | Path, metodo: str = "mtime_size",
                  log_rutinario: Optional[str | Path] = None):

@@ -215,12 +215,18 @@ def cargar_base_datos(ruta: Optional[str], config_bd: dict) -> dict[str, dict]:
                 for c in (col_nombre, col_apellido1, col_apellido2)
             ) if parte
         ).strip()
+        ficha = _coaccionar_texto(fila.get(col_ficha))
+        if ficha and not ficha.isdigit():
+            log.debug("Ficha no numerica '%s' para el documento %s; se ignora.",
+                      ficha, numero)
+            ficha = ""
+        programa = _coaccionar_texto(fila.get(col_programa)).rstrip(". ").strip()
         registros[numero] = {
             "numero_documento": numero,
             "nombre": nombre,
-            "ficha": _coaccionar_texto(fila.get(col_ficha)),
+            "ficha": ficha,
             "alternativa": _coaccionar_texto(fila.get(col_alternativa)),
-            "programa": _coaccionar_texto(fila.get(col_programa)),
+            "programa": programa,
             "instructores": "; ".join(
                 t for t in (_coaccionar_texto(fila.get(c)) for c in (col_inst1, col_inst2, col_inst3))
                 if t
