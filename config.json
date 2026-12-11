@@ -150,6 +150,7 @@
       "primer_apellido": "PRIMER_APELLIDO",
       "segundo_apellido": "SEGUNDO_APELLIDO",
       "programa": "PROGRAMA",
+      "modalidad": "MODALIDAD",
       "alternativa": "ALTERNATIVA REGISTRADA",
       "fecha_inicio_ep": "FECHA INICIO ETAPA PRODUCTIVA",
       "fecha_fin_ep": "FECHA FIN ETAPA PRODUCTIVA",
@@ -193,7 +194,8 @@
       "soporte ep",
       "deserciones"
     ],
-    "incluir_sin_carpeta": true
+    "incluir_sin_carpeta": true,
+    "modalidad_maestro": "VIRTUAL"
   },
   "incremental": {
     "_comentario": "Escaneo aperiódico: solo se reprocesan carpetas nuevas o modificadas.",

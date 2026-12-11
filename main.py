@@ -177,6 +177,7 @@ def cargar_base_datos(ruta: Optional[str], config_bd: dict) -> dict[str, dict]:
     col_apellido2 = columnas.get("segundo_apellido", "SEGUNDO_APELLIDO")
     col_alternativa = columnas.get("alternativa", "ALTERNATIVA REGISTRADA")
     col_programa = columnas.get("programa", "PROGRAMA")
+    col_modalidad = columnas.get("modalidad", "MODALIDAD")
     col_inicio = columnas.get("fecha_inicio_ep", "FECHA INICIO ETAPA PRODUCTIVA")
     col_fin = columnas.get("fecha_fin_ep", "FECHA FIN ETAPA PRODUCTIVA")
     col_arl = columnas.get("fecha_afil_arl", "FECHA DE AFILIACIÓN ARL (SENA)")
@@ -227,6 +228,7 @@ def cargar_base_datos(ruta: Optional[str], config_bd: dict) -> dict[str, dict]:
             "ficha": ficha,
             "alternativa": _coaccionar_texto(fila.get(col_alternativa)),
             "programa": programa,
+            "modalidad": _coaccionar_texto(fila.get(col_modalidad)),
             "instructores": "; ".join(
                 t for t in (_coaccionar_texto(fila.get(c)) for c in (col_inst1, col_inst2, col_inst3))
                 if t
@@ -615,6 +617,30 @@ def _cargar_maestro_desde_bd(bd_real: dict[str, dict]) -> list[dict]:
     return registros
 
 
+def _filtrar_maestro_por_modalidad(maestro: list[dict],
+                                   bd_real: dict[str, dict],
+                                   modalidad: str) -> list[dict]:
+    """Conserva solo los aprendices de la modalidad indicada.
+
+    Descarta, por ejemplo, los aprendices presenciales cuando el tablero es de
+    Titulada Virtual. Los registros sin contraparte en la BD o sin modalidad
+    registrada se conservan para no perder informacion si la BD no trae la
+    columna MODALIDAD.
+    """
+    objetivo = normalizar(modalidad)
+    if not objetivo or not bd_real:
+        return maestro
+
+    filtrados: list[dict] = []
+    for registro in maestro:
+        token = str(registro.get("token", "") or "")
+        real = bd_real.get(token)
+        modalidad_real = normalizar(real.get("modalidad", "")) if real else ""
+        if not modalidad_real or modalidad_real == objetivo:
+            filtrados.append(registro)
+    return filtrados
+
+
 def _tokens_nombre(nombre: str) -> list[str]:
     """Tokens alfabeticos del nombre de una carpeta o de la BD."""
     return [t for t in normalizar(nombre).split() if not t.isdigit() and len(t) > 1]
@@ -779,6 +805,15 @@ def _ejecutar_titulada_virtual(config: dict, args, bd_real: dict[str, dict],
         maestro = _enriquecer_maestro_con_bd(maestro_csv, bd_real)
         tokens_maestro = {str(m.get("token", "") or "") for m in maestro}
         maestro.extend(r for r in maestro_bd if r["token"] not in tokens_maestro)
+
+    modalidad_maestro = str(config_iv.get("modalidad_maestro", "VIRTUAL") or "").strip()
+    if modalidad_maestro:
+        antes = len(maestro)
+        maestro = _filtrar_maestro_por_modalidad(maestro, bd_real, modalidad_maestro)
+        if len(maestro) != antes:
+            log.info("Maestro limitado a modalidad %s: %d de %d aprendices.",
+                     modalidad_maestro, len(maestro), antes)
+
     maestro_por_token = {m["token"]: m for m in maestro if m.get("token")}
 
     extensiones = config.get("ingesta", {}).get("extensiones_validas")

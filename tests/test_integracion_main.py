@@ -49,6 +49,7 @@ def _crear_bd_virtual_prueba(ruta: Path) -> None:
         "FICHA": 2834818,
         "TIPO_DOCUMENTO": "CC",
         "PROGRAMA": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
+        "MODALIDAD": "VIRTUAL",
         "ALTERNATIVA REGISTRADA": "PROYECTO PRODUCTIVO",
         "FECHA INICIO ETAPA PRODUCTIVA": datetime(2026, 5, 8),
         "FECHA FIN ETAPA PRODUCTIVA": datetime(2026, 11, 8),
@@ -61,6 +62,10 @@ def _crear_bd_virtual_prueba(ruta: Path) -> None:
          "PRIMER_APELLIDO": "PEREZ", "SEGUNDO_APELLIDO": "GOMEZ"},
         {**comun, "NUMERO_DOCUMENTO": 111111111111, "NOMBRE": "SIN",
          "PRIMER_APELLIDO": "CARPETA", "SEGUNDO_APELLIDO": ""},
+        # Activo en EP, pero PRESENCIAL: no debe aparecer en el tablero virtual.
+        {**comun, "MODALIDAD": "PRESENCIAL", "NUMERO_DOCUMENTO": 999999999999,
+         "NOMBRE": "PRESENCIAL", "PRIMER_APELLIDO": "FUERA",
+         "SEGUNDO_APELLIDO": "ALCANCE"},
     ]
     pd.DataFrame(filas).to_excel(ruta, index=False, engine="openpyxl")
 
@@ -243,6 +248,29 @@ def test_coaccionar_fecha_tolera_componente_horario():
     assert _coaccionar_fecha("PTE") is None
     assert _coaccionar_fecha(None) is None
     assert _coaccionar_fecha("") is None
+
+
+def test_filtrar_maestro_por_modalidad_descarta_presenciales():
+    """El tablero virtual no debe incluir aprendices presenciales del maestro."""
+    from main import _filtrar_maestro_por_modalidad
+
+    maestro = [
+        {"token": "1", "nombre_tkn": "VIRTUAL UNO"},
+        {"token": "2", "nombre_tkn": "PRESENCIAL DOS"},
+        {"token": "3", "nombre_tkn": "SIN MODALIDAD"},
+        {"token": "4", "nombre_tkn": "NO ESTA EN LA BD"},
+    ]
+    bd = {
+        "1": {"modalidad": "VIRTUAL"},
+        "2": {"modalidad": "PRESENCIAL"},
+        "3": {"modalidad": ""},
+    }
+    filtrado = _filtrar_maestro_por_modalidad(maestro, bd, "VIRTUAL")
+    assert [m["token"] for m in filtrado] == ["1", "3", "4"]
+
+    # Si la BD no trae la columna MODALIDAD, no se descarta ningun aprendiz.
+    sin_columna = {token: {"modalidad": ""} for token in bd}
+    assert _filtrar_maestro_por_modalidad(maestro, sin_columna, "VIRTUAL") == maestro
 
 
 # ---------------------------------------------------------------------------
@@ -529,6 +557,7 @@ def test_titulada_virtual_reemplaza_maestro_tokenizado_por_bd(entorno_virtual):
     assert len(filas) == 4
     assert set(filas["NUMERO_DOCUMENTO"]) == {
         "1012916660", "777777777777", "111111111111", "SIN_IDENTIFICAR"}
+    assert "999999999999" not in set(filas["NUMERO_DOCUMENTO"])  # presencial excluido
 
     vanesa = filas[filas["NUMERO_DOCUMENTO"] == "1012916660"]
     assert len(vanesa) == 1
