@@ -98,3 +98,14 @@ def generar_observacion(row):
 * **Librerías Visión/OCR:** `opencv-python`, `Pillow` (`PIL`), `numpy`.
 * **Librerías Datos:** `pandas`, `openpyxl`.
 * **Visualización:** Power BI Desktop (Modelo Star Schema alimentado por `revision_auditoria.csv`).
+
+---
+
+## 7. Identificación de Aprendices y Publicación del Dashboard
+
+* **Fuente de identidad:** el documento se toma del nombre de la carpeta, del texto de los PDFs (F-165/F-023/F-147/ARL) o de la BD real por nombre. Si el maestro cifrado no cruza con la BD (documentos o nombres `TKN_...`), se usa la BD Etapa Productiva como maestro.
+* **Validación:** un documento extraído de los PDFs solo se acepta si al menos dos tokens del nombre de la carpeta coinciden con el nombre de la BD; así se evitan cruces entre compañeros que comparten archivos.
+* **Datos reales:** nombres, ficha, programa, instructores y fechas provienen de la BD real. Nunca se publican valores `TKN_`.
+* **Dashboard:** publica solo identidades reales; las filas `SIN_IDENTIFICAR` quedan en `output/revision_auditoria.csv` para revisión manual. Consolida programas con y sin tilde y descarta fichas no numéricas.
+* **Publicación:** `.github/workflows/pages.yml` despliega únicamente `index.html`, `app.js`, `data_dashboard.json`, `assets/`, `.nojekyll` y `README_DESPLIEGUE.md`. No publica código fuente, configuración, logs ni CSV internos.
+
