@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import logging
 import shutil
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 from typing import Optional
@@ -70,6 +71,13 @@ def _entero(valor) -> int:
         return 0
 
 
+def _clave_programa(programa: str) -> str:
+    """Clave de agrupacion insensible a tildes, mayusculas y espacios."""
+    texto = unicodedata.normalize("NFKD", programa or "")
+    texto = "".join(c for c in texto if not unicodedata.combining(c))
+    return " ".join(texto.upper().split())
+
+
 def estado_dashboard(fila: dict) -> str:
     """Convierte el estado de auditoria a la etiqueta del dashboard."""
     if str(fila.get("MOTIVO_ESTADO", "")).upper() == "SIN_CARPETA_EVIDENCIAS":
@@ -100,6 +108,7 @@ def construir_dataset(filas: list[dict], titulo: str = "", subtitulo: str = "",
     aprendices: list[dict] = []
     contadores: dict[str, dict] = {}
     omitidos = 0
+    etiquetas_programa: dict[str, str] = {}
 
     def _bump(contenedor: dict, clave: str, campo: str) -> None:
         contenedor.setdefault(clave, {"total": 0, "al_dia": 0, "incompleto": 0,
@@ -132,7 +141,10 @@ def construir_dataset(filas: list[dict], titulo: str = "", subtitulo: str = "",
             "Sin Carpeta": "sin_carpeta",
         }.get(estado, "en_revision")
 
-        programa = str(fila.get("PROGRAMA_FORMACION", "") or "").strip() or "Sin programa"
+        programa_original = (str(fila.get("PROGRAMA_FORMACION", "") or "").strip()
+                             or "Sin programa")
+        programa = etiquetas_programa.setdefault(
+            _clave_programa(programa_original), programa_original)
         ficha = str(fila.get("FICHA_FORMACION", "") or "").strip() or "Sin ficha"
         _bump(contadores.setdefault("programas", {}), programa, campo_estado)
         _bump(contadores.setdefault("fichas", {}), f"{ficha}|{programa}", campo_estado)

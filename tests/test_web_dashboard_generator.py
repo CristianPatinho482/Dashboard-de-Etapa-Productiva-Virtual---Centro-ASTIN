@@ -74,6 +74,23 @@ def test_construir_dataset_kpis_y_agregados():
     assert dataset["metadata"]["bitacoras_requeridas"] == 6
 
 
+def test_construir_dataset_consolida_variantes_de_tilde_en_programas():
+    """Un mismo programa con y sin tilde no debe fragmentar el grafico."""
+    filas = [
+        _fila(programa="ANÁLISIS Y DESARROLLO DE SOFTWARE"),
+        _fila(programa="ANALISIS Y DESARROLLO DE SOFTWARE"),
+        _fila(programa="PROGRAMACIÓN DE APLICACIONES PARA DISPOSITIVOS MOVILES"),
+        _fila(programa="PROGRAMACION DE APLICACIONES PARA DISPOSITIVOS MOVILES"),
+    ]
+    dataset = construir_dataset(filas)
+    assert len(dataset["por_programa"]) == 2
+    assert sum(p["total"] for p in dataset["por_programa"]) == 4
+    assert {a["programa"] for a in dataset["aprendices"]} == {
+        "ANÁLISIS Y DESARROLLO DE SOFTWARE",
+        "PROGRAMACIÓN DE APLICACIONES PARA DISPOSITIVOS MOVILES",
+    }
+
+
 def test_dataset_serializable_con_datos_reales():
     dataset = construir_dataset([_fila()])
     texto = json.dumps(dataset, ensure_ascii=False)
