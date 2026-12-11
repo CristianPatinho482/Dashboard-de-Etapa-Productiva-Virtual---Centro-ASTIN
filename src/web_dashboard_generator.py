@@ -434,7 +434,7 @@ let DATOS = null;
 async function iniciar() {
   let datos = null;
   try {
-    const respuesta = await fetch("data_dashboard.json");
+    const respuesta = await fetch("data_dashboard.json?v=" + Date.now(), { cache: "no-store" });
     if (!respuesta.ok) throw new Error("HTTP " + respuesta.status);
     datos = await respuesta.json();
   } catch (error) {

@@ -138,7 +138,7 @@ def test_generar_sitio_crea_artefactos_completos(tmp_path):
     assert 'src="assets/echarts.min.js"' in index
 
     app = (dist / "app.js").read_text(encoding="utf-8")
-    assert 'fetch("data_dashboard.json")' in app
+    assert 'fetch("data_dashboard.json?v=" + Date.now(), { cache: "no-store" })' in app
     assert "echarts" in app
     # Legibilidad del anillo de hallazgos: etiquetas externas cortas con
     # alineacion, ocultamiento de solapes y umbral minimo de porcion.
