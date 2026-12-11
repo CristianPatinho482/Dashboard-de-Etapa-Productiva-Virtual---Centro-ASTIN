@@ -671,9 +671,12 @@ def generar_sitio(dataset: dict, dist_dir: str | Path,
     paleta = dataset.get("metadata", {}).get("paleta", PALETA_DEFAULT)
     ruta_echarts = _referencia_echarts(dist_dir)
 
-    if plantillas_dir:
-        _copiar_activos(dist_dir, Path(plantillas_dir))
-        ruta_echarts = _referencia_echarts(dist_dir)
+    # Las plantillas incluyen el isotipo y ECharts vendored. Se copian siempre
+    # para que el sitio quede autocontenido, aunque no se configure plantillas_dir.
+    plantillas = (Path(plantillas_dir) if plantillas_dir
+                  else Path(__file__).resolve().parent.parent / "templates")
+    _copiar_activos(dist_dir, plantillas)
+    ruta_echarts = _referencia_echarts(dist_dir)
 
     escritos: list[Path] = []
     escritos.append(escribir_dataset(dataset, dist_dir / "data_dashboard.json"))

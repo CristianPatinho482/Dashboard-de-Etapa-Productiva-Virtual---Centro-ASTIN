@@ -115,6 +115,10 @@ def test_generar_sitio_crea_artefactos_completos(tmp_path):
     assert "tailwindcss" in index
     assert "grafico-programa" in index and "grafico-hallazgos" in index
     assert "tabla-seguimiento" in index
+    # Activos vendored: isotipo y ECharts local, sin depender del CDN.
+    assert (dist / "assets" / "isotipo_sena_astin.png").exists()
+    assert (dist / "assets" / "echarts.min.js").exists()
+    assert 'src="assets/echarts.min.js"' in index
 
     app = (dist / "app.js").read_text(encoding="utf-8")
     assert 'fetch("data_dashboard.json")' in app
