@@ -265,6 +265,27 @@ def _identificar_aprendiz(docs, carpeta: str) -> Optional[str]:
     return documento
 
 
+def _alternativa_desde_f165(docs) -> Optional[str]:
+    """Alternativa de etapa productiva seleccionada en los GFPI-F-165.
+
+    Prioriza el texto leido de las celdas oficiales del Excel (E21:E31 ->
+    D23:D31 o H23:I31 -> G23:G31). Si hay varias alternativas distintas entre
+    los F165 del expediente, no se asume ninguna.
+    """
+    alternativas: list[str] = []
+    for doc in docs:
+        alternativa = str(getattr(doc, "alternativa", None) or "").strip()
+        if alternativa:
+            alternativas.append(alternativa)
+    unicas = list(dict.fromkeys(alternativas))
+    if len(unicas) == 1:
+        return unicas[0]
+    if len(unicas) > 1:
+        log.warning("Varias alternativas distintas en los GFPI-F-165 (%s); "
+                    "no se asume ninguna.", " | ".join(unicas))
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Procesamiento de expedientes (modalidades subcarpetas / plano)
 # ---------------------------------------------------------------------------
@@ -306,6 +327,7 @@ def procesar_expediente(nombre: str, archivos: list[Path], config: dict,
     numero_documento, nombre_aprendiz = _identidad_desde_documentos(todos, nombre)
     expediente.numero_documento = numero_documento
     expediente.nombre_aprendiz = nombre_aprendiz
+    expediente.alternativa = _alternativa_desde_f165(expediente.f165)
 
     # Deteccion de firmas (opcional: --sin-firmas acelera el barrido)
     if analizar_firmas:
@@ -398,6 +420,7 @@ def procesar_expediente_virtual(vexp, config: dict,
     huerfano = not token
     expediente.numero_documento = token or "SIN_IDENTIFICAR"
     expediente.nombre_aprendiz = nombre
+    expediente.alternativa = _alternativa_desde_f165(expediente.f165)
 
     # Deteccion de firmas
     if analizar_firmas:

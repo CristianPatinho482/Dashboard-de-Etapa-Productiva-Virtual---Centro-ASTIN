@@ -185,6 +185,40 @@ def crear_f165(ruta: str | Path, *, firma_aval: bool = False, firma_aprendiz: bo
     return ruta
 
 
+def crear_f165_xlsx(ruta: str | Path,
+                    selecciones: list[tuple[str, int, str]] | None = None) -> Path:
+    """Crea un GFPI-F-165 en Excel con la seccion 3 en las celdas oficiales.
+
+    `selecciones` es una lista de tuplas (columna_marca, fila, etiqueta), p. ej.
+    ("E", 26, "Asesoría a Pymes") o ("I", 24, "SENA Proveedor SENA").
+    La marca se escribe con "X" en la celda indicada y la etiqueta en D (bloque
+    E21:E31) o G (bloque H23:I31).
+    """
+    import openpyxl
+
+    ruta = Path(ruta)
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Selección Modificación F2 Indiv"
+    ws["B1"] = "GFPI-F-165 Versión: 04"
+    ws["B6"] = "FORMATO SELECCIÓN MODIFICACIÓN ALTERNATIVA ETAPA PRODUCTIVA (INDIVIDUAL)"
+    ws["B13"] = "Número de documento: 1012345678"
+    ws["F13"] = "Nombres y apellidos: Aprendiz de Prueba"
+    ws["B21"] = "3. Selección o modificación de la alternativa de etapa productiva"
+    ws["F22"] = "Marque con una X la alternativa que desea ejecutar"
+    ws["D23"] = "Contrato de aprendizaje (Regular)"
+    ws["G23"] = "SENA Empresa**"
+    for columna, fila, etiqueta in (selecciones or []):
+        columna = columna.upper()
+        if columna in {"H", "I"}:
+            ws.cell(row=fila, column=7, value=etiqueta)  # G: texto a la izquierda
+        else:
+            ws.cell(row=fila, column=4, value=etiqueta)  # D: texto a la izquierda
+        ws[f"{columna}{fila}"] = "X"
+    wb.save(ruta)
+    return ruta
+
+
 def crear_arl(ruta: str | Path, fecha_afiliacion: str = "05/05/2026",
               aseguradora: str = "POSITIVA") -> Path:
     """Crea un certificado de afiliacion a ARL."""
@@ -243,6 +277,9 @@ def fabrica_documentos(tmp_path):
 
         def f165(self, nombre: str = "scan_001.pdf", **kwargs) -> Path:
             return crear_f165(tmp_path / nombre, **kwargs)
+
+        def f165_xlsx(self, nombre: str = "f165.xlsx", selecciones=None) -> Path:
+            return crear_f165_xlsx(tmp_path / nombre, selecciones)
 
         def arl(self, nombre: str = "doc_arl.pdf", **kwargs) -> Path:
             return crear_arl(tmp_path / nombre, **kwargs)

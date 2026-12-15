@@ -391,6 +391,29 @@ def test_titulada_virtual_incremental_reutiliza_sin_cambios(entorno_virtual):
     assert "REUTILIZADO" in log_rutinario
 
 
+def test_titulada_virtual_publica_alternativa_f165_en_dashboard(tmp_path):
+    """La alternativa marcada en el GFPI-F-165 llega al CSV y al dashboard."""
+    from tests.conftest import crear_f165_xlsx
+
+    carpeta = (tmp_path / "arbol" / "ANALISIS Y DESARROLLO DE SOFTWARE"
+               / "Ficha 2834818" / "01. ANA_LOPEZ_111111111111" / "GFPI-F-165")
+    carpeta.mkdir(parents=True)
+    crear_f165_xlsx(carpeta / "f165.xlsx", [("E", 26, "Asesoría a Pymes")])
+
+    config = _config_prueba_virtual(tmp_path)
+    assert main(["--config", str(config), "--modalidad", "titulada_virtual",
+                 "--sin-firmas", "--fuerza"]) == 0
+
+    filas = pd.read_csv(tmp_path / "output" / "revision_auditoria.csv",
+                        encoding="utf-8-sig", dtype=str, keep_default_na=False)
+    assert len(filas) == 1
+    assert filas.iloc[0]["NUMERO_DOCUMENTO"] == "111111111111"
+    assert filas.iloc[0]["ALTERNATIVA_REGISTRADA"] == "Asesoría a Pymes"
+
+    datos = json.loads((tmp_path / "dist" / "data_dashboard.json").read_text(encoding="utf-8"))
+    assert datos["aprendices"][0]["alternativa"] == "Asesoría a Pymes"
+
+
 def test_titulada_virtual_filtro_solo_aprendiz_con_cache(entorno_virtual):
     """Regresion: el filtro tambien aplica a filas virtuales cacheadas."""
     tmp_path, config = entorno_virtual

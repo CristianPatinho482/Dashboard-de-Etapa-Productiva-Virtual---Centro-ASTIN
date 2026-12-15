@@ -52,6 +52,10 @@ Sistema de auditoria etapa productiva ASTIN/
      apellidos`, `Nombres`, `El aprendiz ... identificado con`) si al menos dos
      tokens coinciden con la carpeta; si no, se deduce del nombre de la carpeta.
    - **Ficha y programa:** se toman de las carpetas de la jerarquía.
+   - **Alternativa (GFPI-F-165):** se lee del Excel oficial la marca X/x en
+     `E21:E31` (texto en `D23:D31`) o en `H23:I31` (texto en `G23:G31`). Se exige
+     una sola alternativa marcada y se publica en la columna `Alternativa` del
+     dashboard y en `ALTERNATIVA_REGISTRADA` del CSV.
 3. **Clasificación** — se extrae el texto de las primeras páginas y se aplica la
    matriz de expresiones regulares de `MEMORY.md`: `GFPI-F-165`, `GFPI-F-023`,
    `GFPI-F-147`, `ARL` y `CARTA_EMPRESA`.

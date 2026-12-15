@@ -105,6 +105,7 @@ def generar_observacion(row):
 
 * **Sin base de datos externa:** el sistema no carga la BD Etapa Productiva ni el maestro cifrado. Toda la información sale de la carpeta de expedientes y del contenido de los documentos.
 * **Jerarquía:** en Titulada Virtual, `Programa -> Ficha -> Carpeta del Aprendiz` define programa, ficha y ámbito del expediente. Solo se auditan los expedientes descubiertos (no hay filas "Sin Carpeta").
+* **Alternativa (GFPI-F-165):** en el Excel oficial se lee la marca X/x en E21:E31 (texto de la alternativa en D23:D31) o en H23:I31 (texto en G23:G31). Debe haber una sola alternativa marcada; si hay varias distintas no se asume ninguna. El texto se publica en ALTERNATIVA_REGISTRADA y en la columna Alternativa del dashboard, y determina la exención de ARL para Proyecto Productivo.
 * **Documento:** se toma del nombre de la carpeta si contiene un número de 6-12 dígitos; si no, del número de documento extraído de los PDFs (el más frecuente entre los documentos cuyo nombre coincide con la carpeta).
 * **Nombre:** se toma de las etiquetas del PDF ("Nombre completo", "Nombres y apellidos", "Nombres", "El aprendiz ... identificado con") si al menos dos tokens coinciden con la carpeta; si no, se deduce del nombre de la carpeta (`_nombre_desde_carpeta`), p. ej. "01. BETO_ENRIQUE_CONDE_CONTAR" -> "BETO ENRIQUE CONDE CONTAR".
 * **Datos reales:** nombres, ficha, programa y documento son reales; nunca se publican valores `TKN_`.

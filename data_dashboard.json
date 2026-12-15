@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "generado": "2026-12-15T13:43:15",
-    "ultima_actualizacion": "2026-12-15 13:43:14",
+    "generado": "2026-12-15T14:26:58",
+    "ultima_actualizacion": "2026-12-15 14:26:57",
     "titulo": "Auditoría Documental de Etapa Productiva",
     "subtitulo": "ETAPA PRODUCTIVA  |  CENTRO ASTIN · SENA",
     "fuente": "Sistema Automatizado de Auditoría Documental (ETL Python + OCR)",
@@ -23,9 +23,9 @@
     "sin_carpeta": 0,
     "en_revision": 0,
     "rechazados": 0,
-    "alertas_arl": 12,
+    "alertas_arl": 10,
     "alertas_firmas": 0,
-    "alertas_criticas": 12
+    "alertas_criticas": 10
   },
   "por_programa": [
     {
@@ -280,11 +280,11 @@
     },
     {
       "hallazgo": "ARL inválida (fecha posterior al inicio)",
-      "cantidad": 12
+      "cantidad": 10
     },
     {
       "hallazgo": "Sin certificado de afiliación ARL",
-      "cantidad": 12
+      "cantidad": 10
     },
     {
       "hallazgo": "Falta Formato GFPI-F-165",
@@ -310,7 +310,7 @@
       "nombre": "BETO ENRIQUE CONDE CONTAR",
       "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
       "ficha": "3336138",
-      "alternativa": "",
+      "alternativa": "Asesoría a Pymes",
       "estado": "Incompleto",
       "bitacoras_cargadas": 1,
       "bitacoras_faltantes": 5,
@@ -319,7 +319,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 12 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 13:33:41",
+      "fecha_escaneo": "2026-12-15 14:17:18",
       "sin_carpeta": false
     },
     {
@@ -327,7 +327,7 @@
       "nombre": "ELMO ABERLARDO MONTOYA",
       "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
       "ficha": "3336139",
-      "alternativa": "",
+      "alternativa": "Vinculo laboral (Regular)",
       "estado": "Incompleto",
       "bitacoras_cargadas": 1,
       "bitacoras_faltantes": 5,
@@ -336,7 +336,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 12 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 13:34:33",
+      "fecha_escaneo": "2026-12-15 14:18:11",
       "sin_carpeta": false
     },
     {
@@ -344,7 +344,7 @@
       "nombre": "ROSITA FERNÁNDEZ PARDO",
       "programa": "APLICACION DE PROCEDIMIENTOS DE LABORATORIO QUIMICO",
       "ficha": "3169899",
-      "alternativa": "",
+      "alternativa": "Vinculo laboral (Regular)",
       "estado": "Incompleto",
       "bitacoras_cargadas": 1,
       "bitacoras_faltantes": 5,
@@ -353,7 +353,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 5, 6. | La(s) Bitácora(s) N° 4 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 13:35:25",
+      "fecha_escaneo": "2026-12-15 14:19:04",
       "sin_carpeta": false
     },
     {
@@ -361,7 +361,7 @@
       "nombre": "BLAS ENRIQUE TORRES",
       "programa": "COORDINACION DE PROCESOS LOGISTICOS",
       "ficha": "3388907",
-      "alternativa": "",
+      "alternativa": "Asesoría a Pymes",
       "estado": "Incompleto",
       "bitacoras_cargadas": 1,
       "bitacoras_faltantes": 5,
@@ -370,7 +370,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 8 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 13:36:16",
+      "fecha_escaneo": "2026-12-15 14:19:57",
       "sin_carpeta": false
     },
     {
@@ -378,7 +378,7 @@
       "nombre": "ZOE VALENTINA MORALES",
       "programa": "COORDINACION EN SISTEMAS INTEGRADOS DE GESTION",
       "ficha": "2986727",
-      "alternativa": "",
+      "alternativa": "Vinculo laboral (Regular)",
       "estado": "Incompleto",
       "bitacoras_cargadas": 1,
       "bitacoras_faltantes": 5,
@@ -387,7 +387,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 7 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 13:37:09",
+      "fecha_escaneo": "2026-12-15 14:20:50",
       "sin_carpeta": false
     },
     {
@@ -395,16 +395,16 @@
       "nombre": "LUCAS COMEGALLETAS DÍAZ",
       "programa": "DESARROLLO MULTIMEDIA Y WEB",
       "ficha": "3336535",
-      "alternativa": "",
+      "alternativa": "Proyecto productivo bajo enfoque empresarial**",
       "estado": "Incompleto",
       "bitacoras_cargadas": 1,
       "bitacoras_faltantes": 5,
       "firma_f023": true,
       "arl_valida": false,
-      "arl_estado": "Inconsistencia",
+      "arl_estado": "No aplica",
       "instructor": "",
-      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 10 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 13:38:01",
+      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 10 no registran firmas requeridas (aprendiz y/o ente co-formador).",
+      "fecha_escaneo": "2026-12-15 14:21:42",
       "sin_carpeta": false
     },
     {
@@ -412,16 +412,16 @@
       "nombre": "LOLA SOFÍA SALCEDO",
       "programa": "DESARROLLO Y MODELADO DE PRODUCTOS INDUSTRIALES",
       "ficha": "3442119",
-      "alternativa": "",
+      "alternativa": "Proyecto productivo bajo enfoque I+D+i**",
       "estado": "Incompleto",
       "bitacoras_cargadas": 1,
       "bitacoras_faltantes": 5,
       "firma_f023": true,
       "arl_valida": false,
-      "arl_estado": "Inconsistencia",
+      "arl_estado": "No aplica",
       "instructor": "",
-      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 5, 6. | La(s) Bitácora(s) N° 4 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 13:38:53",
+      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 5, 6. | La(s) Bitácora(s) N° 4 no registran firmas requeridas (aprendiz y/o ente co-formador).",
+      "fecha_escaneo": "2026-12-15 14:22:35",
       "sin_carpeta": false
     },
     {
@@ -429,7 +429,7 @@
       "nombre": "TELLY MONSTRUO LÓPEZ",
       "programa": "FABRICACIÓN DE MOLDES Y TROQUELES",
       "ficha": "3350113",
-      "alternativa": "",
+      "alternativa": "SENA Producción de centros",
       "estado": "Incompleto",
       "bitacoras_cargadas": 1,
       "bitacoras_faltantes": 5,
@@ -438,7 +438,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 6. | La(s) Bitácora(s) N° 5 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 13:39:45",
+      "fecha_escaneo": "2026-12-15 14:23:28",
       "sin_carpeta": false
     },
     {
@@ -446,7 +446,7 @@
       "nombre": "COCO SÚPER HÉROE VARGAS",
       "programa": "GESTION DE PROYECTOS DE DESARROLLO ECONOMICO Y SOCIAL",
       "ficha": "3451155",
-      "alternativa": "",
+      "alternativa": "Apoyo a una institución estatal nacional, territorial, veredal, ONG o entidad sin ánimo de lucro",
       "estado": "Incompleto",
       "bitacoras_cargadas": 1,
       "bitacoras_faltantes": 5,
@@ -455,7 +455,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5. | La(s) Bitácora(s) N° 6 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 13:40:37",
+      "fecha_escaneo": "2026-12-15 14:24:20",
       "sin_carpeta": false
     },
     {
@@ -463,7 +463,7 @@
       "nombre": "ARCHIBALDO RAMÍREZ GÓMEZ",
       "programa": "IMPLEMENTACION Y GESTION DE BASES DE DATOS",
       "ficha": "3466372",
-      "alternativa": "",
+      "alternativa": "Vinculo laboral (Regular)",
       "estado": "Incompleto",
       "bitacoras_cargadas": 1,
       "bitacoras_faltantes": 5,
@@ -472,7 +472,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 10 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 13:41:30",
+      "fecha_escaneo": "2026-12-15 14:25:12",
       "sin_carpeta": false
     },
     {
@@ -480,7 +480,7 @@
       "nombre": "ABBY CADABBY MENDOZA",
       "programa": "MONITOREO AMBIENTAL",
       "ficha": "3175058",
-      "alternativa": "",
+      "alternativa": "Asesoría a Pymes",
       "estado": "Incompleto",
       "bitacoras_cargadas": 1,
       "bitacoras_faltantes": 5,
@@ -489,7 +489,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 5, 6. | La(s) Bitácora(s) N° 4 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 13:42:22",
+      "fecha_escaneo": "2026-12-15 14:26:05",
       "sin_carpeta": false
     },
     {
@@ -497,7 +497,7 @@
       "nombre": "ÓSCAR GRUÑÓN CASTRO",
       "programa": "PROGRAMACION DE APLICACIONES PARA DISPOSITIVOS MOVILES",
       "ficha": "3186262",
-      "alternativa": "",
+      "alternativa": "SENA Empresa**",
       "estado": "Incompleto",
       "bitacoras_cargadas": 1,
       "bitacoras_faltantes": 5,
@@ -506,7 +506,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 9 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 13:43:14",
+      "fecha_escaneo": "2026-12-15 14:26:57",
       "sin_carpeta": false
     }
   ]

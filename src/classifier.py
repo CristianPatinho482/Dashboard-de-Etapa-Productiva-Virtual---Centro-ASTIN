@@ -210,6 +210,7 @@ class DocumentoClasificado:
     # Campos extraidos
     numero_documento: Optional[str] = None
     nombre_aprendiz: Optional[str] = None
+    alternativa: Optional[str] = None  # GFPI-F-165: alternativa de etapa productiva
     bitacora_numero: Optional[int] = None
     periodo_desde: Optional[str] = None
     periodo_hasta: Optional[str] = None
@@ -352,6 +353,93 @@ def _extraer_texto_xlsx(ruta: Path) -> str:
         return "\n".join(partes + pares_verticales)
     finally:
         wb.close()
+
+
+def _celda_marcada_x(valor) -> bool:
+    """True si la celda contiene una marca 'x' o 'X' (ignorando espacios)."""
+    return str(valor or "").strip().upper() == "X"
+
+
+def _limpiar_texto_celda(valor) -> str:
+    if valor is None:
+        return ""
+    return " ".join(str(valor).split()).strip()
+
+
+def extraer_alternativa_f165_xlsx(ruta: str | Path) -> Optional[str]:
+    """Lee la alternativa seleccionada en la seccion 3 del GFPI-F-165 (Excel).
+
+    Coordenadas oficiales del formato:
+      - Marca en E21:E31 -> texto de la alternativa a la izquierda en D23:D31.
+      - Marca en H23:I31 -> texto de la alternativa a la izquierda en G23:G31.
+
+    El aprendiz debe marcar una y solo una alternativa. Si hay varias
+    alternativas distintas marcadas, no se asume ninguna y se registra un aviso.
+    """
+    ruta = Path(ruta)
+    ruta_lectura = ruta
+    limpiar_temp = False
+    try:
+        import warnings
+        import openpyxl
+
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                wb = openpyxl.load_workbook(str(ruta_lectura), data_only=True)
+        except PermissionError:
+            ruta_lectura = _copiar_placeholder(ruta)
+            limpiar_temp = True
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                wb = openpyxl.load_workbook(str(ruta_lectura), data_only=True)
+
+        try:
+            seleccionadas: list[str] = []
+            for ws in wb.worksheets:
+                # Bloque E21:E31; etiqueta en D23:D31
+                for fila in range(21, 32):
+                    if not _celda_marcada_x(ws.cell(fila, 5).value):
+                        continue
+                    if fila < 23:
+                        log.warning("GFPI-F-165 '%s': marca en E%d sin alternativa asociada.",
+                                    ruta.name, fila)
+                        continue
+                    etiqueta = _limpiar_texto_celda(ws.cell(fila, 4).value)
+                    if etiqueta:
+                        seleccionadas.append(etiqueta)
+                # Bloque H23:I31; etiqueta en G23:G31
+                for fila in range(23, 32):
+                    marca_h = _celda_marcada_x(ws.cell(fila, 8).value)
+                    marca_i = _celda_marcada_x(ws.cell(fila, 9).value)
+                    if not (marca_h or marca_i):
+                        continue
+                    etiqueta = _limpiar_texto_celda(ws.cell(fila, 7).value)
+                    if etiqueta:
+                        seleccionadas.append(etiqueta)
+
+            if not seleccionadas:
+                return None
+            unicas = list(dict.fromkeys(seleccionadas))
+            if len(unicas) > 1:
+                log.warning(
+                    "GFPI-F-165 '%s': se encontraron varias alternativas marcadas (%s); "
+                    "no se asume ninguna.", ruta.name, " | ".join(unicas),
+                )
+                return None
+            return unicas[0]
+        finally:
+            wb.close()
+    except Exception as exc:  # noqa: BLE001 - degradacion controlada
+        log.warning("No se pudo leer la alternativa del GFPI-F-165 '%s': %s",
+                    ruta.name, exc)
+        return None
+    finally:
+        if limpiar_temp and ruta_lectura != ruta:
+            try:
+                ruta_lectura.unlink(missing_ok=True)
+            except OSError:
+                pass
 
 
 def _extraer_texto_docx(ruta: Path) -> str:
@@ -575,6 +663,13 @@ def clasificar_archivo(ruta: str | Path, max_paginas: int = 2,
         resultado.patrones_coincidentes = coincidencias
 
         _extraer_campos(tipo, texto_norm, resultado)
+
+        if resultado.tipo == "F165" and ruta.suffix.lower() in {".xlsx", ".xlsm"}:
+            alternativa = extraer_alternativa_f165_xlsx(ruta)
+            if alternativa:
+                resultado.alternativa = alternativa
+                resultado.seleccion_marcada = True
+
         log.debug("Clasificado '%s' como %s (confianza=%.2f)", ruta.name, tipo, confianza)
     except Exception as exc:  # noqa: BLE001
         resultado.error = f"error de procesamiento: {exc}"

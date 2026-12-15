@@ -96,6 +96,32 @@ def test_extrae_nombre_del_aprendiz_desde_pdf(fabrica_documentos):
     assert resultado.nombre_aprendiz == "JUAN PEREZ"
 
 
+def test_alternativa_f165_xlsx_bloque_e_y_bloque_hi(fabrica_documentos):
+    """La alternativa se lee de E21:E31 -> D23:D31 o H23:I31 -> G23:G31."""
+    ruta_e = fabrica_documentos.f165_xlsx(
+        "alt_bloque_e.xlsx", [("E", 26, "Asesoría a Pymes")]
+    )
+    doc_e = clasificar_archivo(ruta_e)
+    assert doc_e.tipo == "F165"
+    assert doc_e.alternativa == "Asesoría a Pymes"
+    assert doc_e.seleccion_marcada is True
+
+    ruta_hi = fabrica_documentos.f165_xlsx(
+        "alt_bloque_hi.xlsx", [("I", 24, "SENA Proveedor SENA       ")]
+    )
+    doc_hi = clasificar_archivo(ruta_hi)
+    assert doc_hi.alternativa == "SENA Proveedor SENA"
+
+
+def test_alternativa_f165_xlsx_varias_marcas_no_asume_ninguna(fabrica_documentos):
+    ruta = fabrica_documentos.f165_xlsx(
+        "alt_multiple.xlsx",
+        [("E", 26, "Asesoría a Pymes"), ("H", 23, "SENA Empresa**")],
+    )
+    doc = clasificar_archivo(ruta)
+    assert doc.alternativa is None
+
+
 def test_parsear_fecha_valida_e_invalida():
     assert parsear_fecha("08/05/2026") is not None
     assert parsear_fecha("2026-05-08") is None
