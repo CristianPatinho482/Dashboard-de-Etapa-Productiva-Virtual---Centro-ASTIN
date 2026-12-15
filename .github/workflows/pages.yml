@@ -9,6 +9,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: pages
@@ -39,6 +40,22 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+      - name: Esperar que el artefacto sea visible
+        run: |
+          URL="${{ github.api_url }}/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100"
+          for i in $(seq 1 30); do
+            if curl -sf -H "Authorization: Bearer ${{ github.token }}" \
+                 -H "Accept: application/vnd.github+json" "$URL" \
+                 | grep -q '"name":"github-pages"'; then
+              echo "Artefacto visible en el intento $i"
+              exit 0
+            fi
+            echo "Intento $i: el artefacto aun no es visible; espero 3s"
+            sleep 3
+          done
+          echo "::error::El artefacto github-pages no aparecio a tiempo"
+          exit 1
 
       - name: Desplegar
         id: deployment
