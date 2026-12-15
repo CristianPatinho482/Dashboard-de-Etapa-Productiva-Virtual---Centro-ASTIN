@@ -1,10 +1,13 @@
 """Prueba de integracion de punta a punta (orquestacion main.py).
 
-Construye un arbol de expedientes sintetico, una BD Etapa Productiva de prueba
-y ejecuta main.main() con un config temporal. Valida:
-- Ingesta por subcarpetas.
+Construye un arbol de expedientes sintetico y ejecuta main.main() con un
+config temporal. NO se usa base de datos externa: la identidad del aprendiz
+(documento y nombre) se obtiene de la carpeta y del contenido de los PDFs.
+
+Valida:
+- Ingesta por subcarpetas y por jerarquia Titulada Virtual.
 - Clasificacion por contenido con nombres aleatorios.
-- Cruce con la BD por NUMERO_DOCUMENTO.
+- Identificacion sin BD (carpeta + PDFs).
 - Deteccion de firmas y reglas de negocio (estado AL_DIA).
 - Generacion de revision_auditoria.csv y cache de idempotencia.
 """
@@ -12,8 +15,6 @@ y ejecuta main.main() con un config temporal. Valida:
 from __future__ import annotations
 
 import json
-import sys
-from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
@@ -25,54 +26,9 @@ from main import main
 CONFIG_PROYECTO = Path(__file__).resolve().parents[1] / "config.json"
 
 
-def _crear_bd_prueba(ruta: Path) -> None:
-    marco = pd.DataFrame([{
-        "FICHA": 2834818,
-        "TIPO_DOCUMENTO": "CC",
-        "NUMERO_DOCUMENTO": 1012916660,
-        "NOMBRE": "VANESA",
-        "PRIMER_APELLIDO": "GALINDO",
-        "SEGUNDO_APELLIDO": "GONZALEZ",
-        "PROGRAMA": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-        "ALTERNATIVA REGISTRADA": "PROYECTO PRODUCTIVO",
-        "FECHA INICIO ETAPA PRODUCTIVA": datetime(2026, 5, 8),
-        "FECHA FIN ETAPA PRODUCTIVA": datetime(2026, 11, 8),
-        "FECHA DE AFILIACIÓN ARL (SENA)": datetime(2026, 5, 5),
-        "INSTRUCTOR DE SEGUIMIENTO 1": "SANTIAGO LONDOÑO",
-    }])
-    marco.to_excel(ruta, index=False, engine="openpyxl")
-
-
-def _crear_bd_virtual_prueba(ruta: Path) -> None:
-    """BD de prueba con los 3 aprendices del arbol virtual (todos activos en EP)."""
-    comun = {
-        "FICHA": 2834818,
-        "TIPO_DOCUMENTO": "CC",
-        "PROGRAMA": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-        "MODALIDAD": "VIRTUAL",
-        "ALTERNATIVA REGISTRADA": "PROYECTO PRODUCTIVO",
-        "FECHA INICIO ETAPA PRODUCTIVA": datetime(2026, 5, 8),
-        "FECHA FIN ETAPA PRODUCTIVA": datetime(2026, 11, 8),
-        "INSTRUCTOR DE SEGUIMIENTO 1": "SANTIAGO LONDOÑO",
-    }
-    filas = [
-        {**comun, "NUMERO_DOCUMENTO": 1012916660, "NOMBRE": "VANESA",
-         "PRIMER_APELLIDO": "GALINDO", "SEGUNDO_APELLIDO": "GONZALEZ"},
-        {**comun, "NUMERO_DOCUMENTO": 777777777777, "NOMBRE": "JUAN",
-         "PRIMER_APELLIDO": "PEREZ", "SEGUNDO_APELLIDO": "GOMEZ"},
-        {**comun, "NUMERO_DOCUMENTO": 111111111111, "NOMBRE": "SIN",
-         "PRIMER_APELLIDO": "CARPETA", "SEGUNDO_APELLIDO": ""},
-        # Activo en EP, pero PRESENCIAL: no debe aparecer en el tablero virtual.
-        {**comun, "MODALIDAD": "PRESENCIAL", "NUMERO_DOCUMENTO": 999999999999,
-         "NOMBRE": "PRESENCIAL", "PRIMER_APELLIDO": "FUERA",
-         "SEGUNDO_APELLIDO": "ALCANCE"},
-    ]
-    pd.DataFrame(filas).to_excel(ruta, index=False, engine="openpyxl")
-
-
 def _crear_expediente_completo(carpeta: Path) -> None:
     """Expediente sintetico completo: F165 firmado, F023 con 3 firmas,
-    ARL previa al inicio, carta empresa y 12 bitacoras."""
+    ARL previa al inicio, carta empresa y 6 bitacoras."""
     from tests.conftest import (
         crear_arl,
         crear_carta_empresa,
@@ -94,7 +50,6 @@ def _crear_expediente_completo(carpeta: Path) -> None:
 def _config_prueba(tmp_path: Path) -> Path:
     config = json.loads(CONFIG_PROYECTO.read_text(encoding="utf-8"))
     config["rutas"]["origen_datos"] = str(tmp_path / "expedientes")
-    config["rutas"]["base_datos_aprendices"] = str(tmp_path / "bd_prueba.xlsx")
     config["rutas"]["salida_csv"] = str(tmp_path / "output" / "revision_auditoria.csv")
     config["rutas"]["salida_json"] = str(tmp_path / "output" / "auditoria_detallada.json")
     config["rutas"]["salida_informe_md"] = str(tmp_path / "output" / "informe_auditoria.md")
@@ -126,7 +81,6 @@ def _config_prueba(tmp_path: Path) -> Path:
 def entorno_integracion(tmp_path):
     carpeta_aprendiz = tmp_path / "expedientes" / "Aprendiz_Vanesa_Galindo_1012916660"
     _crear_expediente_completo(carpeta_aprendiz)
-    _crear_bd_prueba(tmp_path / "bd_prueba.xlsx")
     config = _config_prueba(tmp_path)
     return tmp_path, config
 
@@ -143,8 +97,8 @@ def test_ejecucion_completa_estado_al_dia(entorno_integracion):
 
     fila = marco.iloc[0]
     assert fila["NUMERO_DOCUMENTO"] == "1012916660"
-    assert fila["NOMBRE_APRENDIZ"] == "VANESA GALINDO GONZALEZ"  # cruce con BD
-    assert fila["FICHA_FORMACION"] == "2834818"
+    assert fila["NOMBRE_APRENDIZ"] == "VANESA GALINDO GONZALEZ"  # tomado de los PDFs
+    assert fila["FICHA_FORMACION"] == ""  # la modalidad subcarpetas no tiene jerarquia
     assert fila["ESTADO_AUDITORIA"] == "AL_DIA"
     assert fila["F165_EXISTE"] == "TRUE" and fila["F165_FIRMADO"] == "TRUE"
     assert fila["F023_FIRMA_APRENDIZ"] == "TRUE"
@@ -152,8 +106,8 @@ def test_ejecucion_completa_estado_al_dia(entorno_integracion):
     assert fila["F023_FIRMA_EMPRESA"] == "TRUE"
     assert int(fila["BITACORAS_ENCONTRADAS"]) == 6
     assert fila["BITACORAS_COMPLETAS"] == "TRUE"
-    assert fila["ARL_VALIDA"] == "N/A"  # Proyecto Productivo: ARL exenta
-    assert fila["ARL_NO_APLICA"] == "TRUE"
+    assert fila["ARL_VALIDA"] == "TRUE"  # ARL 05/05/2026 <= inicio 08/05/2026
+    assert fila["ARL_NO_APLICA"] == "FALSE"  # sin dato de alternativa: ARL obligatoria
     assert fila["CARTA_EMPRESA_EXISTE"] == "TRUE"
     assert "Listo para certificación" in fila["OBSERVACIONES_COORDINADOR"]
 
@@ -173,7 +127,7 @@ def test_ejecucion_completa_estado_al_dia(entorno_integracion):
     assert fila_pbi["BITACORAS_FALTANTES"] == "0"
     assert fila_pbi["FIRMA_INSTRUCTOR_F023"] == "TRUE"
     assert fila_pbi["FIRMA_F023_COMPLETA"] == "TRUE"
-    assert fila_pbi["ARL_VALIDA"] == "N/A"  # pasa tal cual: PBI muestra 'Sin dato'
+    assert fila_pbi["ARL_VALIDA"] == "TRUE"
     assert "1012916660" in pbi_csv.read_text(encoding="utf-8-sig")
 
 
@@ -213,7 +167,7 @@ def test_filtro_solo_aprendiz_aplica_a_filas_cacheadas(entorno_integracion):
     otra.mkdir(parents=True)
     crear_pdf_generico(otra / "ficha.pdf", [
         "Número de documento: 1077665544",
-        "Aprendiz de prueba",
+        "Nombre completo: Gestión de Redes",
     ])
 
     # Primera corrida: procesa y cachea ambos expedientes
@@ -235,87 +189,42 @@ def test_config_inexistente_devuelve_codigo_2(tmp_path):
     assert codigo == 2
 
 
-def test_coaccionar_fecha_tolera_componente_horario():
-    from main import _coaccionar_fecha
+def test_nombre_desde_carpeta_limpia_numeracion_y_documento():
+    from main import _nombre_desde_carpeta
 
-    assert _coaccionar_fecha("2026-05-08 00:00:00") == datetime(2026, 5, 8)
-    assert _coaccionar_fecha("08/05/2026") == datetime(2026, 5, 8)
-    assert _coaccionar_fecha("2026-05-08") == datetime(2026, 5, 8)
-    assert _coaccionar_fecha("28-11-2026") == datetime(2026, 11, 28)
-    assert _coaccionar_fecha("08 de junio 2026") == datetime(2026, 6, 8)
-    assert _coaccionar_fecha("08 de junio de 2026") == datetime(2026, 6, 8)
-    assert _coaccionar_fecha(datetime(2026, 5, 8)) == datetime(2026, 5, 8)
-    assert _coaccionar_fecha("PTE") is None
-    assert _coaccionar_fecha(None) is None
-    assert _coaccionar_fecha("") is None
+    assert _nombre_desde_carpeta("01. VANESA_GALINDO") == "VANESA GALINDO"
+    assert _nombre_desde_carpeta("Aprendiz_Vanesa_Galindo_1012916660") == "VANESA GALINDO"
+    assert _nombre_desde_carpeta("02. JUAN_PEREZ") == "JUAN PEREZ"
+    assert _nombre_desde_carpeta("Beto Enrique Conde Contar") == "BETO ENRIQUE CONDE CONTAR"
 
 
-def test_filtrar_maestro_por_modalidad_descarta_presenciales():
-    """El tablero virtual no debe incluir aprendices presenciales del maestro."""
-    from main import _filtrar_maestro_por_modalidad
+def test_proyecto_sin_dependencia_de_base_datos_externa():
+    """El proyecto no debe cargar ni configurar la BD externa ni el maestro cifrado."""
+    import main as modulo_main
 
-    maestro = [
-        {"token": "1", "nombre_tkn": "VIRTUAL UNO"},
-        {"token": "2", "nombre_tkn": "PRESENCIAL DOS"},
-        {"token": "3", "nombre_tkn": "SIN MODALIDAD"},
-        {"token": "4", "nombre_tkn": "NO ESTA EN LA BD"},
-    ]
-    bd = {
-        "1": {"modalidad": "VIRTUAL"},
-        "2": {"modalidad": "PRESENCIAL"},
-        "3": {"modalidad": ""},
-    }
-    filtrado = _filtrar_maestro_por_modalidad(maestro, bd, "VIRTUAL")
-    assert [m["token"] for m in filtrado] == ["1", "3", "4"]
-
-    # Si la BD no trae la columna MODALIDAD, no se descarta ningun aprendiz.
-    sin_columna = {token: {"modalidad": ""} for token in bd}
-    assert _filtrar_maestro_por_modalidad(maestro, sin_columna, "VIRTUAL") == maestro
+    config = json.loads(CONFIG_PROYECTO.read_text(encoding="utf-8"))
+    assert "base_datos_aprendices" not in config["rutas"]
+    assert "bd" not in config
+    assert "maestro_cifrado" not in config["ingesta_virtual"]
+    assert "modalidad_maestro" not in config["ingesta_virtual"]
+    assert "incluir_sin_carpeta" not in config["ingesta_virtual"]
+    assert "ruta_llave" not in config["pbi"]
+    assert not hasattr(modulo_main, "cargar_base_datos")
+    assert not hasattr(modulo_main, "cargar_maestro_cifrado")
+    texto = CONFIG_PROYECTO.read_text(encoding="utf-8")
+    assert "BASE DE DATOS ETAPA PRODUCTIVA" not in texto
 
 
 # ---------------------------------------------------------------------------
-# Integracion modalidad Titulada Virtual (jerarquia + maestro cifrado + dist)
+# Integracion modalidad Titulada Virtual (jerarquia Programa -> Ficha -> Aprendiz)
 # ---------------------------------------------------------------------------
-def _crear_maestro_cifrado_prueba(ruta: Path) -> None:
-    filas = [
-        {
-            "FICHA": 2834818, "NUMERO_DOCUMENTO": "1012916660",
-            "NOMBRE": "VANESA", "PRIMER_APELLIDO": "GALINDO", "SEGUNDO_APELLIDO": "GONZALEZ",
-            "PROGRAMA": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-            "ALTERNATIVA REGISTRADA": "PROYECTO PRODUCTIVO",
-            "FECHA INICIO ETAPA PRODUCTIVA": "2026-05-08",
-            "FECHA FIN ETAPA PRODUCTIVA": "2026-11-08",
-            "INSTRUCTOR DE SEGUIMIENTO 1": "SANTIAGO LONDOÑO",
-            "FECHA DE AFILIACIÓN ARL (SENA)": None,
-        },
-        {
-            "FICHA": 2834818, "NUMERO_DOCUMENTO": "111111111111",
-            "NOMBRE": "SIN", "PRIMER_APELLIDO": "CARPETA",
-            "PROGRAMA": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-            "ALTERNATIVA REGISTRADA": "PROYECTO PRODUCTIVO",
-            "FECHA INICIO ETAPA PRODUCTIVA": "2026-05-08",
-            "FECHA FIN ETAPA PRODUCTIVA": "2026-11-08",
-            "INSTRUCTOR DE SEGUIMIENTO 1": "SANTIAGO LONDOÑO",
-        },
-        {
-            # Aprendiz identificable por el nombre de su carpeta (misma ficha)
-            "FICHA": 2834818, "NUMERO_DOCUMENTO": "777777777777",
-            "NOMBRE": "JUAN", "PRIMER_APELLIDO": "PEREZ",
-            "PROGRAMA": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-            "ALTERNATIVA REGISTRADA": "PROYECTO PRODUCTIVO",
-            "FECHA INICIO ETAPA PRODUCTIVA": "2026-05-08",
-            "FECHA FIN ETAPA PRODUCTIVA": "2026-11-08",
-            "INSTRUCTOR DE SEGUIMIENTO 1": "SANTIAGO LONDOÑO",
-        },
-    ]
-    pd.DataFrame(filas).to_csv(ruta, sep=";", index=False, encoding="utf-8-sig")
-
-
 def _crear_arbol_titulada_virtual(carpeta: Path) -> None:
     from tests.conftest import (
         crear_arl, crear_carta_empresa, crear_f023, crear_f147, crear_f165,
+        crear_pdf_generico,
     )
 
+    # 1. Expediente completo: documento y nombre se leen de los PDFs.
     aprendiz = (carpeta / "ANALISIS Y DESARROLLO DE SOFTWARE" / "2834818 - ADSO"
                 / "01. VANESA_GALINDO")
     (aprendiz / "0. ALTERNATIVA").mkdir(parents=True)
@@ -331,27 +240,36 @@ def _crear_arbol_titulada_virtual(carpeta: Path) -> None:
     for numero in range(1, 7):  # 6 bitacoras mensuales
         crear_f147(aprendiz / "1. BITACORAS" / f"evidencia_{numero}.pdf", numero)
 
-    # Aprendiz sin documento en los PDFs: identificacion por nombre en la ficha
-    from tests.conftest import crear_pdf_generico
-
-    juan = carpeta / "ANALISIS Y DESARROLLO DE SOFTWARE" / "2834818 - ADSO" / "02. JUAN_PEREZ"
+    # 2. Carpeta sin documento en el nombre: se identifica por el PDF.
+    juan = (carpeta / "ANALISIS Y DESARROLLO DE SOFTWARE" / "2834818 - ADSO"
+            / "02. JUAN_PEREZ")
     juan.mkdir(parents=True)
-    crear_pdf_generico(juan / "hoja_suelta.pdf", ["Documento sin datos de identificación"])
+    crear_pdf_generico(juan / "hoja_suelta.pdf", [
+        "Número de documento: 777777777777",
+        "Nombre completo: Juan Perez",
+    ])
 
-    # Carpeta huerfana: sin documento, sin nombre en maestro ni BD
-    huerfano = carpeta / "ANALISIS Y DESARROLLO DE SOFTWARE" / "2834818 - ADSO" / "03. ORFANO_TEST"
+    # 3. Carpeta con documento en el nombre: prevalece sobre el PDF sin datos.
+    ana = (carpeta / "ANALISIS Y DESARROLLO DE SOFTWARE" / "2834818 - ADSO"
+           / "03. ANA_LOPEZ_111111111111")
+    ana.mkdir(parents=True)
+    crear_pdf_generico(ana / "apunte.pdf", ["Documento sin datos de identificación"])
+
+    # 4. Carpeta huerfana: sin documento en carpeta ni PDFs.
+    huerfano = (carpeta / "ANALISIS Y DESARROLLO DE SOFTWARE" / "2834818 - ADSO"
+                / "04. ORFANO_TEST")
     huerfano.mkdir(parents=True)
     crear_pdf_generico(huerfano / "apunte.pdf", ["Notas personales"])
 
-    # Carpeta administrativa: debe EXCLUIRSE
-    admin = carpeta / "ANALISIS Y DESARROLLO DE SOFTWARE" / "2834818 - ADSO" / "cierre etapa lectiva"
+    # 5. Carpeta administrativa: debe EXCLUIRSE
+    admin = (carpeta / "ANALISIS Y DESARROLLO DE SOFTWARE" / "2834818 - ADSO"
+             / "cierre etapa lectiva")
     admin.mkdir(parents=True)
     crear_pdf_generico(admin / "acta.pdf", ["Acta de seguimiento"])
 
 
 def _config_prueba_virtual(tmp_path: Path) -> Path:
     config = json.loads(CONFIG_PROYECTO.read_text(encoding="utf-8"))
-    config["rutas"]["base_datos_aprendices"] = str(tmp_path / "bd_prueba.xlsx")
     config["rutas"]["salida_csv"] = str(tmp_path / "output" / "revision_auditoria.csv")
     config["rutas"]["salida_json"] = str(tmp_path / "output" / "auditoria_detallada.json")
     config["rutas"]["salida_informe_md"] = str(tmp_path / "output" / "informe_auditoria.md")
@@ -360,15 +278,12 @@ def _config_prueba_virtual(tmp_path: Path) -> Path:
     config["firmas"]["dpi_render"] = 72
     config["reglas"]["requiere_firmas_bitacoras"] = False
 
-    _crear_maestro_cifrado_prueba(tmp_path / "maestro_cifrado.csv")
     config["ingesta_virtual"] = {
         "raiz": str(tmp_path / "arbol"),
-        "maestro_cifrado": str(tmp_path / "maestro_cifrado.csv"),
         "subcarpetas": {"alternativa": ["alternativa", "seleccion"],
                         "bitacora": ["bitacora"], "seguimiento": ["seguimiento"],
                         "proyecto": ["proyecto"]},
         "excluir_carpetas": ["base de datos", "cierre etapa lectiva"],
-        "incluir_sin_carpeta": True,
     }
     config["incremental"] = {
         "activo": True, "metodo": "mtime_size",
@@ -395,41 +310,43 @@ def _config_prueba_virtual(tmp_path: Path) -> Path:
 @pytest.fixture
 def entorno_virtual(tmp_path):
     _crear_arbol_titulada_virtual(tmp_path / "arbol")
-    _crear_bd_prueba(tmp_path / "bd_prueba.xlsx")
     config = _config_prueba_virtual(tmp_path)
     return tmp_path, config
 
 
-def test_titulada_virtual_cruce_maestro_y_sin_carpeta(entorno_virtual):
+def test_titulada_virtual_identifica_desde_carpeta_y_pdf(entorno_virtual):
     tmp_path, config = entorno_virtual
     codigo = main(["--config", str(config), "--modalidad", "titulada_virtual", "--fuerza"])
     assert codigo == 0
 
     marco = pd.read_csv(tmp_path / "output" / "revision_auditoria.csv",
-                        encoding="utf-8-sig", dtype=str)
-    # 1 al dia + 1 identificado por nombre + 1 huerfano + 1 sin carpeta
+                        encoding="utf-8-sig", dtype=str, keep_default_na=False)
+    # 1 completo + 1 identificado por PDF + 1 identificado por carpeta + 1 huerfano
     assert len(marco) == 4
 
     al_dia = marco[marco["NUMERO_DOCUMENTO"] == "1012916660"].iloc[0]
     assert al_dia["ESTADO_AUDITORIA"] == "AL_DIA"
     assert al_dia["NOMBRE_APRENDIZ"] == "VANESA GALINDO GONZALEZ"
-    assert al_dia["PROGRAMA_FORMACION"] == "ANÁLISIS Y DESARROLLO DE SOFTWARE"
+    assert al_dia["PROGRAMA_FORMACION"] == "ANALISIS Y DESARROLLO DE SOFTWARE"
     assert al_dia["FICHA_FORMACION"] == "2834818"
     assert al_dia["BITACORAS_ENCONTRADAS"] == "6"
     assert al_dia["F023_FIRMA_INSTRUCTOR"] == "TRUE"
 
     juan = marco[marco["NUMERO_DOCUMENTO"] == "777777777777"].iloc[0]
-    assert juan["NOMBRE_APRENDIZ"] == "JUAN PEREZ"  # identificado por nombre (misma ficha)
+    assert juan["NOMBRE_APRENDIZ"] == "JUAN PEREZ"  # leido del PDF
+    assert juan["FICHA_FORMACION"] == "2834818"
 
-    huerfano = marco[marco["MOTIVO_ESTADO"] == "SIN_REGISTRO_MAESTRO"].iloc[0]
-    assert huerfano["MOTIVO_ESTADO"] == "SIN_REGISTRO_MAESTRO"
-    assert huerfano["NOMBRE_APRENDIZ"] == "ORFANO TEST"  # nombre deducido de la carpeta
-    assert "no se encontró en el maestro" in huerfano["OBSERVACIONES_COORDINADOR"]
+    ana = marco[marco["NUMERO_DOCUMENTO"] == "111111111111"].iloc[0]
+    assert ana["NOMBRE_APRENDIZ"] == "ANA LOPEZ"  # deducido de la carpeta
+    assert ana["MOTIVO_ESTADO"] != "SIN_DOCUMENTO"
 
-    sin_carpeta = marco[marco["NUMERO_DOCUMENTO"] == "111111111111"].iloc[0]
-    assert sin_carpeta["ESTADO_AUDITORIA"] == "INCOMPLETO"
-    assert sin_carpeta["MOTIVO_ESTADO"] == "SIN_CARPETA_EVIDENCIAS"
-    assert "Sin carpeta de evidencias en OneDrive" in sin_carpeta["OBSERVACIONES_COORDINADOR"]
+    huerfano = marco[marco["MOTIVO_ESTADO"] == "SIN_DOCUMENTO"].iloc[0]
+    assert huerfano["NUMERO_DOCUMENTO"] == "SIN_IDENTIFICAR"
+    assert huerfano["NOMBRE_APRENDIZ"] == "ORFANO TEST"
+    assert "no se encontró número de documento" in huerfano["OBSERVACIONES_COORDINADOR"]
+
+    # Ya no hay filas "sin carpeta" porque no existe un padron externo.
+    assert (marco["MOTIVO_ESTADO"] != "SIN_CARPETA_EVIDENCIAS").all()
 
     # CSV PBI (identificaciones reales; sin huerfanos)
     pbi = pd.read_csv(tmp_path / "output" / "revision_auditoria_pbi.csv",
@@ -444,15 +361,15 @@ def test_titulada_virtual_cruce_maestro_y_sin_carpeta(entorno_virtual):
     datos = json.loads((tmp_path / "dist" / "data_dashboard.json").read_text(encoding="utf-8"))
     # Publica solo identidades reales; el huerfano se conserva en el CSV.
     assert datos["kpis"]["total_aprendices"] == 3
-    assert "SIN_IDENTIFICAR" not in json.dumps(datos, ensure_ascii=False)
+    assert datos["kpis"]["sin_carpeta"] == 0
     assert datos["kpis"]["al_dia"] == 1
-    assert datos["kpis"]["sin_carpeta"] == 1
     texto_datos = json.dumps(datos, ensure_ascii=False)
+    assert "SIN_IDENTIFICAR" not in texto_datos
     assert "1012916660" in texto_datos  # datos reales en el dashboard interno
 
     # Estado incremental y log rutinario
     estado = json.loads((tmp_path / "data" / "estado_escaneo.json").read_text(encoding="utf-8"))
-    assert len(estado) == 3
+    assert len(estado) == 4
     log_rutinario = (tmp_path / "data" / "logs" / "escaneo_rutinario.log") \
         .read_text(encoding="utf-8")
     assert "PROCESADO" in log_rutinario
@@ -475,7 +392,7 @@ def test_titulada_virtual_incremental_reutiliza_sin_cambios(entorno_virtual):
 
 
 def test_titulada_virtual_filtro_solo_aprendiz_con_cache(entorno_virtual):
-    """Regresion: el filtro tambien aplica a filas virtuales cacheadas y sin carpeta."""
+    """Regresion: el filtro tambien aplica a filas virtuales cacheadas."""
     tmp_path, config = entorno_virtual
     assert main(["--config", str(config), "--modalidad", "titulada_virtual",
                  "--fuerza"]) == 0
@@ -488,88 +405,10 @@ def test_titulada_virtual_filtro_solo_aprendiz_con_cache(entorno_virtual):
     assert len(filtrada) == 1
     assert filtrada.iloc[0]["NUMERO_DOCUMENTO"] == "1012916660"
 
-    # Un aprendiz sin carpeta tambien debe poder consultarse de forma aislada
+    # Otro aprendiz identificado solo por el nombre de su carpeta
     assert main(["--config", str(config), "--modalidad", "titulada_virtual",
                  "--solo-aprendiz", "111111111111"]) == 0
-    sin_carpeta = pd.read_csv(csv_ruta, encoding="utf-8-sig", dtype=str, keep_default_na=False)
-    assert len(sin_carpeta) == 1
-    assert sin_carpeta.iloc[0]["NUMERO_DOCUMENTO"] == "111111111111"
-    assert sin_carpeta.iloc[0]["MOTIVO_ESTADO"] == "SIN_CARPETA_EVIDENCIAS"
-
-
-def test_titulada_virtual_identifica_por_documento_con_maestro_tokenizado(entorno_virtual):
-    """Regresion: el documento escaneado manda aunque el maestro tenga nombres TKN_.
-
-    El maestro cifrado legado conserva NOMBRE/APELLIDO como TKN_..., por lo que
-    la identificacion por nombre falla. El flujo debe usar el documento de los
-    PDFs y los nombres reales de la BD Etapa Productiva.
-    """
-    tmp_path, config = entorno_virtual
-    maestro_csv = tmp_path / "maestro_cifrado.csv"
-    maestro = pd.read_csv(maestro_csv, sep=";", dtype=str, keep_default_na=False)
-    objetivo = maestro["NUMERO_DOCUMENTO"] == "1012916660"
-    maestro.loc[objetivo, "NOMBRE"] = "TKN_nombre"
-    maestro.loc[objetivo, "PRIMER_APELLIDO"] = "TKN_apellido"
-    maestro.loc[objetivo, "SEGUNDO_APELLIDO"] = "TKN_apellido2"
-    maestro.loc[objetivo, "INSTRUCTOR DE SEGUIMIENTO 1"] = "TKN_instructor"
-    maestro.to_csv(maestro_csv, sep=";", index=False, encoding="utf-8-sig")
-
-    assert main(["--config", str(config), "--modalidad", "titulada_virtual",
-                 "--fuerza"]) == 0
-
-    csv_ruta = tmp_path / "output" / "revision_auditoria.csv"
-    filas = pd.read_csv(csv_ruta, encoding="utf-8-sig", dtype=str, keep_default_na=False)
-    vanesa = filas[filas["NUMERO_DOCUMENTO"] == "1012916660"]
-    assert len(vanesa) == 1
-    assert vanesa.iloc[0]["NOMBRE_APRENDIZ"] == "VANESA GALINDO GONZALEZ"
-    assert "santiago londoño" in vanesa.iloc[0]["INSTRUCTOR_SEGUIMIENTO"].lower()
-
-    datos = json.loads((tmp_path / "dist" / "data_dashboard.json").read_text(encoding="utf-8"))
-    publicada = [a for a in datos["aprendices"] if a["identificacion"] == "1012916660"]
-    assert len(publicada) == 1
-    assert publicada[0]["nombre"] == "VANESA GALINDO GONZALEZ"
-    assert "TKN_" not in json.dumps(datos, ensure_ascii=False)
-
-
-def test_titulada_virtual_reemplaza_maestro_tokenizado_por_bd(entorno_virtual):
-    """Si el maestro legado esta completamente tokenizado, manda la BD real.
-
-    Evita duplicar aprendices (con carpeta y sin carpeta) y publicar documentos
-    o nombres que en realidad son tokens.
-    """
-    tmp_path, config = entorno_virtual
-    _crear_bd_virtual_prueba(tmp_path / "bd_prueba.xlsx")
-
-    maestro_csv = tmp_path / "maestro_cifrado.csv"
-    maestro = pd.read_csv(maestro_csv, sep=";", dtype=str, keep_default_na=False)
-    for indice in maestro.index:
-        maestro.loc[indice, "NUMERO_DOCUMENTO"] = f"TKN_DOC_{indice}"
-        maestro.loc[indice, "NOMBRE"] = "TKN_nombre"
-        maestro.loc[indice, "PRIMER_APELLIDO"] = "TKN_apellido"
-        maestro.loc[indice, "SEGUNDO_APELLIDO"] = "TKN_apellido2"
-        maestro.loc[indice, "INSTRUCTOR DE SEGUIMIENTO 1"] = "TKN_instructor"
-    maestro.to_csv(maestro_csv, sep=";", index=False, encoding="utf-8-sig")
-
-    assert main(["--config", str(config), "--modalidad", "titulada_virtual",
-                 "--fuerza"]) == 0
-
-    filas = pd.read_csv(tmp_path / "output" / "revision_auditoria.csv",
-                        encoding="utf-8-sig", dtype=str, keep_default_na=False)
-    assert len(filas) == 4
-    assert set(filas["NUMERO_DOCUMENTO"]) == {
-        "1012916660", "777777777777", "111111111111", "SIN_IDENTIFICAR"}
-    assert "999999999999" not in set(filas["NUMERO_DOCUMENTO"])  # presencial excluido
-
-    vanesa = filas[filas["NUMERO_DOCUMENTO"] == "1012916660"]
-    assert len(vanesa) == 1
-    assert vanesa.iloc[0]["NOMBRE_APRENDIZ"] == "VANESA GALINDO GONZALEZ"
-
-    sin_carpeta = filas[filas["NUMERO_DOCUMENTO"] == "111111111111"].iloc[0]
-    assert sin_carpeta["NOMBRE_APRENDIZ"] == "SIN CARPETA"
-    assert sin_carpeta["MOTIVO_ESTADO"] == "SIN_CARPETA_EVIDENCIAS"
-
-    datos = json.loads((tmp_path / "dist" / "data_dashboard.json").read_text(encoding="utf-8"))
-    # El huerfano queda en el CSV, pero el dashboard publica solo 3 identidades reales.
-    assert datos["kpis"]["total_aprendices"] == 3
-    assert "TKN_" not in json.dumps(datos, ensure_ascii=False)
-    assert "SIN_IDENTIFICAR" not in json.dumps(datos, ensure_ascii=False)
+    ana = pd.read_csv(csv_ruta, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+    assert len(ana) == 1
+    assert ana.iloc[0]["NUMERO_DOCUMENTO"] == "111111111111"
+    assert ana.iloc[0]["NOMBRE_APRENDIZ"] == "ANA LOPEZ"

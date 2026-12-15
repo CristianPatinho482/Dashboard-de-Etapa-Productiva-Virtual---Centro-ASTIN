@@ -14,6 +14,7 @@ import logging
 import re
 import shutil
 import tempfile
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -137,6 +138,63 @@ REGEX_FECHA_GENERICA = re.compile(r"\b(\d{1,2}/\d{1,2}/\d{4})\b")
 REGEX_VISTO_BUENO = re.compile(r"Vo\.?\s?Bo\.?", re.IGNORECASE)
 REGEX_MARCA_X = re.compile(r"\(\s*[xX]\s*\)")
 
+# Nombre del aprendiz en formatos SENA y certificados:
+#   "Nombre completo: Vanesa Galindo González"
+#   "Nombre completo del aprendiz: Vanesa Galindo Gonzalez"
+#   "Nombres y apellidos: Vanesa Galindo Gonzalez"
+#   "Nombres: Vanesa Galindo Gonzalez"
+REGEX_NOMBRE_APRENDIZ = re.compile(
+    r"(?:NOMBRES?\s+Y\s+APELLIDOS?|NOMBRE\s+COMPLETO(?:\s+DEL\s+APRENDIZ)?"
+    r"|NOMBRES?\s+DEL\s+APRENDIZ|NOMBRES?)\s*:\s*"
+    r"([A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ'’.\-]*"
+    r"(?:\s+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ'’.\-]*){1,7})",
+    re.IGNORECASE,
+)
+# Alternativa: "El aprendiz Vanesa Galindo Gonzalez identificado con cédula ..."
+REGEX_NOMBRE_APRENDIZ_EN_FRASE = re.compile(
+    r"\bAPRENDIZ\s+([A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ'’.\-]*"
+    r"(?:\s+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ'’.\-]*){1,5}?)"
+    r"\s+IDENTIFICAD[OA]\s+CON\b",
+    re.IGNORECASE,
+)
+_PALABRAS_CORTE_NOMBRE = {
+    "n", "no", "nro", "numero", "identificacion", "cedula", "documento",
+    "fecha", "programa", "ficha", "regional", "centro", "firma", "nombre",
+    "nombres", "apellido", "apellidos", "telefono", "correo", "direccion",
+    "domicilio", "administradora", "riesgos", "laborales", "autorizada",
+    "certificado", "certifica", "seguros", "compania", "poliza", "afiliacion",
+    "sistema", "general", "nit", "datos", "tipo", "aprendiz", "aprendices",
+    "contacto", "telefonico", "celular", "electronico", "genero", "estado",
+    "civil", "ciudad", "municipio", "departamento", "formato", "proceso",
+}
+
+
+def _limpiar_nombre_extraido(valor: str) -> Optional[str]:
+    """Recorta etiquetas contiguas (p. ej. 'N° de identificación') y normaliza."""
+    tokens = [t for t in (valor or "").split() if t]
+    resultado: list[str] = []
+    for token in tokens:
+        clave = "".join(c for c in unicodedata.normalize("NFKD", token)
+                        if not unicodedata.combining(c)).lower()
+        if clave in _PALABRAS_CORTE_NOMBRE:
+            break
+        resultado.append(token)
+    while resultado and len(resultado[-1]) <= 1:
+        resultado.pop()
+    if len(resultado) < 2:
+        return None
+    return " ".join(resultado).upper()
+
+
+def _extraer_nombre_aprendiz(texto_norm: str) -> Optional[str]:
+    """Extrae el nombre completo del aprendiz de una etiqueta textual del PDF."""
+    match = REGEX_NOMBRE_APRENDIZ.search(texto_norm or "")
+    if not match:
+        match = REGEX_NOMBRE_APRENDIZ_EN_FRASE.search(texto_norm or "")
+    if not match:
+        return None
+    return _limpiar_nombre_extraido(match.group(1))
+
 
 @dataclass
 class DocumentoClasificado:
@@ -151,6 +209,7 @@ class DocumentoClasificado:
     texto_normalizado: str = ""
     # Campos extraidos
     numero_documento: Optional[str] = None
+    nombre_aprendiz: Optional[str] = None
     bitacora_numero: Optional[int] = None
     periodo_desde: Optional[str] = None
     periodo_hasta: Optional[str] = None
@@ -436,6 +495,8 @@ def _extraer_campos(tipo: str, texto_norm: str, doc: DocumentoClasificado) -> No
     match_doc = REGEX_DOCUMENTO.search(texto_norm)
     if match_doc:
         doc.numero_documento = match_doc.group(1)
+
+    doc.nombre_aprendiz = _extraer_nombre_aprendiz(texto_norm)
 
     if tipo == "F147":
         match_num = REGEX_BITACORA_NUMERO.search(texto_norm)

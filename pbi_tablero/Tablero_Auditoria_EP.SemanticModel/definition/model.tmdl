@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Bridge_Instructor_Aprendiz","Dim_Calendario","Dim_Causa_Hallazgo","Dim_Estado_Auditoria","Dim_Instructor_Seguimiento","Dim_Programa_Ficha","Fact_Auditoria_Aprendices","_Medidas_Auditoria","pRutaProyecto","pRutaBaseDatos"]
+annotation PBI_QueryOrder = ["Bridge_Instructor_Aprendiz","Dim_Calendario","Dim_Causa_Hallazgo","Dim_Estado_Auditoria","Dim_Instructor_Seguimiento","Dim_Programa_Ficha","Fact_Auditoria_Aprendices","_Medidas_Auditoria","pRutaProyecto"]
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 

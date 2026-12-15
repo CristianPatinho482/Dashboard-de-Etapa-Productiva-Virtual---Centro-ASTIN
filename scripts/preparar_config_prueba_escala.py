@@ -1,7 +1,7 @@
 """Configuracion temporal para validacion a escala (modo lectura, sin tocar produccion).
 
 Todas las salidas se redirigen a la carpeta temporal; la raiz escaneada es la
-carpeta REAL de Titulada Virtual (solo lectura) y el maestro cifrado real.
+carpeta oficial de expedientes (solo lectura). No se usa base de datos externa.
 """
 
 import json
@@ -10,16 +10,7 @@ from pathlib import Path
 
 RAIZ_PROYECTO = Path(r"C:\Users\capatino\Documents\Sistema de auditoria etapa productiva ASTIN")
 RAIZ_TEMP = Path(r"C:\Users\capatino\AppData\Local\Temp\opencode\astin_prueba_escala")
-RAIZ_REAL = Path(r"C:\Users\capatino\OneDrive - Servicio Nacional de Aprendizaje"
-                 r"\Coordinacion Académica - TITULADA VIRTUAL")
-MAESTRO_REAL = Path(r"C:\Users\capatino\OneDrive - Servicio Nacional de Aprendizaje"
-                    r"\BACKUP DISCO\Mis Documentos\AREA LABORAL\SENA\Contrato 2026 - SENA"
-                    r"\Seguimiento Etapa Productiva"
-                    r"\BASE DE DATOS ETAPA PRODUCTIVA_cifrado.csv")
-LLAVE_REAL = Path(r"C:\Users\capatino\OneDrive - Servicio Nacional de Aprendizaje"
-                  r"\BACKUP DISCO\Mis Documentos\AREA LABORAL\SENA\Contrato 2026 - SENA"
-                  r"\Seguimiento Etapa Productiva"
-                  r"\BASE DE DATOS ETAPA PRODUCTIVA_llave.key")
+RAIZ_REAL = Path(r"C:\Users\capatino\Documents\proyecto_organizador_expedientes\Expedientes_Aprendices")
 
 
 def main() -> int:
@@ -33,7 +24,6 @@ def main() -> int:
     config["rutas"]["cache_estado"] = str(RAIZ_TEMP / "output" / "cache_estado.json")
 
     config["ingesta_virtual"]["raiz"] = str(RAIZ_REAL)
-    config["ingesta_virtual"]["maestro_cifrado"] = str(MAESTRO_REAL)
 
     # DPI reducido para la validacion a escala (el umbral relativo de densidad
     # se conserva; en produccion puede usarse 150).
@@ -47,7 +37,6 @@ def main() -> int:
 
     config["pbi"]["activo"] = True
     config["pbi"]["ruta_salida"] = str(RAIZ_TEMP / "output" / "revision_auditoria_pbi.csv")
-    config["pbi"]["ruta_llave"] = str(LLAVE_REAL)
 
     # Para la validacion a escala se omiten las firmas de bitacoras (rendimiento);
     # en produccion la regla puede activarse.

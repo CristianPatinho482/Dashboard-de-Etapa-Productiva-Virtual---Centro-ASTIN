@@ -51,7 +51,7 @@
 | Campo | Tipo | Descripción / Valores Posibles |
 | :--- | :--- | :--- |
 | `NUMERO_DOCUMENTO` | String | Identificación del aprendiz (Clave primaria). |
-| `NOMBRE_APRENDIZ` | String | Nombre completo extraído de la BD Etapa Productiva. |
+| `NOMBRE_APRENDIZ` | String | Nombre completo leído de los PDFs o deducido de la carpeta del aprendiz. |
 | `FICHA_FORMACION` | String | Código de la ficha académica. |
 | `ESTADO_AUDITORIA` | Enum | `AL_DIA`, `INCOMPLETO`, `RECHAZADO`, `EN_REVISION` |
 | `F165_EXISTE` | Boolean | `TRUE` / `FALSE` |
@@ -103,13 +103,12 @@ def generar_observacion(row):
 
 ## 7. Identificación de Aprendices y Publicación del Dashboard
 
-* **Fuente de identidad:** el documento se toma del nombre de la carpeta, del texto de los PDFs (F-165/F-023/F-147/ARL) o de la BD real por nombre. Si el maestro cifrado no cruza con la BD (documentos o nombres `TKN_...`), se usa la BD Etapa Productiva como maestro.
-* **Validación:** un documento extraído de los PDFs solo se acepta si al menos dos tokens del nombre de la carpeta coinciden con el nombre de la BD; así se evitan cruces entre compañeros que comparten archivos.
-* **Datos reales:** nombres, ficha, programa, instructores y fechas provienen de la BD real. Nunca se publican valores `TKN_`.
-* **Dashboard:** publica solo identidades reales; las filas `SIN_IDENTIFICAR` quedan en `output/revision_auditoria.csv` para revisión manual. Consolida programas con y sin tilde y descarta fichas no numéricas.
-* **Caché del navegador:** `app.js` descarga `data_dashboard.json` con `cache: "no-store"` y un parámetro de versión para evitar que un JSON antiguo (por ejemplo, con fichas presenciales) siga visible tras una publicación.
-* **Alcance:** el tablero es de Titulada Virtual. El maestro se limita a la modalidad `VIRTUAL` (`ingesta_virtual.modalidad_maestro`); los aprendices presenciales activos en EP ya no aparecen como `Sin Carpeta`.
-* **Fuente oficial:** `C:\Users\capatino\Documents\proyecto_organizador_expedientes\Expedientes_Aprendices` (jerarquia Programa -> Ficha -> Carpeta de Aprendiz). Es la unica carpeta de ingesta desde 2026-12-15; contiene datos de prueba.
-* **Nombre de respaldo:** si la BD y el maestro no registran al aprendiz, el nombre visible se deduce del nombre de su carpeta (`_nombre_desde_carpeta`), p. ej. "01. BETO_ENRIQUE_CONDE_CONTAR" -> "BETO ENRIQUE CONDE CONTAR".
-* **Publicación:** `.github/workflows/pages.yml` despliega únicamente `index.html`, `app.js`, `data_dashboard.json`, `assets/`, `.nojekyll` y `README_DESPLIEGUE.md`. No publica código fuente, configuración, logs ni CSV internos.
-
+* **Sin base de datos externa:** el sistema no carga la BD Etapa Productiva ni el maestro cifrado. Toda la información sale de la carpeta de expedientes y del contenido de los documentos.
+* **Jerarquía:** en Titulada Virtual, `Programa -> Ficha -> Carpeta del Aprendiz` define programa, ficha y ámbito del expediente. Solo se auditan los expedientes descubiertos (no hay filas "Sin Carpeta").
+* **Documento:** se toma del nombre de la carpeta si contiene un número de 6-12 dígitos; si no, del número de documento extraído de los PDFs (el más frecuente entre los documentos cuyo nombre coincide con la carpeta).
+* **Nombre:** se toma de las etiquetas del PDF ("Nombre completo", "Nombres y apellidos", "Nombres", "El aprendiz ... identificado con") si al menos dos tokens coinciden con la carpeta; si no, se deduce del nombre de la carpeta (`_nombre_desde_carpeta`), p. ej. "01. BETO_ENRIQUE_CONDE_CONTAR" -> "BETO ENRIQUE CONDE CONTAR".
+* **Datos reales:** nombres, ficha, programa y documento son reales; nunca se publican valores `TKN_`.
+* **Dashboard:** publica solo identidades reales; las filas `SIN_IDENTIFICAR` (motivo `SIN_DOCUMENTO`) quedan en `output/revision_auditoria.csv` para revisión manual. Consolida programas con y sin tilde y descarta fichas no numéricas.
+* **Caché del navegador:** `app.js` descarga `data_dashboard.json` con `cache: "no-store"` y un parámetro de versión para evitar que un JSON antiguo siga visible tras una publicación.
+* **Fuente oficial:** `C:\Users\capatino\Documents\proyecto_organizador_expedientes\Expedientes_Aprendices` (jerarquía Programa -> Ficha -> Carpeta de Aprendiz). Es la única carpeta de ingesta desde 2026-12-15; contiene datos de prueba.
+* **Publicación:** `.github/workflows/pages.yml` publica la rama `gh-pages` con `index.html`, `app.js`, `data_dashboard.json`, `assets/`, `.nojekyll` y `README_DESPLIEGUE.md`. No publica código fuente, configuración, logs ni CSV internos.

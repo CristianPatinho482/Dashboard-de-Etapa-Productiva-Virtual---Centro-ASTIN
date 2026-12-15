@@ -69,6 +69,11 @@ COLUMNAS_CSV_PBI = [
     "NUMERO_IDENTIFICACION", "ESTADO_GLOBAL", "BITACORAS_CARGADAS",
     "BITACORAS_FALTANTES", "FIRMA_INSTRUCTOR_F023", "FIRMA_F023_COMPLETA",
     "ARL_VALIDA", "OBSERVACIONES_RECOMENDACIONES", "FECHA_ESCANEO",
+    # Identidad y contexto del expediente (fuente unica para el tablero PBI;
+    # el proyecto ya no usa el libro maestro de aprendices).
+    "NOMBRE_APRENDIZ", "PROGRAMA_FORMACION", "FICHA_FORMACION",
+    "ALTERNATIVA_REGISTRADA", "FECHA_INICIO_EP", "FECHA_FIN_EP",
+    "INSTRUCTOR_SEGUIMIENTO",
 ]
 
 # Valor que indica alternativa exenta de certificado ARL (Proyecto Productivo).
@@ -104,8 +109,8 @@ def escribir_csv_powerbi(filas: list[dict], ruta: str | Path,
         documento = str(fila.get("NUMERO_DOCUMENTO", "") or "").strip()
         if (not documento or documento == "SIN_IDENTIFICAR"
                 or documento.upper().startswith("EXP-")):
-            # SIN_IDENTIFICAR y expedientes huerfanos (sin registro en el
-            # maestro) no permiten la union en el tablero.
+            # SIN_IDENTIFICAR y expedientes sin documento no permiten la union
+            # en el tablero.
             omitidas += 1
             continue
 
@@ -141,6 +146,13 @@ def escribir_csv_powerbi(filas: list[dict], ruta: str | Path,
             "ARL_VALIDA": arl_csv,
             "OBSERVACIONES_RECOMENDACIONES": fila.get("OBSERVACIONES_COORDINADOR", ""),
             "FECHA_ESCANEO": fecha_iso,
+            "NOMBRE_APRENDIZ": fila.get("NOMBRE_APRENDIZ", ""),
+            "PROGRAMA_FORMACION": fila.get("PROGRAMA_FORMACION", ""),
+            "FICHA_FORMACION": fila.get("FICHA_FORMACION", ""),
+            "ALTERNATIVA_REGISTRADA": fila.get("ALTERNATIVA_REGISTRADA", ""),
+            "FECHA_INICIO_EP": fila.get("FECHA_INICIO_EP", ""),
+            "FECHA_FIN_EP": fila.get("FECHA_FIN_EP", ""),
+            "INSTRUCTOR_SEGUIMIENTO": fila.get("INSTRUCTOR_SEGUIMIENTO", ""),
         })
 
     try:

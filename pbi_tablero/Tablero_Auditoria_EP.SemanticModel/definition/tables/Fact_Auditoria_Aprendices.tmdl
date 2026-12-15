@@ -213,51 +213,13 @@ table Fact_Auditoria_Aprendices
 				            if List.Contains({"al día", "al dia", "al_dia", "aldia", "completo", "completa", "aprobado", "cumple"}, t) then "Al Día"
 				            else if List.Contains({"incompleto", "incompleta", "pendiente"}, t) then "Incompleto"
 				            else if List.Contains({"rechazado", "crítico", "critico", "reprobado"}, t) then "Rechazado"
+				            else if List.Contains({"en revisión", "en revision", "en_revision"}, t) then "En Revisión"
 				            else if t = "" then "Pendiente de auditoría"
 				            else Text.Proper(Text.Trim(Text.From(v, "es-CO")), "es-CO"),
-				    SourceWorkbook = Excel.Workbook(File.Contents(pRutaBaseDatos), null, true),
-				    SourceSheet = SourceWorkbook{[Item = "Datos_Protegidos", Kind = "Sheet"]}[Data],
-				    MasterHeaders = Table.PromoteHeaders(SourceSheet, [PromoteAllScalars = true]),
-				    MasterRows = Table.FromRecords(
-				        List.Transform(Table.ToRecords(MasterHeaders), (r) =>
-				            let
-				                instructors = List.Distinct(List.RemoveNulls({
-				                    ToText(GetField(r, {"INSTRUCTOR DE SEGUIMIENTO 1"})),
-				                    ToText(GetField(r, {"INSTRUCTOR DE SEGUIMIENTO 2"})),
-				                    ToText(GetField(r, {"INSTRUCTOR DE SEGUIMIENTO 3"}))
-				                })),
-				                name = Text.Combine(List.RemoveNulls({
-				                    ToText(GetField(r, {"NOMBRE"})),
-				                    ToText(GetField(r, {"PRIMER_APELLIDO"})),
-				                    ToText(GetField(r, {"SEGUNDO_APELLIDO"}))
-				                }), " ")
-				            in [
-				                NUMERO_IDENTIFICACION = Key(GetField(r, {"NUMERO_DOCUMENTO", "NUMERO_IDENTIFICACION"})),
-				                NOMBRE_COMPLETO = if name = "" then null else name,
-				                PROGRAMA_FORMACION = ToText(GetField(r, {"PROGRAMA", "PROGRAMA_FORMACION"})),
-				                FICHA = ToInt(GetField(r, {"FICHA"})),
-				                ALTERNATIVA_SELECCIONADA = ToText(GetField(r, {"ALTERNATIVA REGISTRADA", "ALTERNATIVA_SELECCIONADA"})),
-				                FECHA_INICIO_EP = ToDate(GetField(r, {"FECHA INICIO ETAPA PRODUCTIVA", "FECHA_INICIO_EP"})),
-				                FECHA_FIN_EP = ToDate(GetField(r, {"FECHA FIN ETAPA PRODUCTIVA", "FECHA_FIN_EP"})),
-				                INSTRUCTOR_SEGUIMIENTO_1 = ToText(GetField(r, {"INSTRUCTOR DE SEGUIMIENTO 1"})),
-				                INSTRUCTOR_SEGUIMIENTO_2 = ToText(GetField(r, {"INSTRUCTOR DE SEGUIMIENTO 2"})),
-				                INSTRUCTOR_SEGUIMIENTO_3 = ToText(GetField(r, {"INSTRUCTOR DE SEGUIMIENTO 3"})),
-				                INSTRUCTOR_DE_SEGUIMIENTO = if List.IsEmpty(instructors) then null else Text.Combine(instructors, "; ")
-				            ]),
-				        type table [
-				            NUMERO_IDENTIFICACION = nullable text,
-				            NOMBRE_COMPLETO = nullable text,
-				            PROGRAMA_FORMACION = nullable text,
-				            FICHA = nullable number,
-				            ALTERNATIVA_SELECCIONADA = nullable text,
-				            FECHA_INICIO_EP = nullable date,
-				            FECHA_FIN_EP = nullable date,
-				            INSTRUCTOR_SEGUIMIENTO_1 = nullable text,
-				            INSTRUCTOR_SEGUIMIENTO_2 = nullable text,
-				            INSTRUCTOR_SEGUIMIENTO_3 = nullable text,
-				            INSTRUCTOR_DE_SEGUIMIENTO = nullable text
-				        ], MissingField.UseNull),
-				    MasterValid = Table.SelectRows(MasterRows, each [NUMERO_IDENTIFICACION] <> null),
+				    Instructores = (r as record) as list =>
+				        let t = ToText(GetField(r, {"INSTRUCTOR_SEGUIMIENTO", "INSTRUCTOR_DE_SEGUIMIENTO"})) in
+				        if t = null then {} else
+				        List.Distinct(List.Select(List.Transform(Text.Split(t, ";"), each Text.Trim(_)), each _ <> "")),
 				    AuditPath = pRutaProyecto & "\revision_auditoria.csv",
 				    AuditBinary = try Binary.Buffer(File.Contents(AuditPath)) otherwise null,
 				    AuditRaw = if AuditBinary = null then
@@ -270,46 +232,75 @@ table Fact_Auditoria_Aprendices
 				            in Table.PromoteHeaders(csv, [PromoteAllScalars = true]),
 				    AuditRows = Table.FromRecords(
 				        List.Transform(Table.ToRecords(AuditRaw), (r) =>
-				            let signature = ToLogical(GetField(r, {"FIRMA_INSTRUCTOR_F023", "FIRMA_F023_COMPLETA"}))
+				            let
+				                instructores = Instructores(r),
+				                doc = Key(GetField(r, {"NUMERO_IDENTIFICACION", "NUMERO_DOCUMENTO"})),
+				                estado = ToText(GetField(r, {"ESTADO_GLOBAL", "ESTADO_AUDITORIA"})),
+				                cargadas = ToInt(GetField(r, {"BITACORAS_CARGADAS", "BITACORAS_ENCONTRADAS"})),
+				                faltantes = ToInt(GetField(r, {"BITACORAS_FALTANTES", "BITACORAS_FALTANTES_CANTIDAD"})),
+				                firmaInst = ToLogical(GetField(r, {"FIRMA_INSTRUCTOR_F023"})),
+				                firmaComp = ToLogical(GetField(r, {"FIRMA_F023_COMPLETA"})),
+				                arl = ToLogical(GetField(r, {"ARL_VALIDA"})),
+				                obs = ToText(GetField(r, {"OBSERVACIONES_RECOMENDACIONES", "OBSERVACIONES_COORDINADOR"})),
+				                fecha = ToDateTime(GetField(r, {"FECHA_ESCANEO", "FECHA_AUDITORIA"})),
+				                inst1 = if List.Count(instructores) >= 1 then instructores{0} else null,
+				                inst2 = if List.Count(instructores) >= 2 then instructores{1} else null,
+				                inst3 = if List.Count(instructores) >= 3 then instructores{2} else null
 				            in [
-				                __KEY = Key(GetField(r, {"NUMERO_IDENTIFICACION", "NUMERO_DOCUMENTO"})),
-				                ESTADO_GLOBAL = ToText(GetField(r, {"ESTADO_GLOBAL"})),
-				                BITACORAS_CARGADAS = ToInt(GetField(r, {"BITACORAS_CARGADAS"})),
-				                BITACORAS_FALTANTES = ToInt(GetField(r, {"BITACORAS_FALTANTES"})),
-				                FIRMA_INSTRUCTOR_F023 = signature,
-				                FIRMA_F023_COMPLETA = signature,
-				                ARL_VALIDA = ToLogical(GetField(r, {"ARL_VALIDA"})),
-				                OBSERVACIONES_RECOMENDACIONES = ToText(GetField(r, {"OBSERVACIONES_RECOMENDACIONES", "OBSERVACIONES", "RECOMENDACIONES"})),
-				                FECHA_ESCANEO = ToDateTime(GetField(r, {"FECHA_ESCANEO", "FECHA_ULTIMO_ESCANEO", "FECHA_AUDITORIA", "FECHA_REVISION"}))
+				                NUMERO_IDENTIFICACION = doc,
+				                NOMBRE_COMPLETO = ToText(GetField(r, {"NOMBRE_APRENDIZ", "NOMBRE_COMPLETO"})),
+				                PROGRAMA_FORMACION = ToText(GetField(r, {"PROGRAMA_FORMACION", "PROGRAMA"})),
+				                FICHA = ToInt(GetField(r, {"FICHA_FORMACION", "FICHA"})),
+				                ALTERNATIVA_SELECCIONADA = ToText(GetField(r, {"ALTERNATIVA_REGISTRADA", "ALTERNATIVA_SELECCIONADA"})),
+				                FECHA_INICIO_EP = ToDate(GetField(r, {"FECHA_INICIO_EP"})),
+				                FECHA_FIN_EP = ToDate(GetField(r, {"FECHA_FIN_EP"})),
+				                ESTADO_GLOBAL_ORIGEN = estado,
+				                BITACORAS_CARGADAS = cargadas,
+				                BITACORAS_FALTANTES = faltantes,
+				                FIRMA_INSTRUCTOR_F023 = firmaInst,
+				                FIRMA_F023_COMPLETA = firmaComp,
+				                ARL_VALIDA = arl,
+				                OBSERVACIONES_RECOMENDACIONES = obs,
+				                FECHA_ESCANEO = fecha,
+				                INSTRUCTOR_DE_SEGUIMIENTO = if List.IsEmpty(instructores) then null else Text.Combine(instructores, "; "),
+				                INSTRUCTOR_SEGUIMIENTO_1 = inst1,
+				                INSTRUCTOR_SEGUIMIENTO_2 = inst2,
+				                INSTRUCTOR_SEGUIMIENTO_3 = inst3
 				            ]),
 				        type table [
-				            __KEY = nullable text,
-				            ESTADO_GLOBAL = nullable text,
+				            NUMERO_IDENTIFICACION = nullable text,
+				            NOMBRE_COMPLETO = nullable text,
+				            PROGRAMA_FORMACION = nullable text,
+				            FICHA = nullable number,
+				            ALTERNATIVA_SELECCIONADA = nullable text,
+				            FECHA_INICIO_EP = nullable date,
+				            FECHA_FIN_EP = nullable date,
+				            ESTADO_GLOBAL_ORIGEN = nullable text,
 				            BITACORAS_CARGADAS = nullable number,
 				            BITACORAS_FALTANTES = nullable number,
 				            FIRMA_INSTRUCTOR_F023 = nullable logical,
 				            FIRMA_F023_COMPLETA = nullable logical,
 				            ARL_VALIDA = nullable logical,
 				            OBSERVACIONES_RECOMENDACIONES = nullable text,
-				            FECHA_ESCANEO = nullable datetime
+				            FECHA_ESCANEO = nullable datetime,
+				            INSTRUCTOR_DE_SEGUIMIENTO = nullable text,
+				            INSTRUCTOR_SEGUIMIENTO_1 = nullable text,
+				            INSTRUCTOR_SEGUIMIENTO_2 = nullable text,
+				            INSTRUCTOR_SEGUIMIENTO_3 = nullable text
 				        ], MissingField.UseNull),
-				    AuditValid = Table.SelectRows(AuditRows, each [__KEY] <> null),
+				    AuditValid = Table.SelectRows(AuditRows, each [NUMERO_IDENTIFICACION] <> null),
 				    AuditIndexed = Table.AddIndexColumn(AuditValid, "__ORDEN_ARCHIVO", 0, 1, Int64.Type),
 				    AuditSorted = Table.Sort(AuditIndexed, {{"FECHA_ESCANEO", Order.Descending}, {"__ORDEN_ARCHIVO", Order.Descending}}),
-				    AuditGrouped = Table.Group(AuditSorted, {"__KEY"}, {{"Revision", each Table.FirstN(_, 1){0}, type record}}),
+				    AuditGrouped = Table.Group(AuditSorted, {"NUMERO_IDENTIFICACION"}, {{"Revision", each Table.FirstN(_, 1){0}, type record}}),
 				    AuditLatest = Table.ExpandRecordColumn(AuditGrouped, "Revision", {
-				        "ESTADO_GLOBAL", "BITACORAS_CARGADAS", "BITACORAS_FALTANTES", "FIRMA_INSTRUCTOR_F023", "FIRMA_F023_COMPLETA", "ARL_VALIDA", "OBSERVACIONES_RECOMENDACIONES", "FECHA_ESCANEO"
+				        "NOMBRE_COMPLETO", "PROGRAMA_FORMACION", "FICHA", "ALTERNATIVA_SELECCIONADA", "FECHA_INICIO_EP", "FECHA_FIN_EP",
+				        "ESTADO_GLOBAL_ORIGEN", "BITACORAS_CARGADAS", "BITACORAS_FALTANTES", "FIRMA_INSTRUCTOR_F023", "FIRMA_F023_COMPLETA",
+				        "ARL_VALIDA", "OBSERVACIONES_RECOMENDACIONES", "FECHA_ESCANEO", "INSTRUCTOR_DE_SEGUIMIENTO",
+				        "INSTRUCTOR_SEGUIMIENTO_1", "INSTRUCTOR_SEGUIMIENTO_2", "INSTRUCTOR_SEGUIMIENTO_3"
 				    }),
-				    Joined = Table.NestedJoin(MasterValid, {"NUMERO_IDENTIFICACION"}, AuditLatest, {"__KEY"}, "Revision", JoinKind.LeftOuter),
-				    Expanded = Table.ExpandTableColumn(Joined, "Revision", {
-				        "__KEY", "ESTADO_GLOBAL", "BITACORAS_CARGADAS", "BITACORAS_FALTANTES", "FIRMA_INSTRUCTOR_F023", "FIRMA_F023_COMPLETA", "ARL_VALIDA", "OBSERVACIONES_RECOMENDACIONES", "FECHA_ESCANEO"
-				    }, {
-				        "__KEY_AUDITORIA", "ESTADO_GLOBAL_ORIGEN", "BITACORAS_CARGADAS", "BITACORAS_FALTANTES", "FIRMA_INSTRUCTOR_F023", "FIRMA_F023_COMPLETA", "ARL_VALIDA", "OBSERVACIONES_RECOMENDACIONES", "FECHA_ESCANEO"
-				    }),
-				    AddAuditFlag = Table.AddColumn(Expanded, "AUDITORIA_ENCONTRADA", each [__KEY_AUDITORIA] <> null, type logical),
-				    KeepEP = Table.SelectRows(AddAuditFlag, each [FECHA_INICIO_EP] <> null or [AUDITORIA_ENCONTRADA]),
-				    AddState = Table.AddColumn(KeepEP, "ESTADO_GLOBAL", each NormalizeStatus([ESTADO_GLOBAL_ORIGEN], [AUDITORIA_ENCONTRADA]), type text),
-				    DropSourceState = Table.RemoveColumns(AddState, {"__KEY_AUDITORIA", "ESTADO_GLOBAL_ORIGEN"}),
+				    AddAuditFlag = Table.AddColumn(AuditLatest, "AUDITORIA_ENCONTRADA", each true, type logical),
+				    AddState = Table.AddColumn(AddAuditFlag, "ESTADO_GLOBAL", each NormalizeStatus([ESTADO_GLOBAL_ORIGEN], [AUDITORIA_ENCONTRADA]), type text),
+				    DropSourceState = Table.RemoveColumns(AddState, {"ESTADO_GLOBAL_ORIGEN"}),
 				    AddARLStatus = Table.AddColumn(DropSourceState, "ARL_ESTADO", each if [ARL_VALIDA] = true then "Válida" else if [ARL_VALIDA] = false then "Inconsistencia" else "Sin dato", type text),
 				    AddStatusColor = Table.AddColumn(AddARLStatus, "COLOR_ESTADO", each if [ESTADO_GLOBAL] = "Al Día" then "#39A900" else if [ESTADO_GLOBAL] = "Incompleto" then "#FDC300" else if [ESTADO_GLOBAL] = "Rechazado" then "#B3261E" else "#00304D", type text),
 				    AddStatusTextColor = Table.AddColumn(AddStatusColor, "COLOR_ESTADO_TEXTO", each if [ESTADO_GLOBAL] = "Incompleto" then "#00304D" else "#FFFFFF", type text),

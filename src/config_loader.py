@@ -18,7 +18,6 @@ log = logging.getLogger("astin.config")
 CONFIG_DEFAULT: dict = {
     "rutas": {
         "origen_datos": None,
-        "base_datos_aprendices": None,
         "salida_csv": "output/revision_auditoria.csv",
         "salida_json": "output/auditoria_detallada.json",
         "salida_informe_md": "output/informe_auditoria.md",
@@ -57,16 +56,10 @@ CONFIG_DEFAULT: dict = {
         "requiere_firmas_bitacoras": True,
         "requiere_carta_empresa": True,
     },
-    "bd": {
-        "hoja": None,
-        "columnas": {},
-    },
     "ingesta_virtual": {
         "raiz": None,
-        "maestro_cifrado": None,
         "subcarpetas": {},
         "excluir_carpetas": ["base de datos", "bd", "reuniones"],
-        "incluir_sin_carpeta": True,
     },
     "incremental": {
         "activo": True,
@@ -85,8 +78,6 @@ CONFIG_DEFAULT: dict = {
     "pbi": {
         "activo": False,
         "ruta_salida": None,
-        "ruta_llave": None,
-        "permitir_identificacion_real_sin_llave": False,
     },
 }
 
@@ -131,7 +122,7 @@ def cargar_config(ruta: str | Path) -> dict:
         valor = config["dashboard_web"].get(clave)
         if valor:
             config["dashboard_web"][clave] = str(raiz / valor)
-    for clave in ("ruta_salida", "ruta_llave"):
+    for clave in ("ruta_salida",):
         valor = config["pbi"].get(clave)
         if valor:
             config["pbi"][clave] = str(raiz / valor)

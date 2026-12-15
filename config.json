@@ -2,7 +2,6 @@
   "_comentario_general": "Archivo de configuracion unico del sistema. Ninguna ruta debe estar hardcodeada en el codigo Python: todas se leen desde este archivo. Los valores opcionales pueden omitirse y el codigo usa valores por defecto.",
   "rutas": {
     "origen_datos": "C:\\\\Users\\\\capatino\\\\Documents\\\\Copia prueba Coordinacion Académica - TITULADA VIRTUAL",
-    "base_datos_aprendices": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\BACKUP DISCO\\Mis Documentos\\AREA LABORAL\\SENA\\Contrato 2026 - SENA\\Seguimiento Etapa Productiva\\BASE DE DATOS ETAPA PRODUCTIVA.xlsx",
     "salida_csv": "output\\revision_auditoria.csv",
     "salida_json": "output\\auditoria_detallada.json",
     "salida_informe_md": "output\\informe_auditoria.md",
@@ -20,11 +19,9 @@
       ".git"
     ],
     "excluir_archivos": [
-      "*cifrado*",
-      "BASE DE DATOS*",
-      "*.key",
+      "~$*",
       "*.csv",
-      "~$*"
+      "*.key"
     ],
     "extensiones_validas": [
       ".pdf",
@@ -141,27 +138,9 @@
     "requiere_firmas_bitacoras": true,
     "requiere_carta_empresa": true
   },
-  "bd": {
-    "hoja": null,
-    "columnas": {
-      "ficha": "FICHA",
-      "numero_documento": "NUMERO_DOCUMENTO",
-      "nombre": "NOMBRE",
-      "primer_apellido": "PRIMER_APELLIDO",
-      "segundo_apellido": "SEGUNDO_APELLIDO",
-      "programa": "PROGRAMA",
-      "modalidad": "MODALIDAD",
-      "alternativa": "ALTERNATIVA REGISTRADA",
-      "fecha_inicio_ep": "FECHA INICIO ETAPA PRODUCTIVA",
-      "fecha_fin_ep": "FECHA FIN ETAPA PRODUCTIVA",
-      "fecha_afil_arl": "FECHA DE AFILIACIÓN ARL (SENA)",
-      "instructor_seguimiento_1": "INSTRUCTOR DE SEGUIMIENTO 1"
-    }
-  },
   "ingesta_virtual": {
-    "_comentario": "Modalidad Titulada Virtual: jerarquia Programa -> Ficha -> Carpeta de Aprendiz -> subcarpetas (alternativa/bitacora/seguimiento). El cruce con aprendices activos se hace contra el maestro cifrado.",
+    "_comentario": "Modalidad Titulada Virtual: jerarquia Programa -> Ficha -> Carpeta de Aprendiz -> subcarpetas (alternativa/bitacora/seguimiento). La identidad se obtiene de la carpeta y de los PDFs; no se usa base de datos externa.",
     "raiz": "C:\\Users\\capatino\\Documents\\proyecto_organizador_expedientes\\Expedientes_Aprendices",
-    "maestro_cifrado": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\BACKUP DISCO\\Mis Documentos\\AREA LABORAL\\SENA\\Contrato 2026 - SENA\\Seguimiento Etapa Productiva\\BASE DE DATOS ETAPA PRODUCTIVA_cifrado.csv",
     "subcarpetas": {
       "alternativa": [
         "alternativa",
@@ -193,9 +172,7 @@
       "documentos soporte",
       "soporte ep",
       "deserciones"
-    ],
-    "incluir_sin_carpeta": true,
-    "modalidad_maestro": "VIRTUAL"
+    ]
   },
   "incremental": {
     "_comentario": "Escaneo aperiódico: solo se reprocesan carpetas nuevas o modificadas.",
@@ -216,8 +193,6 @@
   "pbi": {
     "_comentario": "Exportacion para el tablero Power BI (proyecto PBIP dentro de este mismo proyecto, en pbi_tablero/). La identificacion se escribe sin tokenizar (valor real de NUMERO_DOCUMENTO).",
     "activo": true,
-    "ruta_salida": "pbi_tablero\\revision_auditoria.csv",
-    "ruta_llave": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\BACKUP DISCO\\Mis Documentos\\AREA LABORAL\\SENA\\Contrato 2026 - SENA\\Seguimiento Etapa Productiva\\BASE DE DATOS ETAPA PRODUCTIVA_llave.key",
-    "permitir_identificacion_real_sin_llave": true
+    "ruta_salida": "pbi_tablero\\revision_auditoria.csv"
   }
 }

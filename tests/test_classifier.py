@@ -79,6 +79,23 @@ def test_extraccion_texto_pdf_con_contenido(fabrica_documentos):
     assert "GFPI-F-165" in texto
 
 
+def test_extrae_nombre_del_aprendiz_desde_pdf(fabrica_documentos):
+    """El nombre se toma del contenido del PDF (sin base de datos externa)."""
+    assert clasificar_archivo(fabrica_documentos.f023()).nombre_aprendiz == "VANESA GALINDO GONZÁLEZ"
+    assert clasificar_archivo(fabrica_documentos.f147(1)).nombre_aprendiz == "VANESA GALINDO GONZALEZ"
+    assert clasificar_archivo(fabrica_documentos.f165()).nombre_aprendiz == "VANESA GALINDO GONZALEZ"
+    assert clasificar_archivo(fabrica_documentos.arl()).nombre_aprendiz == "VANESA GALINDO GONZALEZ"
+    assert clasificar_archivo(fabrica_documentos.carta()).nombre_aprendiz == "VANESA GALINDO GONZALEZ"
+
+    generico = fabrica_documentos.generico(
+        "hoja.pdf",
+        ["Número de documento: 777777777777", "Nombre completo: Juan Perez"],
+    )
+    resultado = clasificar_archivo(generico)
+    assert resultado.numero_documento == "777777777777"
+    assert resultado.nombre_aprendiz == "JUAN PEREZ"
+
+
 def test_parsear_fecha_valida_e_invalida():
     assert parsear_fecha("08/05/2026") is not None
     assert parsear_fecha("2026-05-08") is None
