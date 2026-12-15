@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "generado": "2026-12-15T14:26:58",
-    "ultima_actualizacion": "2026-12-15 14:26:57",
+    "generado": "2026-12-15T15:05:41",
+    "ultima_actualizacion": "2026-12-15 15:05:40",
     "titulo": "Auditoría Documental de Etapa Productiva",
     "subtitulo": "ETAPA PRODUCTIVA  |  CENTRO ASTIN · SENA",
     "fuente": "Sistema Automatizado de Auditoría Documental (ETL Python + OCR)",
@@ -319,7 +319,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 12 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 14:17:18",
+      "fecha_escaneo": "2026-12-15 15:05:40",
       "sin_carpeta": false
     },
     {
@@ -336,7 +336,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 12 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 14:18:11",
+      "fecha_escaneo": "2026-12-15 15:04:46",
       "sin_carpeta": false
     },
     {
@@ -353,7 +353,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 5, 6. | La(s) Bitácora(s) N° 4 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 14:19:04",
+      "fecha_escaneo": "2026-12-15 15:04:46",
       "sin_carpeta": false
     },
     {
@@ -370,7 +370,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 8 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 14:19:57",
+      "fecha_escaneo": "2026-12-15 15:04:46",
       "sin_carpeta": false
     },
     {
@@ -387,7 +387,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 7 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 14:20:50",
+      "fecha_escaneo": "2026-12-15 15:04:46",
       "sin_carpeta": false
     },
     {
@@ -404,7 +404,7 @@
       "arl_estado": "No aplica",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 10 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 14:21:42",
+      "fecha_escaneo": "2026-12-15 15:04:46",
       "sin_carpeta": false
     },
     {
@@ -421,7 +421,7 @@
       "arl_estado": "No aplica",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 5, 6. | La(s) Bitácora(s) N° 4 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 14:22:35",
+      "fecha_escaneo": "2026-12-15 15:04:46",
       "sin_carpeta": false
     },
     {
@@ -438,7 +438,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 6. | La(s) Bitácora(s) N° 5 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 14:23:28",
+      "fecha_escaneo": "2026-12-15 15:04:46",
       "sin_carpeta": false
     },
     {
@@ -455,7 +455,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5. | La(s) Bitácora(s) N° 6 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 14:24:20",
+      "fecha_escaneo": "2026-12-15 15:04:46",
       "sin_carpeta": false
     },
     {
@@ -472,7 +472,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 10 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 14:25:12",
+      "fecha_escaneo": "2026-12-15 15:04:46",
       "sin_carpeta": false
     },
     {
@@ -489,7 +489,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 5, 6. | La(s) Bitácora(s) N° 4 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 14:26:05",
+      "fecha_escaneo": "2026-12-15 15:04:46",
       "sin_carpeta": false
     },
     {
@@ -506,7 +506,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "",
       "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 9 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-15 14:26:57",
+      "fecha_escaneo": "2026-12-15 15:04:46",
       "sin_carpeta": false
     }
   ]

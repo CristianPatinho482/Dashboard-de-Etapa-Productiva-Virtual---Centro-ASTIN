@@ -102,7 +102,10 @@ function renderizarTabla() {
   cuerpo.innerHTML = filas.map((a) => {
     const color = COLORES_ESTADO[a.estado] || "#666";
     const obs = a.observaciones || "—";
-    return `<tr>
+    const obsHtml = obs.split(" | ").map((parte) =>
+      `<div>${parte.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>`
+    ).join("");
+    return `<tr class="align-top border-t border-slate-100">
       <td class="px-3 py-2 font-mono">${a.identificacion}</td>
       <td class="px-3 py-2">${a.nombre || "—"}</td>
       <td class="px-3 py-2">${a.programa}</td>
@@ -112,7 +115,7 @@ function renderizarTabla() {
       <td class="px-3 py-2 text-center">${a.bitacoras_cargadas}/${DATOS.metadata.bitacoras_requeridas || 6}</td>
       <td class="px-3 py-2 text-center">${a.firma_f023 ? "✔" : "✘"}</td>
       <td class="px-3 py-2 text-center">${a.arl_estado}</td>
-      <td class="px-3 py-2 text-slate-600">${obs.length > 160 ? obs.slice(0, 160) + "…" : obs}</td>
+      <td class="px-3 py-2 text-slate-600 min-w-[360px] max-w-[560px] whitespace-normal break-words leading-relaxed space-y-1">${obsHtml}</td>
     </tr>`;
   }).join("");
 

@@ -147,6 +147,14 @@ def test_generar_sitio_crea_artefactos_completos(tmp_path):
     assert 'alignTo: "labelLine"' in app
     assert 'orient: "horizontal"' in app  # leyenda al pie, no a la derecha
 
+    # Observaciones completas: sin recorte por caracteres y con ajuste de linea
+    # para que la fila crezca de alto y el texto sea legible.
+    assert "obs.slice(0, 160)" not in app
+    assert 'obs.split(" | ")' in app
+    assert "whitespace-normal break-words" in app
+    assert "min-w-[360px]" in app
+    assert "max-h-[75vh]" in index
+
     datos = json.loads((dist / "data_dashboard.json").read_text(encoding="utf-8"))
     assert datos["kpis"]["total_aprendices"] == 1
 

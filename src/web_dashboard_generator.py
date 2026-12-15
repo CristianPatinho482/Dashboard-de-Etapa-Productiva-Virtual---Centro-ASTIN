@@ -385,7 +385,7 @@ window.__DATOS_DASHBOARD__ = __DATOS_EMBEBIDOS__;
       <select id="filtro-estado" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
       <select id="filtro-instructor" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
     </div>
-    <div class="overflow-x-auto max-h-[560px] overflow-y-auto">
+    <div class="overflow-x-auto max-h-[75vh] overflow-y-auto">
       <table id="tabla-seguimiento" class="w-full text-sm">
         <thead class="sticky top-0" style="background:#00304D; color:#FFFFFF">
           <tr>
@@ -398,7 +398,7 @@ window.__DATOS_DASHBOARD__ = __DATOS_EMBEBIDOS__;
             <th class="px-3 py-2 text-center">Bitácoras</th>
             <th class="px-3 py-2 text-center">Firma F-023</th>
             <th class="px-3 py-2 text-center">ARL</th>
-            <th class="px-3 py-2 text-left min-w-[260px]">Observaciones / recomendaciones</th>
+            <th class="px-3 py-2 text-left min-w-[360px]">Observaciones / recomendaciones</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -522,7 +522,10 @@ function renderizarTabla() {
   cuerpo.innerHTML = filas.map((a) => {
     const color = COLORES_ESTADO[a.estado] || "#666";
     const obs = a.observaciones || "—";
-    return `<tr>
+    const obsHtml = obs.split(" | ").map((parte) =>
+      `<div>${parte.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>`
+    ).join("");
+    return `<tr class="align-top border-t border-slate-100">
       <td class="px-3 py-2 font-mono">${a.identificacion}</td>
       <td class="px-3 py-2">${a.nombre || "—"}</td>
       <td class="px-3 py-2">${a.programa}</td>
@@ -532,7 +535,7 @@ function renderizarTabla() {
       <td class="px-3 py-2 text-center">${a.bitacoras_cargadas}/${DATOS.metadata.bitacoras_requeridas || 6}</td>
       <td class="px-3 py-2 text-center">${a.firma_f023 ? "✔" : "✘"}</td>
       <td class="px-3 py-2 text-center">${a.arl_estado}</td>
-      <td class="px-3 py-2 text-slate-600">${obs.length > 160 ? obs.slice(0, 160) + "…" : obs}</td>
+      <td class="px-3 py-2 text-slate-600 min-w-[360px] max-w-[560px] whitespace-normal break-words leading-relaxed space-y-1">${obsHtml}</td>
     </tr>`;
   }).join("");
 
