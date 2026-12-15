@@ -6,10 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-  actions: read
+  contents: write
 
 concurrency:
   group: pages
@@ -18,9 +15,6 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -33,30 +27,13 @@ jobs:
           if [ -s CNAME ]; then cp CNAME _site/; fi
           if [ -d assets ]; then cp -R assets _site/; fi
 
-      - name: Configurar Pages
-        uses: actions/configure-pages@v5
-
-      - name: Subir artefacto
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-      - name: Esperar que el artefacto sea visible
+      - name: Publicar rama gh-pages
         run: |
-          URL="${{ github.api_url }}/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100"
-          for i in $(seq 1 30); do
-            if curl -sf -H "Authorization: Bearer ${{ github.token }}" \
-                 -H "Accept: application/vnd.github+json" "$URL" \
-                 | grep -q '"name":"github-pages"'; then
-              echo "Artefacto visible en el intento $i"
-              exit 0
-            fi
-            echo "Intento $i: el artefacto aun no es visible; espero 3s"
-            sleep 3
-          done
-          echo "::error::El artefacto github-pages no aparecio a tiempo"
-          exit 1
-
-      - name: Desplegar
-        id: deployment
-        uses: actions/deploy-pages@v4
+          cd _site
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publicar dashboard ${{ github.sha }}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+          echo "Rama gh-pages actualizada con ${{ github.sha }}"
