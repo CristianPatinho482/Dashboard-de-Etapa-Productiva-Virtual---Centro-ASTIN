@@ -423,6 +423,7 @@ def test_titulada_virtual_cruce_maestro_y_sin_carpeta(entorno_virtual):
 
     huerfano = marco[marco["MOTIVO_ESTADO"] == "SIN_REGISTRO_MAESTRO"].iloc[0]
     assert huerfano["MOTIVO_ESTADO"] == "SIN_REGISTRO_MAESTRO"
+    assert huerfano["NOMBRE_APRENDIZ"] == "ORFANO TEST"  # nombre deducido de la carpeta
     assert "no se encontró en el maestro" in huerfano["OBSERVACIONES_COORDINADOR"]
 
     sin_carpeta = marco[marco["NUMERO_DOCUMENTO"] == "111111111111"].iloc[0]

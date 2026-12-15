@@ -160,7 +160,7 @@
   },
   "ingesta_virtual": {
     "_comentario": "Modalidad Titulada Virtual: jerarquia Programa -> Ficha -> Carpeta de Aprendiz -> subcarpetas (alternativa/bitacora/seguimiento). El cruce con aprendices activos se hace contra el maestro cifrado.",
-    "raiz": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\Coordinacion Académica - TITULADA VIRTUAL",
+    "raiz": "C:\\Users\\capatino\\Documents\\proyecto_organizador_expedientes\\Expedientes_Aprendices",
     "maestro_cifrado": "C:\\Users\\capatino\\OneDrive - Servicio Nacional de Aprendizaje\\BACKUP DISCO\\Mis Documentos\\AREA LABORAL\\SENA\\Contrato 2026 - SENA\\Seguimiento Etapa Productiva\\BASE DE DATOS ETAPA PRODUCTIVA_cifrado.csv",
     "subcarpetas": {
       "alternativa": [

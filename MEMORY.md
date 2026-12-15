@@ -109,5 +109,7 @@ def generar_observacion(row):
 * **Dashboard:** publica solo identidades reales; las filas `SIN_IDENTIFICAR` quedan en `output/revision_auditoria.csv` para revisión manual. Consolida programas con y sin tilde y descarta fichas no numéricas.
 * **Caché del navegador:** `app.js` descarga `data_dashboard.json` con `cache: "no-store"` y un parámetro de versión para evitar que un JSON antiguo (por ejemplo, con fichas presenciales) siga visible tras una publicación.
 * **Alcance:** el tablero es de Titulada Virtual. El maestro se limita a la modalidad `VIRTUAL` (`ingesta_virtual.modalidad_maestro`); los aprendices presenciales activos en EP ya no aparecen como `Sin Carpeta`.
+* **Fuente oficial:** `C:\Users\capatino\Documents\proyecto_organizador_expedientes\Expedientes_Aprendices` (jerarquia Programa -> Ficha -> Carpeta de Aprendiz). Es la unica carpeta de ingesta desde 2026-12-15; contiene datos de prueba.
+* **Nombre de respaldo:** si la BD y el maestro no registran al aprendiz, el nombre visible se deduce del nombre de su carpeta (`_nombre_desde_carpeta`), p. ej. "01. BETO_ENRIQUE_CONDE_CONTAR" -> "BETO ENRIQUE CONDE CONTAR".
 * **Publicación:** `.github/workflows/pages.yml` despliega únicamente `index.html`, `app.js`, `data_dashboard.json`, `assets/`, `.nojekyll` y `README_DESPLIEGUE.md`. No publica código fuente, configuración, logs ni CSV internos.
 

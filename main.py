@@ -646,6 +646,18 @@ def _tokens_nombre(nombre: str) -> list[str]:
     return [t for t in normalizar(nombre).split() if not t.isdigit() and len(t) > 1]
 
 
+def _nombre_desde_carpeta(nombre_carpeta: str) -> str:
+    """Nombre visible del aprendiz deducido del nombre de su carpeta.
+
+    Respaldo cuando la BD y el maestro no registran al aprendiz: la carpeta
+    "01. BETO_ENRIQUE_CONDE_CONTAR" produce "BETO ENRIQUE CONDE CONTAR".
+    """
+    texto = re.sub(r"^\s*\d+\s*[.\-)]\s*", "", str(nombre_carpeta or "").strip())
+    texto = texto.replace("_", " ")
+    texto = re.sub(r"\s+", " ", texto).strip()
+    return texto.upper()
+
+
 def _nombre_coincide_carpeta(nombre_carpeta: str, nombre_bd: str) -> bool:
     """True si el nombre de la carpeta coincide con el nombre real de la BD.
 
@@ -743,6 +755,9 @@ def procesar_expediente_virtual(vexp, config: dict,
         expediente.bd_fecha_inicio_ep = registro_maestro.get("fecha_inicio_ep")
         expediente.bd_fecha_fin_ep = registro_maestro.get("fecha_fin_ep")
         expediente.bd_fecha_afil_arl = registro_maestro.get("fecha_afil_arl")
+
+    if not expediente.nombre_aprendiz:
+        expediente.nombre_aprendiz = _nombre_desde_carpeta(vexp.carpeta)
 
     # Deteccion de firmas
     if analizar_firmas:

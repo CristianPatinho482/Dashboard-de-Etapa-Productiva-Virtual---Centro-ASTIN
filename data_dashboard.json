@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "generado": "2026-12-11T09:35:06",
-    "ultima_actualizacion": "2026-12-10 17:29:53",
+    "generado": "2026-12-15T12:42:03",
+    "ultima_actualizacion": "2026-12-15 12:42:03",
     "titulo": "Auditoría Documental de Etapa Productiva",
     "subtitulo": "ETAPA PRODUCTIVA  |  CENTRO ASTIN · SENA",
     "fuente": "Sistema Automatizado de Auditoría Documental (ETL Python + OCR)",
@@ -16,23 +16,33 @@
     "bitacoras_requeridas": 6
   },
   "kpis": {
-    "total_aprendices": 113,
+    "total_aprendices": 117,
     "al_dia": 0,
     "pct_cumplimiento": 0.0,
-    "incompletos": 21,
-    "sin_carpeta": 92,
+    "incompletos": 12,
+    "sin_carpeta": 105,
     "en_revision": 0,
     "rechazados": 0,
-    "alertas_arl": 70,
-    "alertas_firmas": 9,
-    "alertas_criticas": 79
+    "alertas_arl": 77,
+    "alertas_firmas": 0,
+    "alertas_criticas": 77
   },
   "por_programa": [
     {
-      "etiqueta": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "total": 21,
+      "etiqueta": "ANALISIS Y DESARROLLO DE SOFTWARE",
+      "total": 15,
       "al_dia": 0,
-      "incompleto": 21,
+      "incompleto": 2,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 13,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "APLICACION DE PROCEDIMIENTOS DE LABORATORIO QUIMICO",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
       "rechazado": 0,
       "en_revision": 0,
       "sin_carpeta": 0,
@@ -40,36 +50,96 @@
     },
     {
       "etiqueta": "COORDINACION DE PROCESOS LOGISTICOS",
-      "total": 53,
+      "total": 54,
       "al_dia": 0,
-      "incompleto": 0,
+      "incompleto": 1,
       "rechazado": 0,
       "en_revision": 0,
       "sin_carpeta": 53,
       "pct_cumplimiento": 0.0
     },
     {
-      "etiqueta": "DESARROLLO MULTIMEDIA Y WEB",
-      "total": 19,
+      "etiqueta": "COORDINACION EN SISTEMAS INTEGRADOS DE GESTION",
+      "total": 1,
       "al_dia": 0,
-      "incompleto": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "DESARROLLO MULTIMEDIA Y WEB",
+      "total": 20,
+      "al_dia": 0,
+      "incompleto": 1,
       "rechazado": 0,
       "en_revision": 0,
       "sin_carpeta": 19,
       "pct_cumplimiento": 0.0
     },
     {
-      "etiqueta": "PROGRAMACION DE APLICACIONES Y SERVICIOS PARA LA NUBE",
-      "total": 10,
+      "etiqueta": "DESARROLLO Y MODELADO DE PRODUCTOS INDUSTRIALES",
+      "total": 1,
       "al_dia": 0,
-      "incompleto": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "FABRICACIÓN DE MOLDES Y TROQUELES",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "GESTION DE PROYECTOS DE DESARROLLO ECONOMICO Y SOCIAL",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "IMPLEMENTACION Y GESTION DE BASES DE DATOS",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "MONITOREO AMBIENTAL",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "PROGRAMACION DE APLICACIONES PARA DISPOSITIVOS MOVILES",
+      "total": 11,
+      "al_dia": 0,
+      "incompleto": 1,
       "rechazado": 0,
       "en_revision": 0,
       "sin_carpeta": 10,
       "pct_cumplimiento": 0.0
     },
     {
-      "etiqueta": "PROGRAMACIÓN DE APLICACIONES PARA DISPOSITIVOS MOVILES",
+      "etiqueta": "PROGRAMACION DE APLICACIONES Y SERVICIOS PARA LA NUBE",
       "total": 10,
       "al_dia": 0,
       "incompleto": 0,
@@ -84,20 +154,20 @@
       "etiqueta": "2834818",
       "total": 2,
       "al_dia": 0,
-      "incompleto": 2,
+      "incompleto": 0,
       "rechazado": 0,
       "en_revision": 0,
-      "sin_carpeta": 0,
+      "sin_carpeta": 2,
       "pct_cumplimiento": 0.0
     },
     {
       "etiqueta": "2879670",
-      "total": 8,
+      "total": 3,
       "al_dia": 0,
-      "incompleto": 8,
+      "incompleto": 0,
       "rechazado": 0,
       "en_revision": 0,
-      "sin_carpeta": 0,
+      "sin_carpeta": 3,
       "pct_cumplimiento": 0.0
     },
     {
@@ -132,12 +202,12 @@
     },
     {
       "etiqueta": "2977425",
-      "total": 6,
+      "total": 5,
       "al_dia": 0,
-      "incompleto": 6,
+      "incompleto": 0,
       "rechazado": 0,
       "en_revision": 0,
-      "sin_carpeta": 0,
+      "sin_carpeta": 5,
       "pct_cumplimiento": 0.0
     },
     {
@@ -161,6 +231,16 @@
       "pct_cumplimiento": 0.0
     },
     {
+      "etiqueta": "2986727",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
       "etiqueta": "3070092",
       "total": 1,
       "al_dia": 0,
@@ -172,12 +252,12 @@
     },
     {
       "etiqueta": "3070471",
-      "total": 5,
+      "total": 2,
       "al_dia": 0,
-      "incompleto": 5,
+      "incompleto": 0,
       "rechazado": 0,
       "en_revision": 0,
-      "sin_carpeta": 0,
+      "sin_carpeta": 2,
       "pct_cumplimiento": 0.0
     },
     {
@@ -241,10 +321,30 @@
       "pct_cumplimiento": 0.0
     },
     {
-      "etiqueta": "3186262",
-      "total": 4,
+      "etiqueta": "3169899",
+      "total": 1,
       "al_dia": 0,
-      "incompleto": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "3175058",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "3186262",
+      "total": 5,
+      "al_dia": 0,
+      "incompleto": 1,
       "rechazado": 0,
       "en_revision": 0,
       "sin_carpeta": 4,
@@ -269,48 +369,138 @@
       "en_revision": 0,
       "sin_carpeta": 3,
       "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "3336138",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "3336139",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "3336535",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "3350113",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "3388907",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "3442119",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "3451155",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "3466372",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 1,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 0,
+      "pct_cumplimiento": 0.0
+    },
+    {
+      "etiqueta": "Sin ficha",
+      "total": 1,
+      "al_dia": 0,
+      "incompleto": 0,
+      "rechazado": 0,
+      "en_revision": 0,
+      "sin_carpeta": 1,
+      "pct_cumplimiento": 0.0
     }
   ],
   "hallazgos": [
     {
       "hallazgo": "Bitácoras mensuales incompletas",
-      "cantidad": 110
+      "cantidad": 117
     },
     {
       "hallazgo": "Falta firma del instructor (F-023)",
-      "cantidad": 9
+      "cantidad": 0
     },
     {
       "hallazgo": "Falta firma del aprendiz (F-023)",
-      "cantidad": 9
+      "cantidad": 0
     },
     {
       "hallazgo": "Falta firma del co-formador (F-023)",
-      "cantidad": 10
+      "cantidad": 0
     },
     {
       "hallazgo": "ARL inválida (fecha posterior al inicio)",
-      "cantidad": 70
+      "cantidad": 77
     },
     {
       "hallazgo": "Sin certificado de afiliación ARL",
-      "cantidad": 67
+      "cantidad": 77
     },
     {
       "hallazgo": "Falta Formato GFPI-F-165",
-      "cantidad": 99
+      "cantidad": 105
     },
     {
       "hallazgo": "F-165 sin visto bueno de Coordinación",
-      "cantidad": 1
+      "cantidad": 0
     },
     {
       "hallazgo": "Pendiente carta de certificación empresarial",
-      "cantidad": 109
+      "cantidad": 117
     },
     {
       "hallazgo": "Sin carpeta de evidencias en OneDrive",
-      "cantidad": 92
+      "cantidad": 105
     }
   ],
   "instructores": [
@@ -331,361 +521,310 @@
   ],
   "aprendices": [
     {
-      "identificacion": "1012916660",
-      "nombre": "VANESA GALINDO GONZALEZ",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "2834818",
-      "alternativa": "PROYECTO PRODUCTIVO",
+      "identificacion": "1012345678",
+      "nombre": "BETO ENRIQUE CONDE CONTAR",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
+      "ficha": "3336138",
+      "alternativa": "",
       "estado": "Incompleto",
-      "bitacoras_cargadas": 5,
-      "bitacoras_faltantes": 1,
+      "bitacoras_cargadas": 1,
+      "bitacoras_faltantes": 5,
       "firma_f023": true,
       "arl_valida": false,
-      "arl_estado": "No aplica",
-      "instructor": "Santiago Londoño; Santiago Londoño; Santiago Londoño",
-      "observaciones": "Faltan 1 bitácoras mensuales (GFPI-F-147). Registradas: 5/6. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 6. | La(s) Bitácora(s) N° 1, 2, 3, 4, 5 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-10 17:03:21",
+      "arl_estado": "Inconsistencia",
+      "instructor": "",
+      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 12 no registran firmas requeridas (aprendiz y/o ente co-formador).",
+      "fecha_escaneo": "2026-12-15 12:30:07",
+      "sin_carpeta": false
+    },
+    {
+      "identificacion": "1098764321",
+      "nombre": "ELMO ABERLARDO MONTOYA",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
+      "ficha": "3336139",
+      "alternativa": "",
+      "estado": "Incompleto",
+      "bitacoras_cargadas": 1,
+      "bitacoras_faltantes": 5,
+      "firma_f023": true,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "",
+      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 12 no registran firmas requeridas (aprendiz y/o ente co-formador).",
+      "fecha_escaneo": "2026-12-15 12:31:02",
+      "sin_carpeta": false
+    },
+    {
+      "identificacion": "1090123458",
+      "nombre": "ROSITA FERNÁNDEZ PARDO",
+      "programa": "APLICACION DE PROCEDIMIENTOS DE LABORATORIO QUIMICO",
+      "ficha": "3169899",
+      "alternativa": "",
+      "estado": "Incompleto",
+      "bitacoras_cargadas": 1,
+      "bitacoras_faltantes": 5,
+      "firma_f023": true,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "",
+      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 5, 6. | La(s) Bitácora(s) N° 4 no registran firmas requeridas (aprendiz y/o ente co-formador).",
+      "fecha_escaneo": "2026-12-15 12:31:54",
+      "sin_carpeta": false
+    },
+    {
+      "identificacion": "1045678903",
+      "nombre": "BLAS ENRIQUE TORRES",
+      "programa": "COORDINACION DE PROCESOS LOGISTICOS",
+      "ficha": "3388907",
+      "alternativa": "",
+      "estado": "Incompleto",
+      "bitacoras_cargadas": 1,
+      "bitacoras_faltantes": 5,
+      "firma_f023": true,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "",
+      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 8 no registran firmas requeridas (aprendiz y/o ente co-formador).",
+      "fecha_escaneo": "2026-12-15 12:32:46",
+      "sin_carpeta": false
+    },
+    {
+      "identificacion": "1056789014",
+      "nombre": "ZOE VALENTINA MORALES",
+      "programa": "COORDINACION EN SISTEMAS INTEGRADOS DE GESTION",
+      "ficha": "2986727",
+      "alternativa": "",
+      "estado": "Incompleto",
+      "bitacoras_cargadas": 1,
+      "bitacoras_faltantes": 5,
+      "firma_f023": true,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "",
+      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 7 no registran firmas requeridas (aprendiz y/o ente co-formador).",
+      "fecha_escaneo": "2026-12-15 12:33:38",
+      "sin_carpeta": false
+    },
+    {
+      "identificacion": "1014567890",
+      "nombre": "LUCAS COMEGALLETAS DÍAZ",
+      "programa": "DESARROLLO MULTIMEDIA Y WEB",
+      "ficha": "3336535",
+      "alternativa": "",
+      "estado": "Incompleto",
+      "bitacoras_cargadas": 1,
+      "bitacoras_faltantes": 5,
+      "firma_f023": true,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "",
+      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 10 no registran firmas requeridas (aprendiz y/o ente co-formador).",
+      "fecha_escaneo": "2026-12-15 12:34:44",
+      "sin_carpeta": false
+    },
+    {
+      "identificacion": "1091234569",
+      "nombre": "LOLA SOFÍA SALCEDO",
+      "programa": "DESARROLLO Y MODELADO DE PRODUCTOS INDUSTRIALES",
+      "ficha": "3442119",
+      "alternativa": "",
+      "estado": "Incompleto",
+      "bitacoras_cargadas": 1,
+      "bitacoras_faltantes": 5,
+      "firma_f023": true,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "",
+      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 5, 6. | La(s) Bitácora(s) N° 4 no registran firmas requeridas (aprendiz y/o ente co-formador).",
+      "fecha_escaneo": "2026-12-15 12:36:44",
+      "sin_carpeta": false
+    },
+    {
+      "identificacion": "1078901236",
+      "nombre": "TELLY MONSTRUO LÓPEZ",
+      "programa": "FABRICACIÓN DE MOLDES Y TROQUELES",
+      "ficha": "3350113",
+      "alternativa": "",
+      "estado": "Incompleto",
+      "bitacoras_cargadas": 1,
+      "bitacoras_faltantes": 5,
+      "firma_f023": true,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "",
+      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 6. | La(s) Bitácora(s) N° 5 no registran firmas requeridas (aprendiz y/o ente co-formador).",
+      "fecha_escaneo": "2026-12-15 12:38:27",
+      "sin_carpeta": false
+    },
+    {
+      "identificacion": "1067890125",
+      "nombre": "COCO SÚPER HÉROE VARGAS",
+      "programa": "GESTION DE PROYECTOS DE DESARROLLO ECONOMICO Y SOCIAL",
+      "ficha": "3451155",
+      "alternativa": "",
+      "estado": "Incompleto",
+      "bitacoras_cargadas": 1,
+      "bitacoras_faltantes": 5,
+      "firma_f023": true,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "",
+      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5. | La(s) Bitácora(s) N° 6 no registran firmas requeridas (aprendiz y/o ente co-formador).",
+      "fecha_escaneo": "2026-12-15 12:39:24",
+      "sin_carpeta": false
+    },
+    {
+      "identificacion": "1023456781",
+      "nombre": "ARCHIBALDO RAMÍREZ GÓMEZ",
+      "programa": "IMPLEMENTACION Y GESTION DE BASES DE DATOS",
+      "ficha": "3466372",
+      "alternativa": "",
+      "estado": "Incompleto",
+      "bitacoras_cargadas": 1,
+      "bitacoras_faltantes": 5,
+      "firma_f023": true,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "",
+      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 10 no registran firmas requeridas (aprendiz y/o ente co-formador).",
+      "fecha_escaneo": "2026-12-15 12:40:17",
+      "sin_carpeta": false
+    },
+    {
+      "identificacion": "1089012347",
+      "nombre": "ABBY CADABBY MENDOZA",
+      "programa": "MONITOREO AMBIENTAL",
+      "ficha": "3175058",
+      "alternativa": "",
+      "estado": "Incompleto",
+      "bitacoras_cargadas": 1,
+      "bitacoras_faltantes": 5,
+      "firma_f023": true,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "",
+      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 5, 6. | La(s) Bitácora(s) N° 4 no registran firmas requeridas (aprendiz y/o ente co-formador).",
+      "fecha_escaneo": "2026-12-15 12:41:10",
+      "sin_carpeta": false
+    },
+    {
+      "identificacion": "1034567892",
+      "nombre": "ÓSCAR GRUÑÓN CASTRO",
+      "programa": "PROGRAMACION DE APLICACIONES PARA DISPOSITIVOS MOVILES",
+      "ficha": "3186262",
+      "alternativa": "",
+      "estado": "Incompleto",
+      "bitacoras_cargadas": 1,
+      "bitacoras_faltantes": 5,
+      "firma_f023": true,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "",
+      "observaciones": "Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 9 no registran firmas requeridas (aprendiz y/o ente co-formador).",
+      "fecha_escaneo": "2026-12-15 12:42:03",
       "sin_carpeta": false
     },
     {
       "identificacion": "1036665157",
       "nombre": "JAIRO PARRA IGLESIAS",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
       "ficha": "2834818",
       "alternativa": "PROYECTO PRODUCTIVO",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 4,
-      "bitacoras_faltantes": 2,
-      "firma_f023": true,
-      "arl_valida": false,
-      "arl_estado": "No aplica",
-      "instructor": "Santiago Londoño",
-      "observaciones": "Faltan 2 bitácoras mensuales (GFPI-F-147). Registradas: 4/6. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 5, 6. | La(s) Bitácora(s) N° 1, 2, 3 no registran firmas requeridas (aprendiz y/o ente co-formador).",
-      "fecha_escaneo": "2026-12-10 17:03:24",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "79989547",
-      "nombre": "DAVID RAUL MORENO QUINCHANEGUA",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "2879670",
-      "alternativa": "PROYECTO PRODUCTIVO",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 5,
-      "bitacoras_faltantes": 1,
+      "estado": "Sin Carpeta",
+      "bitacoras_cargadas": 0,
+      "bitacoras_faltantes": 6,
       "firma_f023": false,
       "arl_valida": false,
       "arl_estado": "No aplica",
-      "instructor": "HAROLD GUEVARA; HAROLD GUEVARA; HAROLD GUEVARA",
-      "observaciones": "Falta la firma del aprendiz en el Formato GFPI-F-023. | Falta la firma del instructor de seguimiento en el Formato GFPI-F-023. | Falta la firma del co-formador/empresa en el Formato GFPI-F-023. | Faltan 1 bitácoras mensuales (GFPI-F-147). Registradas: 5/6. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1. | La(s) Bitácora(s) N° 2, 3, 4, 5, 6 no registran firmas requeridas (aprendiz y/o ente co-formador). | Hay 1 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:03:25",
-      "sin_carpeta": false
+      "instructor": "Santiago Londoño",
+      "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
+      "fecha_escaneo": "2026-12-15 12:29:14",
+      "sin_carpeta": true
+    },
+    {
+      "identificacion": "1012916660",
+      "nombre": "VANESA GALINDO GONZALEZ",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
+      "ficha": "2834818",
+      "alternativa": "PROYECTO PRODUCTIVO",
+      "estado": "Sin Carpeta",
+      "bitacoras_cargadas": 0,
+      "bitacoras_faltantes": 6,
+      "firma_f023": false,
+      "arl_valida": false,
+      "arl_estado": "No aplica",
+      "instructor": "Santiago Londoño; Santiago Londoño; Santiago Londoño",
+      "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
+      "fecha_escaneo": "2026-12-15 12:29:14",
+      "sin_carpeta": true
     },
     {
       "identificacion": "1054988359",
       "nombre": "DIEGO ALEJANDRO SANCHEZ GALVIS",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
       "ficha": "2879670",
       "alternativa": "PROYECTO PRODUCTIVO",
-      "estado": "Incompleto",
+      "estado": "Sin Carpeta",
       "bitacoras_cargadas": 0,
       "bitacoras_faltantes": 6,
       "firma_f023": false,
       "arl_valida": false,
       "arl_estado": "No aplica",
       "instructor": "Lady Johana Victoria; Lady Johana Victoria; Lady Johana Victoria",
-      "observaciones": "Falta la firma del aprendiz en el Formato GFPI-F-023. | Falta la firma del instructor de seguimiento en el Formato GFPI-F-023. | Falta la firma del co-formador/empresa en el Formato GFPI-F-023. | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | Hay 2 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:03:29",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "1054478572",
-      "nombre": "JACOBO MARIN GOMEZ",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "2879670",
-      "alternativa": "CONTRATO DE APRENDIZAJE",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 6,
-      "bitacoras_faltantes": 0,
-      "firma_f023": false,
-      "arl_valida": false,
-      "arl_estado": "Inconsistencia",
-      "instructor": "HAROLD GUEVARA; HAROLD GUEVARA; HAROLD GUEVARA",
-      "observaciones": "Falta Formato GFPI-F-165 de selección de alternativa. | Falta la firma del aprendiz en el Formato GFPI-F-023. | Falta la firma del instructor de seguimiento en el Formato GFPI-F-023. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | La(s) Bitácora(s) N° 1, 2, 3, 4, 5, 6 no registran firmas requeridas (aprendiz y/o ente co-formador). | Hay 1 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:03:30",
-      "sin_carpeta": false
+      "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
+      "fecha_escaneo": "2026-12-15 12:29:14",
+      "sin_carpeta": true
     },
     {
       "identificacion": "1001244069",
       "nombre": "LEIDY YULIANA BERMUDEZ LONDOÑO",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
       "ficha": "2879670",
       "alternativa": "CONTRATO DE APRENDIZAJE",
-      "estado": "Incompleto",
+      "estado": "Sin Carpeta",
       "bitacoras_cargadas": 0,
       "bitacoras_faltantes": 6,
       "firma_f023": false,
       "arl_valida": false,
       "arl_estado": "Inconsistencia",
       "instructor": "Lady Johana Victoria; Lady Johana Victoria; Lady Johana Victoria",
-      "observaciones": "Falta la firma del aprendiz en el Formato GFPI-F-023. | Falta la firma del instructor de seguimiento en el Formato GFPI-F-023. | Falta la firma del co-formador/empresa en el Formato GFPI-F-023. | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | El Formato GFPI-F-165 no registra visto bueno ni firma de la Coordinación Académica. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | Hay 3 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:03:30",
-      "sin_carpeta": false
+      "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
+      "fecha_escaneo": "2026-12-15 12:29:14",
+      "sin_carpeta": true
     },
     {
       "identificacion": "1140870590",
       "nombre": "LENIS DE JESUS PADILLA TORRES",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
       "ficha": "2879670",
       "alternativa": "PROYECTO PRODUCTIVO",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 6,
-      "bitacoras_faltantes": 0,
+      "estado": "Sin Carpeta",
+      "bitacoras_cargadas": 0,
+      "bitacoras_faltantes": 6,
       "firma_f023": false,
       "arl_valida": false,
       "arl_estado": "No aplica",
       "instructor": "HAROLD GUEVARA; HAROLD GUEVARA; HAROLD GUEVARA",
-      "observaciones": "Falta la firma del aprendiz en el Formato GFPI-F-023. | Falta la firma del instructor de seguimiento en el Formato GFPI-F-023. | Falta la firma del co-formador/empresa en el Formato GFPI-F-023. | Pendiente la certificación final emitida por la empresa. | La(s) Bitácora(s) N° 1, 2, 3, 4, 5, 6 no registran firmas requeridas (aprendiz y/o ente co-formador). | Hay 1 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:03:31",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "43118923",
-      "nombre": "LILIANA MARIN GAVIRIA",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "2879670",
-      "alternativa": "",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 5,
-      "bitacoras_faltantes": 1,
-      "firma_f023": false,
-      "arl_valida": false,
-      "arl_estado": "Inconsistencia",
-      "instructor": "Lady Johana Victoria; Lady Johana Victoria; Lady Johana Victoria",
-      "observaciones": "Faltan 1 bitácoras mensuales (GFPI-F-147). Registradas: 5/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 6. | La(s) Bitácora(s) N° 1, 2, 3, 4, 5 no registran firmas requeridas (aprendiz y/o ente co-formador). | Hay 2 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:19:51",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "1030522615",
-      "nombre": "VICTOR ALFONSO VILLALBA MONTAÑA",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "2879670",
-      "alternativa": "PROYECTO PRODUCTIVO",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 4,
-      "bitacoras_faltantes": 2,
-      "firma_f023": false,
-      "arl_valida": false,
-      "arl_estado": "No aplica",
-      "instructor": "HAROLD GUEVARA; HAROLD GUEVARA; HAROLD GUEVARA",
-      "observaciones": "Falta la firma del aprendiz en el Formato GFPI-F-023. | Falta la firma del instructor de seguimiento en el Formato GFPI-F-023. | Falta la firma del co-formador/empresa en el Formato GFPI-F-023. | Faltan 2 bitácoras mensuales (GFPI-F-147). Registradas: 4/6. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 3, 4. | La(s) Bitácora(s) N° 1, 2 no registran firmas requeridas (aprendiz y/o ente co-formador). | Hay 3 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:20:01",
-      "sin_carpeta": false
+      "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
+      "fecha_escaneo": "2026-12-15 12:29:14",
+      "sin_carpeta": true
     },
     {
       "identificacion": "11812550",
       "nombre": "WISNER CORDOBA PALACIOS",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "2879670",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
+      "ficha": "Sin ficha",
       "alternativa": "PROYECTO PRODUCTIVO",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 6,
-      "bitacoras_faltantes": 0,
-      "firma_f023": false,
-      "arl_valida": false,
-      "arl_estado": "No aplica",
-      "instructor": "HAROLD GUEVARA; HAROLD GUEVARA; HAROLD GUEVARA",
-      "observaciones": "Falta la firma del aprendiz en el Formato GFPI-F-023. | Falta la firma del instructor de seguimiento en el Formato GFPI-F-023. | Falta la firma del co-formador/empresa en el Formato GFPI-F-023. | Pendiente la certificación final emitida por la empresa. | La(s) Bitácora(s) N° 1, 2, 3, 4, 5, 6 no registran firmas requeridas (aprendiz y/o ente co-formador). | Hay 1 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:20:02",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "1004485993",
-      "nombre": "BRAYAN JOSE VICENTE DURAN",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "2977425",
-      "alternativa": "PROYECTO PRODUCTIVO",
-      "estado": "Incompleto",
+      "estado": "Sin Carpeta",
       "bitacoras_cargadas": 0,
       "bitacoras_faltantes": 6,
       "firma_f023": false,
       "arl_valida": false,
       "arl_estado": "No aplica",
-      "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
-      "observaciones": "Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | Hay 1 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:20:08",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "1079390171",
-      "nombre": "ROBINSON ARGUELLO PANTOJA",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "2977425",
-      "alternativa": "PROYECTO PRODUCTIVO",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 0,
-      "bitacoras_faltantes": 6,
-      "firma_f023": false,
-      "arl_valida": false,
-      "arl_estado": "No aplica",
-      "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
-      "observaciones": "Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6.",
-      "fecha_escaneo": "2026-12-10 17:20:12",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "7600865",
-      "nombre": "YAIR ENRIQUE ARAMBULA TORRES",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "2977425",
-      "alternativa": "PROYECTO PRODUCTIVO",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 1,
-      "bitacoras_faltantes": 5,
-      "firma_f023": false,
-      "arl_valida": false,
-      "arl_estado": "No aplica",
-      "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
-      "observaciones": "Falta la firma del aprendiz en el Formato GFPI-F-023. | Falta la firma del instructor de seguimiento en el Formato GFPI-F-023. | Falta la firma del co-formador/empresa en el Formato GFPI-F-023. | Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 2, 3, 4, 5, 6. | La(s) Bitácora(s) N° 1 no registran firmas requeridas (aprendiz y/o ente co-formador). | Hay 6 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:20:23",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "1088595384",
-      "nombre": "EDWAR ERNAN NAZATE PASTAS",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "2977425",
-      "alternativa": "VINCULO LABORAL",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 3,
-      "bitacoras_faltantes": 3,
-      "firma_f023": false,
-      "arl_valida": true,
-      "arl_estado": "Válida",
-      "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
-      "observaciones": "Falta Formato GFPI-F-165 de selección de alternativa. | Falta la firma del aprendiz en el Formato GFPI-F-023. | Falta la firma del instructor de seguimiento en el Formato GFPI-F-023. | Falta la firma del co-formador/empresa en el Formato GFPI-F-023. | Faltan 3 bitácoras mensuales (GFPI-F-147). Registradas: 3/6. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 4, 5, 6. | La(s) Bitácora(s) N° 1, 2, 3 no registran firmas requeridas (aprendiz y/o ente co-formador). | Hay 1 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:29:34",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "65830646",
-      "nombre": "MONICA ISMELIA CAÑAS REYES",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "2977425",
-      "alternativa": "CONTRATO DE APRENDIZAJE",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 3,
-      "bitacoras_faltantes": 3,
-      "firma_f023": true,
-      "arl_valida": false,
-      "arl_estado": "Inconsistencia",
-      "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
-      "observaciones": "Falta la firma del co-formador/empresa en el Formato GFPI-F-023. | Faltan 3 bitácoras mensuales (GFPI-F-147). Registradas: 3/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 4, 5, 6. | Hay 1 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:29:46",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "4964161",
-      "nombre": "YERALDO JOSUE HERNANDEZ CHINCHILLA",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "2977425",
-      "alternativa": "PROYECTO PRODUCTIVO",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 0,
-      "bitacoras_faltantes": 6,
-      "firma_f023": false,
-      "arl_valida": false,
-      "arl_estado": "No aplica",
-      "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
-      "observaciones": "Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6.",
-      "fecha_escaneo": "2026-12-10 17:29:53",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "16287582",
-      "nombre": "ADRIAN ALEXANDER PLAZA PADILLA",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "3070471",
-      "alternativa": "VINCULO LABORAL",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 0,
-      "bitacoras_faltantes": 6,
-      "firma_f023": false,
-      "arl_valida": false,
-      "arl_estado": "Inconsistencia",
-      "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
-      "observaciones": "Falta Formato GFPI-F-165 de selección de alternativa. | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | Hay 14 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:29:53",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "1065916199",
-      "nombre": "RICHAR CHINCHILLA GOMEZ",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "3070471",
-      "alternativa": "CONTRATO DE APRENDIZAJE",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 0,
-      "bitacoras_faltantes": 6,
-      "firma_f023": false,
-      "arl_valida": false,
-      "arl_estado": "Inconsistencia",
-      "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
-      "observaciones": "Falta Formato GFPI-F-165 de selección de alternativa. | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | Hay 1 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:29:53",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "1030559454",
-      "nombre": "JUAN CAMILO GOMEZ SAMACA",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "3070471",
-      "alternativa": "CONTRATO DE APRENDIZAJE",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 0,
-      "bitacoras_faltantes": 6,
-      "firma_f023": false,
-      "arl_valida": false,
-      "arl_estado": "Inconsistencia",
-      "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
-      "observaciones": "Falta Formato GFPI-F-165 de selección de alternativa. | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | Hay 1 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:29:53",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "1123620337",
-      "nombre": "EMERSON ALBEIRO VARON QUINTERO",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "3070471",
-      "alternativa": "CONTRATO DE APRENDIZAJE",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 1,
-      "bitacoras_faltantes": 5,
-      "firma_f023": false,
-      "arl_valida": false,
-      "arl_estado": "Inconsistencia",
-      "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
-      "observaciones": "Falta Formato GFPI-F-165 de selección de alternativa. | Faltan 5 bitácoras mensuales (GFPI-F-147). Registradas: 1/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 2, 3, 4, 5, 6. | Hay 2 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:29:53",
-      "sin_carpeta": false
-    },
-    {
-      "identificacion": "1007709976",
-      "nombre": "OSCAR DAVID ZURITA PINEDA",
-      "programa": "ANÁLISIS Y DESARROLLO DE SOFTWARE",
-      "ficha": "3070471",
-      "alternativa": "",
-      "estado": "Incompleto",
-      "bitacoras_cargadas": 0,
-      "bitacoras_faltantes": 6,
-      "firma_f023": true,
-      "arl_valida": false,
-      "arl_estado": "Inconsistencia",
-      "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
-      "observaciones": "Falta Formato GFPI-F-165 de selección de alternativa. | Falta la firma del co-formador/empresa en el Formato GFPI-F-023. | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | ALERTA LEGAL: La fecha de ARL no antecede al inicio de la etapa productiva. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015). | Se detectan vacíos en la secuencia de bitácoras; faltan: Bitácora(s) N° 1, 2, 3, 4, 5, 6. | Hay 1 archivo(s) sin clasificar en el expediente; se requiere revisión manual.",
-      "fecha_escaneo": "2026-12-10 17:29:53",
-      "sin_carpeta": false
+      "instructor": "HAROLD GUEVARA; HAROLD GUEVARA; HAROLD GUEVARA",
+      "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
+      "fecha_escaneo": "2026-12-15 12:29:14",
+      "sin_carpeta": true
     },
     {
       "identificacion": "1020116386",
@@ -701,7 +840,7 @@
       "arl_estado": "No aplica",
       "instructor": "ALEJANDRA SUAREZ; ALEJANDRA SUAREZ; ALEJANDRA SUAREZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -718,7 +857,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -735,7 +874,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -752,7 +891,7 @@
       "arl_estado": "No aplica",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -769,7 +908,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -786,7 +925,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -803,7 +942,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -820,7 +959,7 @@
       "arl_estado": "No aplica",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -837,7 +976,7 @@
       "arl_estado": "No aplica",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -854,7 +993,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -871,7 +1010,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -888,7 +1027,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -905,7 +1044,7 @@
       "arl_estado": "No aplica",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -922,7 +1061,7 @@
       "arl_estado": "No aplica",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -939,7 +1078,7 @@
       "arl_estado": "No aplica",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -956,7 +1095,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -973,7 +1112,7 @@
       "arl_estado": "No aplica",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -990,7 +1129,7 @@
       "arl_estado": "No aplica",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1007,7 +1146,92 @@
       "arl_estado": "No aplica",
       "instructor": "Fabian Mejia; Fabian Mejia; Fabian Mejia",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
+      "sin_carpeta": true
+    },
+    {
+      "identificacion": "1004485993",
+      "nombre": "BRAYAN JOSE VICENTE DURAN",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
+      "ficha": "2977425",
+      "alternativa": "PROYECTO PRODUCTIVO",
+      "estado": "Sin Carpeta",
+      "bitacoras_cargadas": 0,
+      "bitacoras_faltantes": 6,
+      "firma_f023": false,
+      "arl_valida": false,
+      "arl_estado": "No aplica",
+      "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
+      "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
+      "fecha_escaneo": "2026-12-15 12:29:14",
+      "sin_carpeta": true
+    },
+    {
+      "identificacion": "1088595384",
+      "nombre": "EDWAR ERNAN NAZATE PASTAS",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
+      "ficha": "2977425",
+      "alternativa": "VINCULO LABORAL",
+      "estado": "Sin Carpeta",
+      "bitacoras_cargadas": 0,
+      "bitacoras_faltantes": 6,
+      "firma_f023": false,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
+      "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
+      "fecha_escaneo": "2026-12-15 12:29:14",
+      "sin_carpeta": true
+    },
+    {
+      "identificacion": "1079390171",
+      "nombre": "ROBINSON ARGUELLO PANTOJA",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
+      "ficha": "2977425",
+      "alternativa": "PROYECTO PRODUCTIVO",
+      "estado": "Sin Carpeta",
+      "bitacoras_cargadas": 0,
+      "bitacoras_faltantes": 6,
+      "firma_f023": false,
+      "arl_valida": false,
+      "arl_estado": "No aplica",
+      "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
+      "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
+      "fecha_escaneo": "2026-12-15 12:29:14",
+      "sin_carpeta": true
+    },
+    {
+      "identificacion": "7600865",
+      "nombre": "YAIR ENRIQUE ARAMBULA TORRES",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
+      "ficha": "2977425",
+      "alternativa": "PROYECTO PRODUCTIVO",
+      "estado": "Sin Carpeta",
+      "bitacoras_cargadas": 0,
+      "bitacoras_faltantes": 6,
+      "firma_f023": false,
+      "arl_valida": false,
+      "arl_estado": "No aplica",
+      "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
+      "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
+      "fecha_escaneo": "2026-12-15 12:29:14",
+      "sin_carpeta": true
+    },
+    {
+      "identificacion": "4964161",
+      "nombre": "YERALDO JOSUE HERNANDEZ CHINCHILLA",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
+      "ficha": "2977425",
+      "alternativa": "PROYECTO PRODUCTIVO",
+      "estado": "Sin Carpeta",
+      "bitacoras_cargadas": 0,
+      "bitacoras_faltantes": 6,
+      "firma_f023": false,
+      "arl_valida": false,
+      "arl_estado": "No aplica",
+      "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
+      "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1024,7 +1248,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1041,7 +1265,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1058,7 +1282,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1075,7 +1299,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1092,7 +1316,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1109,7 +1333,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1126,7 +1350,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1143,7 +1367,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1160,7 +1384,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1177,7 +1401,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1194,7 +1418,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1211,7 +1435,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1228,7 +1452,7 @@
       "arl_estado": "No aplica",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1245,7 +1469,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1262,13 +1486,13 @@
       "arl_estado": "No aplica",
       "instructor": "CAROLINA RUIZ; CAROLINA RUIZ; CAROLINA RUIZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
       "identificacion": "1088830617",
       "nombre": "JULIANA BRICEÑO VELEZ",
-      "programa": "PROGRAMACIÓN DE APLICACIONES PARA DISPOSITIVOS MOVILES",
+      "programa": "PROGRAMACION DE APLICACIONES PARA DISPOSITIVOS MOVILES",
       "ficha": "3070092",
       "alternativa": "PROYECTO PRODUCTIVO",
       "estado": "Sin Carpeta",
@@ -1279,7 +1503,41 @@
       "arl_estado": "No aplica",
       "instructor": "SANTIAGO LONDOÑO",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
+      "sin_carpeta": true
+    },
+    {
+      "identificacion": "16287582",
+      "nombre": "ADRIAN ALEXANDER PLAZA PADILLA",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
+      "ficha": "3070471",
+      "alternativa": "VINCULO LABORAL",
+      "estado": "Sin Carpeta",
+      "bitacoras_cargadas": 0,
+      "bitacoras_faltantes": 6,
+      "firma_f023": false,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
+      "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
+      "fecha_escaneo": "2026-12-15 12:29:14",
+      "sin_carpeta": true
+    },
+    {
+      "identificacion": "1030559454",
+      "nombre": "JUAN CAMILO GOMEZ SAMACA",
+      "programa": "ANALISIS Y DESARROLLO DE SOFTWARE",
+      "ficha": "3070471",
+      "alternativa": "CONTRATO DE APRENDIZAJE",
+      "estado": "Sin Carpeta",
+      "bitacoras_cargadas": 0,
+      "bitacoras_faltantes": 6,
+      "firma_f023": false,
+      "arl_valida": false,
+      "arl_estado": "Inconsistencia",
+      "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
+      "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1296,7 +1554,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "HERNAN MARIN; ZANDRA P GOMEZ; ZANDRA P GOMEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1313,7 +1571,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "HERNAN MARIN; ZANDRA P GOMEZ; ZANDRA P GOMEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1330,7 +1588,7 @@
       "arl_estado": "No aplica",
       "instructor": "HERNAN MARIN; ZANDRA P GOMEZ; ZANDRA P GOMEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1347,7 +1605,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "HERNAN MARIN; ZANDRA P GOMEZ; ZANDRA P GOMEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1364,7 +1622,7 @@
       "arl_estado": "No aplica",
       "instructor": "HERNAN MARIN; ZANDRA P GOMEZ; ZANDRA P GOMEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1381,7 +1639,7 @@
       "arl_estado": "No aplica",
       "instructor": "HERNAN MARIN; ZANDRA P GOMEZ; ZANDRA P GOMEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1398,7 +1656,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "HERNAN MARIN; ZANDRA P GOMEZ; ZANDRA P GOMEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1415,7 +1673,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1432,7 +1690,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1449,7 +1707,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1466,7 +1724,7 @@
       "arl_estado": "No aplica",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1483,7 +1741,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1500,7 +1758,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1517,7 +1775,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1534,13 +1792,13 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
       "identificacion": "1143264594",
       "nombre": "MARIA DEL CARMEN SANTOS LOPEZ",
-      "programa": "PROGRAMACIÓN DE APLICACIONES PARA DISPOSITIVOS MOVILES",
+      "programa": "PROGRAMACION DE APLICACIONES PARA DISPOSITIVOS MOVILES",
       "ficha": "3118274",
       "alternativa": "PROYECTO PRODUCTIVO",
       "estado": "Sin Carpeta",
@@ -1551,13 +1809,13 @@
       "arl_estado": "No aplica",
       "instructor": "Harold Guevara; SANTIAGO LONDOÑO; SANTIAGO LONDOÑO",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
       "identificacion": "1006513666",
       "nombre": "WILLIAM ANDRES OME NARANJO",
-      "programa": "PROGRAMACIÓN DE APLICACIONES PARA DISPOSITIVOS MOVILES",
+      "programa": "PROGRAMACION DE APLICACIONES PARA DISPOSITIVOS MOVILES",
       "ficha": "3118274",
       "alternativa": "VINCULO LABORAL",
       "estado": "Sin Carpeta",
@@ -1568,7 +1826,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SANTIAGO LONDOÑO; SANTIAGO LONDOÑO; SANTIAGO LONDOÑO",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1585,7 +1843,7 @@
       "arl_estado": "No aplica",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1602,7 +1860,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1619,7 +1877,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1636,7 +1894,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1653,7 +1911,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1670,7 +1928,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1687,7 +1945,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1704,7 +1962,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1721,7 +1979,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1738,7 +1996,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1755,7 +2013,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1772,7 +2030,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "DIANA GONZALEZ; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1789,7 +2047,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SOLANGEL FLOREZ; SOLANGEL FLOREZ; SOLANGEL FLOREZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1806,7 +2064,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SOLANGEL FLOREZ; SOLANGEL FLOREZ; SOLANGEL FLOREZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1823,7 +2081,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SOLANGEL FLOREZ; SOLANGEL FLOREZ; SOLANGEL FLOREZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1840,7 +2098,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SOLANGEL FLOREZ; SOLANGEL FLOREZ; SOLANGEL FLOREZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1857,7 +2115,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SOLANGEL FLOREZ; SOLANGEL FLOREZ; SOLANGEL FLOREZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1874,7 +2132,7 @@
       "arl_estado": "No aplica",
       "instructor": "SOLANGEL FLOREZ; SOLANGEL FLOREZ; SOLANGEL FLOREZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1891,7 +2149,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SOLANGEL FLOREZ; SOLANGEL FLOREZ; SOLANGEL FLOREZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1908,7 +2166,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SOLANGEL FLOREZ; SOLANGEL FLOREZ; SOLANGEL FLOREZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1925,7 +2183,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SOLANGEL FLOREZ; SOLANGEL FLOREZ; SOLANGEL FLOREZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1942,7 +2200,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SOLANGEL FLOREZ; SOLANGEL FLOREZ; SOLANGEL FLOREZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -1959,13 +2217,13 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SOLANGEL FLOREZ; SOLANGEL FLOREZ; SOLANGEL FLOREZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
       "identificacion": "1007856721",
       "nombre": "BRANDON STEVEN DAZA CANO",
-      "programa": "PROGRAMACIÓN DE APLICACIONES PARA DISPOSITIVOS MOVILES",
+      "programa": "PROGRAMACION DE APLICACIONES PARA DISPOSITIVOS MOVILES",
       "ficha": "3186262",
       "alternativa": "CONTRATO DE APRENDIZAJE",
       "estado": "Sin Carpeta",
@@ -1976,13 +2234,13 @@
       "arl_estado": "Inconsistencia",
       "instructor": "Lady Johana Victoria; Lady Johana Victoria; Lady Johana Victoria",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
       "identificacion": "80172970",
       "nombre": "JOSE HEBERTO GUARNIZO RODRIGUEZ",
-      "programa": "PROGRAMACIÓN DE APLICACIONES PARA DISPOSITIVOS MOVILES",
+      "programa": "PROGRAMACION DE APLICACIONES PARA DISPOSITIVOS MOVILES",
       "ficha": "3186262",
       "alternativa": "PROYECTO PRODUCTIVO",
       "estado": "Sin Carpeta",
@@ -1993,13 +2251,13 @@
       "arl_estado": "No aplica",
       "instructor": "Lady Johana Victoria; Lady Johana Victoria; Lady Johana Victoria",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
       "identificacion": "1074186487",
       "nombre": "JULIAN ANDRES NIETO VEGA",
-      "programa": "PROGRAMACIÓN DE APLICACIONES PARA DISPOSITIVOS MOVILES",
+      "programa": "PROGRAMACION DE APLICACIONES PARA DISPOSITIVOS MOVILES",
       "ficha": "3186262",
       "alternativa": "PROYECTO PRODUCTIVO",
       "estado": "Sin Carpeta",
@@ -2010,13 +2268,13 @@
       "arl_estado": "No aplica",
       "instructor": "Lady Johana Victoria; Lady Johana Victoria; Lady Johana Victoria",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
       "identificacion": "1101019269",
       "nombre": "SAMY DAYANA MATEUS DUQUE",
-      "programa": "PROGRAMACIÓN DE APLICACIONES PARA DISPOSITIVOS MOVILES",
+      "programa": "PROGRAMACION DE APLICACIONES PARA DISPOSITIVOS MOVILES",
       "ficha": "3186262",
       "alternativa": "PROYECTO PRODUCTIVO",
       "estado": "Sin Carpeta",
@@ -2027,7 +2285,7 @@
       "arl_estado": "No aplica",
       "instructor": "Lady Johana Victoria; Lady Johana Victoria; Lady Johana Victoria",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -2044,7 +2302,7 @@
       "arl_estado": "No aplica",
       "instructor": "SANTIAGO LONDOÑO; SANTIAGO LONDOÑO; SANTIAGO LONDOÑO",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -2061,7 +2319,7 @@
       "arl_estado": "No aplica",
       "instructor": "SANTIAGO LONDOÑO; SANTIAGO LONDOÑO; SANTIAGO LONDOÑO",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -2078,7 +2336,7 @@
       "arl_estado": "No aplica",
       "instructor": "SANTIAGO LONDOÑO; SANTIAGO LONDOÑO; SANTIAGO LONDOÑO",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -2095,7 +2353,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SANTIAGO LONDOÑO; SANTIAGO LONDOÑO; SANTIAGO LONDOÑO",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -2112,7 +2370,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SANTIAGO LONDOÑO; SANTIAGO LONDOÑO; SANTIAGO LONDOÑO",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -2129,7 +2387,7 @@
       "arl_estado": "No aplica",
       "instructor": "SANTIAGO LONDOÑO; SANTIAGO LONDOÑO; SANTIAGO LONDOÑO",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -2146,7 +2404,7 @@
       "arl_estado": "No aplica",
       "instructor": "SANTIAGO LONDOÑO; SANTIAGO LONDOÑO; SANTIAGO LONDOÑO",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -2163,7 +2421,7 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SANTIAGO LONDOÑO; SANTIAGO LONDOÑO; SANTIAGO LONDOÑO",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -2180,7 +2438,7 @@
       "arl_estado": "No aplica",
       "instructor": "SANTIAGO LONDOÑO; SANTIAGO LONDOÑO; SANTIAGO LONDOÑO",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
@@ -2197,13 +2455,13 @@
       "arl_estado": "Inconsistencia",
       "instructor": "SANTIAGO LONDOÑO; SANTIAGO LONDOÑO; SANTIAGO LONDOÑO",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
       "identificacion": "86088398",
       "nombre": "BRIAND ALEXI GUALTEROS HERRERA",
-      "programa": "PROGRAMACIÓN DE APLICACIONES PARA DISPOSITIVOS MOVILES",
+      "programa": "PROGRAMACION DE APLICACIONES PARA DISPOSITIVOS MOVILES",
       "ficha": "3335990",
       "alternativa": "VINCULO LABORAL",
       "estado": "Sin Carpeta",
@@ -2214,13 +2472,13 @@
       "arl_estado": "Inconsistencia",
       "instructor": "HERNAN MARIN; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa. | ALERTA LEGAL: No se encontró certificado de afiliación a la ARL (Decreto 055 de 2015).",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
       "identificacion": "1061747297",
       "nombre": "DIEGO ALEJANDRO MANZANO PEREZ",
-      "programa": "PROGRAMACIÓN DE APLICACIONES PARA DISPOSITIVOS MOVILES",
+      "programa": "PROGRAMACION DE APLICACIONES PARA DISPOSITIVOS MOVILES",
       "ficha": "3335990",
       "alternativa": "PROYECTO PRODUCTIVO",
       "estado": "Sin Carpeta",
@@ -2231,13 +2489,13 @@
       "arl_estado": "No aplica",
       "instructor": "HERNAN MARIN; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     },
     {
       "identificacion": "1091059654",
       "nombre": "MICHAEL YESID MEDINA VILLAMIZAR",
-      "programa": "PROGRAMACIÓN DE APLICACIONES PARA DISPOSITIVOS MOVILES",
+      "programa": "PROGRAMACION DE APLICACIONES PARA DISPOSITIVOS MOVILES",
       "ficha": "3335990",
       "alternativa": "PROYECTO PRODUCTIVO",
       "estado": "Sin Carpeta",
@@ -2248,7 +2506,7 @@
       "arl_estado": "No aplica",
       "instructor": "HERNAN MARIN; DIANA GONZALEZ; DIANA GONZALEZ",
       "observaciones": "Sin carpeta de evidencias en OneDrive (Coordinación Titulada Virtual). | Faltan 6 bitácoras mensuales (GFPI-F-147). Registradas: 0/6. | Pendiente la certificación final emitida por la empresa.",
-      "fecha_escaneo": "2026-12-10 17:03:12",
+      "fecha_escaneo": "2026-12-15 12:29:14",
       "sin_carpeta": true
     }
   ]
